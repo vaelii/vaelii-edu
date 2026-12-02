@@ -1,6 +1,6 @@
 ;; SPDX-License-Identifier: CC-BY-NC-SA-4.0
 ;; Copyright © 2026 Vaelii LLC and the Vaelii contributors.
-(defproject com.vaelii/vaelii-edu "0.36.0"
+(defproject com.vaelii/vaelii-edu "0.36.1-SNAPSHOT"
   :description "The Vaelii textbook and courses, and the runner for their sessions."
   :url "https://github.com/vaelii/vaelii-edu"
   :license {:name "CC-BY-NC-SA-4.0"
