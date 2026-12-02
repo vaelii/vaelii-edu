@@ -101,11 +101,16 @@ def run(cmd, **kw):
 
 def chrome(args, out_html):
     """Runs Chromium headless on `out_html` with `args`; returns its stdout."""
+    # GitHub's Ubuntu runner restricts unprivileged user namespaces, so Chromium's
+    # sandbox aborts (SIGABRT) mid-render, and its /dev/shm is small. Both flags are
+    # harmless for the trusted local HTML this renders.
+    isolation = (["--no-sandbox", "--disable-dev-shm-usage"]
+                 if sys.platform.startswith("linux") else [])
     with tempfile.TemporaryDirectory(prefix="edu-chrome-") as profile:
         cmd = [CHROME, "--headless", "--disable-gpu", "--no-first-run",
                "--no-default-browser-check", f"--user-data-dir={profile}",
                "--allow-file-access-from-files", "--run-all-compositor-stages-before-draw",
-               "--virtual-time-budget=60000", *args, out_html.as_uri()]
+               "--virtual-time-budget=60000", *isolation, *args, out_html.as_uri()]
         return run(cmd, timeout=1800).stdout
 
 
