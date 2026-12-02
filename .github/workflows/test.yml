@@ -1,0 +1,72 @@
+name: test
+
+# The text's checks, its `clojure` sessions, and the PDF build.
+#
+# The checks and the sessions read the engine through `checkouts/vaelii`, at the commit in
+# `ENGINE_REV`, so the engine is cloned there first.  The engine is public; the clone needs
+# no secret, and the commit `ENGINE_REV` names must be on the public repository.
+#
+# The PDF build needs pandoc 3, poppler's `pdfinfo`, qpdf and a Chromium (CONTRIBUTING.md,
+# "The PDFs").  The job installs the three apt packages, and the script finds the runner's
+# Chrome; the build is the slow step, so it runs after the checks and sessions pass.
+#
+# Every `uses:` is a commit SHA with its version in a trailing comment, as authorship.yml
+# says why: a tag is a mutable ref, a SHA is the artifact.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  text:
+    name: text
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78  # v6.2.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: DeLaGuardo/setup-clojure@6d46099eae24853c33c0482f2bb54edf4f1a4c74  # 13.7.0
+        with:
+          lein: 2.12.0
+      - name: clone the engine at ENGINE_REV
+        run: |
+          mkdir -p checkouts
+          git clone --quiet https://github.com/vaelii/vaelii.git checkouts/vaelii
+          rev=$(cat ENGINE_REV)
+          git -C checkouts/vaelii cat-file -e "$rev^{commit}" ||
+            { echo "ENGINE_REV $rev is not on vaelii/vaelii; move it to a public commit" >&2; exit 1; }
+          git -C checkouts/vaelii checkout --quiet "$rev"
+      - name: checks (prose, docs, examples)
+        run: scripts/check.sh
+      # The answer-set sessions call `do/label`, `do/classify`, `asp/atMost` and
+      # `labelingOf`, which solve through clasp. Without it on the PATH the engine
+      # reports `:reason :no-backend` and every one of those sessions returns empty.
+      - name: Install clasp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clasp
+      - name: Assert clasp is reachable
+        run: clasp --version
+      - name: sessions
+        run: lein test
+      - name: PDF tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc poppler-utils qpdf
+      - name: PDFs
+        run: python3 scripts/build-pdf.py all
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: pdfs
+          path: target/pdf

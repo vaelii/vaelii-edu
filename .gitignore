@@ -1,0 +1,13 @@
+/checkouts/
+/target/
+/build/
+/.lein-*
+/.nrepl-port
+.cpcache/
+.clj-kondo/.cache/
+.lsp/.cache/
+__pycache__/
+# AI-helper files: linked from the settings repo, never tracked here.
+/CLAUDE.md
+CLAUDE.local.md
+.claude/

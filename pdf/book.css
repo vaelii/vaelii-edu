@@ -1,0 +1,485 @@
+/* The textbook's print stylesheet, read by scripts/build-pdf.py.
+
+   The faces and colours are the KB browser's and vaelii.com's: Atkinson Hyperlegible Next
+   sets English below 12pt and Atkinson Hyperlegible Soft sets it at 12pt and above (the
+   headings and titles), Hasklig sets what the KB stores, and a term inside a code block
+   takes the colour of its naming role from the browser's palette. A framed region
+   carries its title in its top border, as a region of the browser does.
+
+   The `data-theme` attribute on <html> picks the palette: `light` prints dark text on
+   white with the browser's light palette, and `dark` prints vaelii.com's dark ground with
+   the browser's dark palette. An element of class `only-light` or `only-dark` prints in
+   that theme alone.
+
+   The page is 7 x 10 in. scripts/build-pdf.py writes the per-chapter @page rules (the
+   running heads) into the document's own <style>, because each chapter names its own. */
+
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-RegularItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-RegularItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Hasklig"; src: url("font/Hasklig-SemiboldIt.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+
+:root {
+  --prose: "Atkinson Hyperlegible Next", "Apple Symbols", ui-sans-serif, sans-serif;
+  --display: "Atkinson Hyperlegible Soft", "Apple Symbols", ui-sans-serif, sans-serif;
+  --mono:  "Hasklig", "Apple Symbols", ui-monospace, Menlo, monospace;
+  /* the browser's x-height match: Hasklig set 10% up lines up with the prose around it */
+  --x-height: .535;
+
+  --paper: #ffffff;
+  /* the light formula blends its fills into the page, and mixes the dark spectrum
+     under light-mode names */
+  --bg: var(--paper);
+  --dk-rb1:#ed5565; --dk-rb2:#fc6e51; --dk-rb3:#ffce54; --dk-rb4:#a0d468;
+  --dk-rb5:#48cfad; --dk-rb6:#4fc1e9; --dk-rb7:#5d9cec; --dk-rb8:#ac92ec; --dk-rb9:#ec87c0;
+  --ink:   #2b2d33;
+  --title: #14151a;
+  --muted: #6b7080;
+  --edge:  #d8d8cf;
+  --frame: #c9c9bf;
+  --accent:   #6d28d9;
+  --accent-2: #5b21b6;
+  --accent-b: #0f766e;
+  --link:     #5b21b6;
+
+  /* the browser's spectrum and term roles, light side */
+  --rb1:#c21527; --rb2:#d32704; --rb3:#d69900; --rb4:#6da72f; --rb5:#2daa8a;
+  --rb6:#1893be; --rb7:#1661c0; --rb8:#4b20b6; --rb9:#b91d75;
+  --t-type:    color-mix(in srgb, var(--rb3) 60%, var(--title));
+  --t-ind:     var(--rb8);
+  --t-pred:    color-mix(in srgb, var(--rb2) 55%, var(--rb3));
+  --t-pred-n:  color-mix(in srgb, var(--rb1) 50%, var(--t-pred));
+  --t-conn:    var(--rb4);
+  --t-context: var(--rb7);
+  --t-num:     var(--title);
+  --t-var:     #8b8f99;
+  --g-sub:      #1661c0;
+  --g-disjoint: #b97800;
+  --g-stated:   #4b20b6;
+  --g-derived:  #0a7d5a;
+  --g-rule-bg:  #ecece4;
+  --g-label:    13.5px;
+  --g-edge:     12px;
+  --sel-bg: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  --rainbow: linear-gradient(90deg, var(--rb1) 0%, var(--rb3) 25%, var(--rb5) 50%, var(--rb7) 75%, var(--rb9) 100%);
+
+  /* a marked copy: an added word's highlight, a removed word, a changed block's bar */
+  --chg-ins:     #fde68a;
+  --chg-del:     #b4232a;
+  --chg-bar:     #e0a000;
+  --chg-edition: #b45309;
+}
+
+/* vaelii.com's dark ground and text, and the browser's dark spectrum, term roles and
+   graph strokes */
+:root[data-theme="dark"] {
+  --paper: #0c0d11;
+  --ink:   #c7cad3;
+  --title: #e7e9f0;
+  --muted: #9aa1b4;
+  --edge:  #262a3b;
+  --frame: #3a3f52;
+  --accent:   #a78bfa;
+  --accent-2: #c4b5fd;
+  --accent-b: #5eead4;
+  --link:     #c4b5fd;
+
+  --rb1:#ed5565; --rb2:#fc6e51; --rb3:#ffce54; --rb4:#a0d468; --rb5:#48cfad;
+  --rb6:#4fc1e9; --rb7:#5d9cec; --rb8:#ac92ec; --rb9:#ec87c0;
+  --t-var:      #6b7183;
+  --g-sub:      #3f7fd9;
+  --g-disjoint: #c08a00;
+  --g-stated:   #ac92ec;
+  --g-derived:  #48cfad;
+  --g-rule-bg:  #161824;
+
+  --chg-ins:     #5a4508;
+  --chg-del:     #f0857a;
+  --chg-bar:     #e0a000;
+  --chg-edition: #fbbf24;
+}
+:root[data-theme="dark"] .only-light, :root:not([data-theme="dark"]) .only-dark { display: none; }
+
+/* ---- pages ------------------------------------------------------------- */
+
+/* the root's background covers the page box inside the margins; the page's own covers the
+   margins too */
+@page { size: 7in 10in; margin: .82in .72in .8in .92in; background: var(--paper); }
+@page :left  { margin-left: .72in; margin-right: .92in; }
+@page :right { margin-left: .92in; margin-right: .72in; }
+
+html {
+  font-family: var(--prose);
+  font-size: 9.7pt;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-variant-numeric: lining-nums;
+}
+body { margin: 0; }
+
+/* every face a running head uses is loaded by body text first: a margin box falls back to
+   a system face for a font nothing on the page has loaded */
+.preload { position: absolute; width: 0; height: 0; overflow: hidden; }
+.preload span:nth-child(1) { font-family: var(--prose); font-weight: 400; }
+.preload span:nth-child(2) { font-family: var(--prose); font-weight: 600; }
+.preload span:nth-child(3) { font-family: var(--prose); font-style: italic; }
+
+/* ---- prose ------------------------------------------------------------- */
+
+p { margin: 0 0 .62em; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+a { color: var(--link); text-decoration: none; }
+strong { font-weight: 700; color: var(--title); }
+em { font-style: italic; }
+code {
+  font-family: var(--mono);
+  font-size-adjust: var(--x-height);
+  font-size: .86em;
+  color: var(--title);
+  hyphens: none;
+}
+a code { color: inherit; }
+.pref { font-size: .82em; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pref::before { content: "\2009(p.\00a0"; }
+.pref::after { content: ")"; }
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  color: var(--title);
+  break-after: avoid;
+  hyphens: manual;
+  text-align: left;
+  line-height: 1.2;
+}
+h3 { font-size: 13pt; font-weight: 700; margin: 1.55em 0 .25em; }
+h3 .secnum { color: var(--accent); font-weight: 800; margin-right: .5em; }
+h4 { font-family: var(--prose); font-size: 10.6pt; font-weight: 700; margin: 1.2em 0 .3em; }
+p.subtitle { font-style: italic; color: var(--muted); margin: 0 0 .8em; text-align: left; break-after: avoid; }
+
+/* the six parts of a section open with a bold run-in label */
+strong.runin { color: var(--accent-2); }
+p.lead-in { break-after: avoid; text-align: left; }
+
+ul, ol { margin: 0 0 .65em; padding-left: 1.35em; }
+li { margin: .14em 0; }
+li > p { margin: 0 0 .3em; }
+li::marker { color: var(--muted); }
+
+blockquote { margin: .7em 0 .9em; padding: .05em 0 .05em 1em; border-left: 2pt solid var(--edge); }
+
+hr { border: 0; border-top: .6pt solid var(--edge); margin: 1.2em 0; }
+
+/* ---- tables: three rules, as a textbook sets them ---------------------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 8.3pt;
+  line-height: 1.36;
+  margin: .7em 0 1.1em;
+  border-top: 1.1pt solid var(--title);
+  border-bottom: 1.1pt solid var(--title);
+}
+thead { display: table-header-group; }
+th { text-align: left; font-weight: 700; color: var(--title); border-bottom: .6pt solid var(--title); padding: .38em .55em .32em; vertical-align: bottom; }
+td { padding: .32em .55em; vertical-align: top; border-bottom: .35pt solid var(--edge); hyphens: auto; }
+tr:last-child td { border-bottom: 0; }
+tr { break-inside: avoid; }
+
+/* ---- frames: a title set into the top border, as the browser draws one -- */
+
+.frame, pre.code {
+  position: relative;
+  border: .6pt solid var(--frame);
+  margin: 0 0 1em;
+}
+.frame { padding: 1.05em 1.1em .55em; margin-top: 1.25em; }
+/* the title sits on the top border, and the border sits this far below the block's
+   top. That gap is padding on the wrapper, not a margin on the block: a margin is
+   dropped when the block starts a page, which pushed the title off the border and
+   inside the box; padding survives the break, so the title stays on the border. */
+.code-hold { padding-top: 0.62em; }
+.frame::before, pre.code::before {
+  content: attr(data-title);
+  position: absolute;
+  top: -.72em;
+  left: .8em;
+  padding: 0 .45em;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 7.2pt;
+  line-height: 1.3;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+pre.code {
+  font-family: var(--mono);
+  font-size-adjust: var(--x-height);
+  font-size: 7.5pt;
+  line-height: 1.4;
+  color: var(--title);
+  padding: 1em 1em .7em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+pre.code.long { break-inside: auto; }
+pre.code.k-run { border-color: color-mix(in srgb, var(--accent) 45%, var(--frame)); }
+pre.code.k-run::before { color: var(--accent); }
+pre.code .ln { display: block; padding-left: 3ch; text-indent: -3ch; min-height: 1.4em; }
+
+/* the term roles, from the browser */
+.t-type    { color: var(--t-type); }
+.t-ind     { color: var(--t-ind); }
+.t-pred    { color: var(--t-pred); }
+.t-pred-n  { color: var(--t-pred-n); }
+.t-conn    { color: var(--t-conn); }
+.t-context { color: var(--t-context); }
+.t-num     { color: var(--t-num); }
+.t-var     { color: var(--t-var); }
+.t-str     { color: var(--title); }
+.t-kw      { color: var(--accent-b); }
+/* the paren colours, from the browser (`web/paren`): depth along the spectrum from --rb1,
+   wrapping at nine; a structural NAT's parens are the title ink, outside the count */
+.rb1 { color: var(--rb1); } .rb2 { color: var(--rb2); } .rb3 { color: var(--rb3); }
+.rb4 { color: var(--rb4); } .rb5 { color: var(--rb5); } .rb6 { color: var(--rb6); }
+.rb7 { color: var(--rb7); } .rb8 { color: var(--rb8); } .rb9 { color: var(--rb9); }
+.struct-paren { color: var(--title); }
+.c-com     { color: var(--muted); }
+.c-res     { color: var(--accent); font-weight: 700; }
+
+/* ---- the light formula style ------------------------------------------- */
+/* The style guide's "Light mode, picked 2026-11-25": a run of filled terms sits on a
+   band of its role's dark-spectrum colour, and the formula's text and parens take the
+   title ink. The dark theme keeps the coloured glyphs; its palette reads none of this. */
+
+:root:not([data-theme="dark"]) .t-type    { --fill-src: var(--dk-rb3); }
+:root:not([data-theme="dark"]) .t-ind     { --fill-src: var(--dk-rb8); }
+:root:not([data-theme="dark"]) .t-pred    { --fill-src: color-mix(in srgb, var(--dk-rb2) 55%, var(--dk-rb3)); }
+:root:not([data-theme="dark"]) .t-pred-n  { --fill-src: color-mix(in srgb, var(--dk-rb1) 50%, color-mix(in srgb, var(--dk-rb2) 55%, var(--dk-rb3))); }
+:root:not([data-theme="dark"]) .t-conn    { --fill-src: var(--dk-rb4); }
+:root:not([data-theme="dark"]) .t-context { --fill-src: var(--dk-rb7); }
+:root:not([data-theme="dark"]) .t-var     { --fill-src: oklch(0.80 0 0); }
+:root:not([data-theme="dark"]) .cx-in     { color: var(--title); }
+
+:root:not([data-theme="dark"]) .sx-term {
+  position: relative;
+  display: inline-block;
+  /* reset the hanging indent a code line inherits: Chromium collapses an
+     inline-block's shrink-to-fit width under a negative text-indent */
+  text-indent: 0;
+  line-height: 1;
+  isolation: isolate;
+  color: var(--title);
+  --fill: color-mix(in srgb, var(--fill-src) 20%, var(--bg));
+  --dip-l: color-mix(in oklab, color-mix(in oklab, color-mix(in srgb, var(--fp-src, var(--fill-src)) 20%, var(--bg)) 50%, var(--fill)), var(--bg) 25%);
+  --dip-r: color-mix(in oklab, color-mix(in oklab, var(--fill), color-mix(in srgb, var(--fn-src, var(--fill-src)) 20%, var(--bg)) 50%), var(--bg) 25%);
+}
+:root:not([data-theme="dark"]) .sx-term::before {
+  content: "";
+  position: absolute;
+  top: 0.03em;
+  height: 1.09em;
+  left: calc(-1 * var(--l));
+  width: calc(100% + var(--l) + var(--r));
+  background: linear-gradient(in oklab, var(--ls) 0, var(--fill) var(--lp), var(--fill) calc(100% - var(--rp)), var(--rs) 100%);
+  border-radius: var(--rl) var(--rr) var(--rr) var(--rl);
+  z-index: -1;
+}
+:root:not([data-theme="dark"]) .L-int  { --l: 0.30em; --ls: var(--dip-l); --lp: 0.6em; }
+:root:not([data-theme="dark"]) .L-pill { --l: 0.318em; --ls: transparent; --lp: 0.40em; --rl: 0.545em; }
+:root:not([data-theme="dark"]) .L-free { --l: 0.30em; --ls: transparent; --lp: 0.40em; --rl: 0.545em; }
+:root:not([data-theme="dark"]) .L-rev  { --l: 0.808em; --ls: var(--fill); --lp: 0em; }
+:root:not([data-theme="dark"]) .R-int  { --r: 0.30em; --rs: var(--dip-r); --rp: 0.6em; }
+:root:not([data-theme="dark"]) .R-pill { --r: 0.318em; --rs: transparent; --rp: 0.40em; --rr: 0.545em; }
+:root:not([data-theme="dark"]) .R-free { --r: 0.30em; --rs: transparent; --rp: 0.40em; --rr: 0.545em; }
+:root:not([data-theme="dark"]) .R-rev  { --r: 0.808em; --rs: var(--fill); --rp: 0em; }
+:root:not([data-theme="dark"]) .L-rev::before {
+  -webkit-mask-image: radial-gradient(circle at 0% 50%, transparent 0.545em, #000 calc(0.545em + 0.40em));
+  mask-image: radial-gradient(circle at 0% 50%, transparent 0.545em, #000 calc(0.545em + 0.40em));
+}
+:root:not([data-theme="dark"]) .R-rev::before {
+  -webkit-mask-image: radial-gradient(circle at 100% 50%, transparent 0.545em, #000 calc(0.545em + 0.40em));
+  mask-image: radial-gradient(circle at 100% 50%, transparent 0.545em, #000 calc(0.545em + 0.40em));
+}
+
+/* the light theme's parens take the title ink, without the rainbow */
+:root:not([data-theme="dark"]) .rb1,
+:root:not([data-theme="dark"]) .rb2,
+:root:not([data-theme="dark"]) .rb3,
+:root:not([data-theme="dark"]) .rb4,
+:root:not([data-theme="dark"]) .rb5,
+:root:not([data-theme="dark"]) .rb6,
+:root:not([data-theme="dark"]) .rb7,
+:root:not([data-theme="dark"]) .rb8,
+:root:not([data-theme="dark"]) .rb9,
+:root:not([data-theme="dark"]) .struct-paren { color: var(--title); }
+
+/* ---- figures: the browser's concept graph ------------------------------ */
+
+figure.kb-fig { margin: 1.2em 0 1.1em; break-inside: avoid; }
+figure.kb-fig .kb-fig-box { border: .6pt solid var(--frame); padding: .9em .6em; text-align: center; }
+figure.kb-fig svg { max-width: 100%; height: auto; max-height: 4.6in; }
+figure.kb-fig figcaption { font-size: 8.3pt; line-height: 1.38; color: var(--ink); margin-top: .45em; text-align: left; }
+figure.kb-fig .fignum { font-weight: 700; color: var(--title); margin-right: .45em; }
+
+.g-box { fill: var(--paper); stroke: currentColor; stroke-width: 1; }
+.g-label { font-family: var(--mono); font-size: var(--g-label); fill: currentColor; font-size-adjust: var(--x-height); }
+.g-node { color: var(--t-pred); }
+.g-node.t-type    { color: var(--t-type); }
+.g-node.t-ind     { color: var(--t-ind); }
+.g-node.t-pred    { color: var(--t-pred); }
+.g-node.t-pred-n  { color: var(--t-pred-n); }
+.g-node.t-conn    { color: var(--t-conn); }
+.g-node.t-context { color: var(--t-context); }
+.g-node.t-num     { color: var(--t-num); }
+.g-node.t-var     { color: var(--t-var); }
+.g-node.g-centre .g-box { fill: var(--sel-bg); stroke-width: 2; }
+/* an edge is a <line>, or a <polyline> where it bends around a box */
+.g-edge polyline, .g-edge line { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+.g-edge.g-genlCx polyline, .g-edge.g-genlCx line { stroke-dasharray: 5 3; }
+.g-edge.g-genl polyline, .g-edge.g-genlCx polyline,
+.g-edge.g-genl line, .g-edge.g-genlCx line { stroke: var(--g-sub); }
+.g-edge.g-rel-disjoint polyline, .g-edge.g-rel-disjoint line { stroke: var(--g-disjoint); }
+.g-arrowhead { fill: var(--muted); }
+.g-arrowhead.g-sub { fill: var(--g-sub); }
+.g-arrowhead.g-disjoint { fill: var(--g-disjoint); }
+.g-frame { fill: none; stroke: var(--muted); stroke-width: 1; }
+.g-frame-label, .g-edge-label { font-family: var(--mono); font-size: var(--g-edge); fill: var(--muted); font-size-adjust: var(--x-height); }
+
+/* the proof drawing: a stated sentence violet, a derived one green, a justification an ink
+   box on the code background, and what is not believed or not supporting dashed */
+.g-node.g-stated  { color: var(--g-stated); }
+.g-node.g-derived { color: var(--g-derived); }
+.g-node.g-rule    { color: var(--ink); }
+.g-node.g-rule .g-box { fill: var(--g-rule-bg); }
+.g-node.g-out, .g-node.g-blocked { color: var(--muted); }
+.g-node.g-out .g-box, .g-node.g-blocked .g-box,
+.g-edge.g-blocked polyline, .g-edge.g-blocked line { stroke-dasharray: 4 3; }
+/* a slanted edge runs through its own label: a stroke in the background behind the text */
+.g-edge.g-blocked .g-edge-label { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+
+/* the network drawing: a pair or a term the network names unsatisfiable is dashed in the
+   disjoint colour; on the timeline a term's bar or tick is its box filled in its role colour */
+.g-edge.g-unsat polyline, .g-edge.g-unsat line { stroke: var(--g-disjoint); stroke-dasharray: 5 3; }
+.g-edge.g-unsat .g-edge-label { fill: var(--g-disjoint); }
+.g-node.g-unsat .g-box { stroke: var(--g-disjoint); stroke-dasharray: 5 3; }
+.g-frame.g-unsat { stroke: var(--g-disjoint); stroke-dasharray: 5 3; }
+.g-frame-label.g-unsat { fill: var(--g-disjoint); }
+.g-node.g-mark .g-box { fill: currentColor; fill-opacity: .35; }
+/* a vantage card's rows: stated violet, derived green, dashed where the context does not believe it */
+.g-row { color: var(--muted); }
+.g-row.g-stated { color: var(--g-stated); }
+.g-row.g-derived { color: var(--g-derived); }
+.g-row-box { fill: var(--paper); stroke: currentColor; stroke-width: 1; }
+.g-row.g-out .g-row-box { stroke-dasharray: 4 3; }
+.g-row-note { font-family: var(--mono); font-size: var(--g-edge); fill: var(--muted); font-size-adjust: var(--x-height); }
+
+/* ---- the title page and the copyright page ----------------------------- */
+
+section.title-page { page: cover; height: 8.3in; display: flex; flex-direction: column; }
+.title-page .rule { height: 4pt; background: var(--rainbow); margin: .2in 0 .5in; }
+.title-page .book-title { font-family: var(--mono); font-size: 30pt; font-weight: 800; line-height: 1.1; color: var(--title); }
+.title-page .book-sub { font-family: var(--display); font-size: 13pt; color: var(--muted); margin-top: .9em; line-height: 1.35; }
+.title-page .grow { flex: 1; }
+.title-page .mark { width: .8in; height: .8in; }
+.title-page .publisher { font-size: 11pt; color: var(--title); margin-top: .35em; }
+.title-page .edition { font-size: 9pt; color: var(--muted); margin-top: .2em; }
+
+section.copyright { page: cover; break-before: page; height: 8.3in; display: flex; flex-direction: column; justify-content: flex-end; font-size: 8.3pt; line-height: 1.5; color: var(--ink); }
+.copyright p { text-align: left; hyphens: manual; margin: 0 0 .7em; }
+
+/* ---- contents ---------------------------------------------------------- */
+
+section.contents { page: front; break-before: page; }
+h1.front-title { font-size: 22pt; font-weight: 800; margin: .3in 0 .9em; }
+.toc-entry { display: flex; align-items: baseline; margin: .18em 0; break-inside: avoid; }
+.toc-entry a { color: var(--title); }
+.toc-entry .lead { flex: 1; border-bottom: .7pt dotted var(--frame); margin: 0 .45em; position: relative; top: -.28em; min-width: 1em; }
+.toc-page { font-variant-numeric: tabular-nums; color: var(--title); }
+.toc-num { display: inline-block; min-width: 1.9em; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.toc-part { margin: 1.05em 0 .3em; font-weight: 700; break-after: avoid; }
+.toc-part a { color: var(--title); }
+.toc-part .toc-num { min-width: 2.6em; }
+.toc-chapter { padding-left: .8em; }
+.toc-front, .toc-back { font-weight: 700; margin-top: .8em; }
+
+/* ---- the legend: what the colours of the code and the figures mean ---- */
+
+section.legend { page: front; break-before: page; }
+section.legend h2 { font-size: 12pt; font-weight: 700; margin: 1.2em 0 .35em; }
+section.legend p { text-align: left; hyphens: manual; }
+table.legend-key { font-size: 9pt; margin: .3em 0 .6em; }
+table.legend-key td { border: 0; padding: .14em 1.2em .14em 0; vertical-align: baseline; }
+table.legend-key td:first-child { white-space: nowrap; }
+p.legend-sample { margin: .2em 0 .6em 1.4em; }
+p.legend-sample code { font-size: .95em; }
+.legend-graph-box { border: .6pt solid var(--frame); padding: .7em .6em; text-align: center; margin: .4em 0 .6em; }
+svg.legend-graph { width: 3.6in; height: auto; }
+
+/* ---- a marked copy (build-pdf.py --changes-since) ---------------------- */
+
+section.changes { page: front; break-before: page; }
+.changes > p, .changes li { font-size: 9.5pt; line-height: 1.45; }
+.changes-list { margin-top: .8em; }
+.changes-list .toc-sec { padding-left: 2.7em; font-size: 9pt; }
+.changes-list .toc-sec .toc-num { min-width: 2.6em; }
+.title-page .edition.marked { color: var(--chg-edition); font-weight: 700; }
+ins.chg { background: var(--chg-ins); text-decoration: none; }
+del.chg { color: var(--chg-del); text-decoration: line-through; text-decoration-thickness: .6pt; }
+/* the bar sits inside the text block: Chromium clips what a page's margin area holds */
+p.chg, li.chg, dt.chg, dd.chg, figcaption.chg, blockquote.chg { border-left: 2.5pt solid var(--chg-bar); padding-left: 6pt; }
+pre.chg { box-shadow: inset 3pt 0 0 var(--chg-bar); }
+td.chg, th.chg { box-shadow: inset 2.5pt 0 0 var(--chg-bar); }
+
+/* ---- about this book, and the indices ---------------------------------- */
+
+section.about { page: about; break-before: page; }
+section.about h2, section.back h2 { font-size: 14pt; font-weight: 700; margin: 1.5em 0 .4em; }
+section.back { page: back; break-before: page; }
+section.back table { font-size: 8pt; }
+
+/* ---- parts ------------------------------------------------------------- */
+
+section.part { page: part; break-before: page; padding-top: 2.1in; }
+.part .part-num { display: block; margin-bottom: .55em; font-size: 11pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.part h1 { font-size: 28pt; font-weight: 800; line-height: 1.12; margin: .25em 0 .8em; }
+.part .rule { height: 3pt; width: 1.6in; background: var(--rainbow); margin-bottom: .45in; }
+.part .toc-entry { font-size: 10pt; }
+section.part.with-intro { padding-top: 1.1in; }
+.part .part-intro { font-size: 10pt; line-height: 1.45; margin-bottom: .35in; }
+.part .part-intro p { margin: 0 0 .6em; }
+
+/* ---- chapter openers --------------------------------------------------- */
+
+section.opener { page: opener; break-before: page; padding-top: .55in; }
+.opener .part-label { font-size: 8.3pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.opener h2 { font-size: 25pt; font-weight: 800; line-height: 1.12; margin: .15em 0 .3em; }
+.opener h2 .cn { font-family: var(--prose); display: block; font-size: 10.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .55em; }
+.opener .rule { height: 3pt; width: 1.6in; background: var(--rainbow); margin: .35em 0 .45in; }
+.opener .cna ul { list-style: none; padding-left: 0; margin: 0; }
+.opener .cna li { margin: 0 0 .5em; text-align: left; hyphens: auto; }
+.opener .minitoc .toc-entry { margin: .25em 0; }
+.opener .minitoc .toc-num { min-width: 2.6em; }
+
+section.chapter-body { break-before: page; }
+section.chapter-body > h3:first-child, section.chapter-body > p:first-child { margin-top: 0; }
+
+/* a page left empty so the next opener falls on a right-hand page */
+div.blank { page: blank; break-before: page; height: 1px; }

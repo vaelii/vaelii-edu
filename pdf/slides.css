@@ -1,0 +1,342 @@
+/* The course slides' stylesheet, read by scripts/build-pdf.py.
+
+   One slide is one 16:9 page in vaelii.com's palette: Atkinson Hyperlegible Soft for
+   English at 12pt and above (all but the footer, which Atkinson Hyperlegible Next sets),
+   Hasklig for what the KB stores, a term in a code block coloured by its naming role as
+   the KB browser colours it, and the site's spectrum as the rule at the top of each
+   slide. A slide's body has a fixed height, and the build fails a slide whose body does
+   not fit it.
+
+   The `data-theme` attribute on <html> picks the palette: `dark` prints vaelii.com's dark
+   ground with the browser's dark palette, and `light` prints the site's light ground with
+   the browser's light palette. An element of class `only-light` or `only-dark` prints in
+   that theme alone. */
+
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-RegularItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("font/AtkinsonHyperlegibleNext-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-RegularItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+
+:root {
+  --prose: "Atkinson Hyperlegible Next", "Apple Symbols", ui-sans-serif, sans-serif;
+  --display: "Atkinson Hyperlegible Soft", "Apple Symbols", ui-sans-serif, sans-serif;
+  --mono:  "Hasklig", "Apple Symbols", ui-monospace, Menlo, monospace;
+  --x-height: .535;
+
+  /* vaelii.com, dark */
+  --bg:      #0c0d11;
+  --surface: #161824;
+  --border:  #2f3342;
+  --text:    #e7e9f0;
+  --ink:     #c7cad3;
+  --muted:   #9aa1b4;
+  --faint:   #848ba3;
+  --accent:  #a78bfa;
+  --accent-2:#c4b5fd;
+  --accent-b:#5eead4;
+  --link:    #c4b5fd;
+
+  /* the browser's spectrum and term roles, dark side */
+  --rb1:#ed5565; --rb2:#fc6e51; --rb3:#ffce54; --rb4:#a0d468; --rb5:#48cfad;
+  --rb6:#4fc1e9; --rb7:#5d9cec; --rb8:#ac92ec; --rb9:#ec87c0;
+  /* the dark spectrum under light-mode names, which the light formula's fills mix into */
+  --dk-rb1:#ed5565; --dk-rb2:#fc6e51; --dk-rb3:#ffce54; --dk-rb4:#a0d468;
+  --dk-rb5:#48cfad; --dk-rb6:#4fc1e9; --dk-rb7:#5d9cec; --dk-rb8:#ac92ec; --dk-rb9:#ec87c0;
+  --t-type:    color-mix(in srgb, var(--rb3) 60%, var(--text));
+  --t-ind:     var(--rb8);
+  --t-pred:    color-mix(in srgb, var(--rb2) 55%, var(--rb3));
+  --t-pred-n:  color-mix(in srgb, var(--rb1) 50%, var(--t-pred));
+  --t-conn:    var(--rb4);
+  --t-context: var(--rb7);
+  --t-num:     var(--text);
+  --t-var:     #6b7183;
+  --g-sub:      #3f7fd9;
+  --g-disjoint: #c08a00;
+  --g-stated:   #ac92ec;
+  --g-derived:  #48cfad;
+  --g-label:    13.5px;
+  --g-edge:     12px;
+  --sel-bg: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  --rainbow: linear-gradient(90deg, var(--rb1) 0%, var(--rb3) 25%, var(--rb5) 50%, var(--rb7) 75%, var(--rb9) 100%);
+}
+
+/* vaelii.com, light; the browser's light spectrum, term roles and graph strokes */
+:root[data-theme="light"] {
+  --bg:      #f7f8fc;
+  --surface: #ffffff;
+  --border:  #d9dce8;
+  --text:    #1c1f2e;
+  --title:   #14151a;
+  --ink:     #2b2d33;
+  --muted:   #4e5468;
+  --faint:   #7e86a0;
+  --accent:  #7c3aed;
+  --accent-2:#6d28d9;
+  --accent-b:#0f766e;
+  --link:    #6d28d9;
+
+  --rb1:#c21527; --rb2:#d32704; --rb3:#d69900; --rb4:#6da72f; --rb5:#2daa8a;
+  --rb6:#1893be; --rb7:#1661c0; --rb8:#4b20b6; --rb9:#b91d75;
+  --t-var:      #8b8f99;
+  --g-sub:      #1661c0;
+  --g-disjoint: #b97800;
+  --g-stated:   #4b20b6;
+  --g-derived:  #0a7d5a;
+}
+:root[data-theme="light"] .only-dark, :root:not([data-theme="light"]) .only-light { display: none; }
+
+@page { size: 13.333in 7.5in; margin: 0; }
+
+html {
+  font-family: var(--display);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { margin: 0; }
+
+section.slide {
+  width: 13.333in;
+  height: 7.5in;
+  box-sizing: border-box;
+  padding: .62in .95in .78in;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+section.slide::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--rainbow);
+}
+.slide h2 {
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0 0 .42em;
+  flex: none;
+}
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 20pt;
+  line-height: 1.38;
+}
+.slide-foot {
+  position: absolute;
+  left: .95in; right: .95in; bottom: .3in;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--prose);
+  font-size: 10.5pt;
+  color: var(--faint);
+}
+
+p { margin: 0 0 .55em; }
+a { color: var(--link); text-decoration: none; }
+strong { color: var(--text); font-weight: 700; }
+em { font-style: italic; }
+code { font-family: var(--mono); font-size-adjust: var(--x-height); font-size: .9em; color: var(--text); }
+ul, ol { margin: 0 0 .5em; padding-left: 1.1em; }
+li { margin: 0 0 .42em; }
+li::marker { color: var(--accent); }
+li > p { margin: 0; }
+
+table { border-collapse: collapse; font-size: 15pt; line-height: 1.32; margin: .2em 0 .6em; width: 100%; }
+th { text-align: left; color: var(--text); font-weight: 700; border-bottom: 1.5px solid var(--muted); padding: .3em .6em; }
+td { padding: .28em .6em; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+pre.code {
+  position: relative;
+  font-family: var(--mono);
+  font-size-adjust: var(--x-height);
+  font-size: 14pt;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: .8em 1em .6em;
+  margin: .5em 0 .55em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre.code::before {
+  content: attr(data-title);
+  position: absolute;
+  top: -.7em;
+  left: .8em;
+  padding: 0 .45em;
+  background: var(--bg);
+  font-size: 10pt;
+  color: var(--muted);
+}
+pre.code.k-run { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+pre.code.k-run::before { color: var(--accent); }
+pre.code .ln { display: block; padding-left: 3ch; text-indent: -3ch; min-height: 1.4em; }
+
+.t-type    { color: var(--t-type); }
+.t-ind     { color: var(--t-ind); }
+.t-pred    { color: var(--t-pred); }
+.t-pred-n  { color: var(--t-pred-n); }
+.t-conn    { color: var(--t-conn); }
+.t-context { color: var(--t-context); }
+.t-num     { color: var(--t-num); }
+.t-var     { color: var(--t-var); }
+.t-str     { color: var(--text); }
+.t-kw      { color: var(--accent-b); }
+/* the paren colours, from the browser (`web/paren`): depth along the spectrum from --rb1,
+   wrapping at nine; a structural NAT's parens are the title ink, outside the count */
+.rb1 { color: var(--rb1); } .rb2 { color: var(--rb2); } .rb3 { color: var(--rb3); }
+.rb4 { color: var(--rb4); } .rb5 { color: var(--rb5); } .rb6 { color: var(--rb6); }
+.rb7 { color: var(--rb7); } .rb8 { color: var(--rb8); } .rb9 { color: var(--rb9); }
+.struct-paren { color: var(--text); }
+.c-com     { color: var(--faint); }
+.c-res     { color: var(--accent); font-weight: 600; }
+
+/* ---- the light formula style ------------------------------------------- */
+/* The style guide's "Light mode, picked 2026-11-25": a run of filled terms sits on a
+   band of its role's dark-spectrum colour, and the formula's text and parens take the
+   title ink. The dark theme keeps the coloured glyphs; its palette reads none of this. */
+
+:root[data-theme="light"] .t-type    { --fill-src: var(--dk-rb3); }
+:root[data-theme="light"] .t-ind     { --fill-src: var(--dk-rb8); }
+:root[data-theme="light"] .t-pred    { --fill-src: color-mix(in srgb, var(--dk-rb2) 55%, var(--dk-rb3)); }
+:root[data-theme="light"] .t-pred-n  { --fill-src: color-mix(in srgb, var(--dk-rb1) 50%, color-mix(in srgb, var(--dk-rb2) 55%, var(--dk-rb3))); }
+:root[data-theme="light"] .t-conn    { --fill-src: var(--dk-rb4); }
+:root[data-theme="light"] .t-context { --fill-src: var(--dk-rb7); }
+:root[data-theme="light"] .t-var     { --fill-src: oklch(0.80 0 0); }
+:root[data-theme="light"] .cx-in     { color: var(--title); }
+
+:root[data-theme="light"] .sx-term {
+  position: relative;
+  display: inline-block;
+  /* reset the hanging indent a code line inherits: Chromium collapses an
+     inline-block's shrink-to-fit width under a negative text-indent */
+  text-indent: 0;
+  line-height: 1;
+  isolation: isolate;
+  color: var(--title);
+  --fill: color-mix(in srgb, var(--fill-src) 20%, var(--bg));
+  --dip-l: color-mix(in oklab, color-mix(in oklab, color-mix(in srgb, var(--fp-src, var(--fill-src)) 20%, var(--bg)) 50%, var(--fill)), var(--bg) 25%);
+  --dip-r: color-mix(in oklab, color-mix(in oklab, var(--fill), color-mix(in srgb, var(--fn-src, var(--fill-src)) 20%, var(--bg)) 50%), var(--bg) 25%);
+}
+:root[data-theme="light"] .sx-term::before {
+  content: "";
+  position: absolute;
+  top: 0.03em;
+  height: 1.09em;
+  left: calc(-1 * var(--l));
+  width: calc(100% + var(--l) + var(--r));
+  background: linear-gradient(in oklab, var(--ls) 0, var(--fill) var(--lp), var(--fill) calc(100% - var(--rp)), var(--rs) 100%);
+  border-radius: var(--rl) var(--rr) var(--rr) var(--rl);
+  z-index: -1;
+}
+:root[data-theme="light"] .L-int  { --l: 0.30em; --ls: var(--dip-l); --lp: 0.6em; }
+:root[data-theme="light"] .L-pill { --l: 0.318em; --ls: transparent; --lp: 0.40em; --rl: 0.545em; }
+:root[data-theme="light"] .L-free { --l: 0.30em; --ls: transparent; --lp: 0.40em; --rl: 0.545em; }
+:root[data-theme="light"] .L-rev  { --l: 0.808em; --ls: var(--fill); --lp: 0em; }
+:root[data-theme="light"] .R-int  { --r: 0.30em; --rs: var(--dip-r); --rp: 0.6em; }
+:root[data-theme="light"] .R-pill { --r: 0.318em; --rs: transparent; --rp: 0.40em; --rr: 0.545em; }
+:root[data-theme="light"] .R-free { --r: 0.30em; --rs: transparent; --rp: 0.40em; --rr: 0.545em; }
+:root[data-theme="light"] .R-rev  { --r: 0.808em; --rs: var(--fill); --rp: 0em; }
+:root[data-theme="light"] .L-rev::before {
+  -webkit-mask-image: radial-gradient(circle at 0% 50%, transparent 0.545em, #000 calc(0.545em + 0.40em));
+  mask-image: radial-gradient(circle at 0% 50%, transparent 0.545em, #000 calc(0.545em + 0.40em));
+}
+:root[data-theme="light"] .R-rev::before {
+  -webkit-mask-image: radial-gradient(circle at 100% 50%, transparent 0.545em, #000 calc(0.545em + 0.40em));
+  mask-image: radial-gradient(circle at 100% 50%, transparent 0.545em, #000 calc(0.545em + 0.40em));
+}
+
+/* the light theme's parens take the title ink, without the rainbow */
+:root[data-theme="light"] .rb1,
+:root[data-theme="light"] .rb2,
+:root[data-theme="light"] .rb3,
+:root[data-theme="light"] .rb4,
+:root[data-theme="light"] .rb5,
+:root[data-theme="light"] .rb6,
+:root[data-theme="light"] .rb7,
+:root[data-theme="light"] .rb8,
+:root[data-theme="light"] .rb9,
+:root[data-theme="light"] .struct-paren { color: var(--title); }
+
+figure.kb-fig { margin: .2em 0; text-align: center; }
+figure.kb-fig svg { max-width: 100%; max-height: 4.4in; height: auto; }
+figure.kb-fig figcaption { font-size: 13pt; color: var(--muted); margin-top: .3em; }
+.g-box { fill: var(--surface); stroke: currentColor; stroke-width: 1; }
+.g-label { font-family: var(--mono); font-size: var(--g-label); fill: currentColor; font-size-adjust: var(--x-height); }
+.g-node { color: var(--t-pred); }
+.g-node.t-type    { color: var(--t-type); }
+.g-node.t-ind     { color: var(--t-ind); }
+.g-node.t-pred-n  { color: var(--t-pred-n); }
+.g-node.t-conn    { color: var(--t-conn); }
+.g-node.t-context { color: var(--t-context); }
+.g-node.g-centre .g-box { fill: var(--sel-bg); stroke-width: 2; }
+/* an edge is a <line>, or a <polyline> where it bends around a box */
+.g-edge polyline, .g-edge line { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+.g-edge.g-genlCx polyline, .g-edge.g-genlCx line { stroke-dasharray: 5 3; }
+.g-edge.g-genl polyline, .g-edge.g-genlCx polyline,
+.g-edge.g-genl line, .g-edge.g-genlCx line { stroke: var(--g-sub); }
+.g-edge.g-rel-disjoint polyline, .g-edge.g-rel-disjoint line { stroke: var(--g-disjoint); }
+.g-arrowhead { fill: var(--muted); }
+.g-arrowhead.g-sub { fill: var(--g-sub); }
+.g-arrowhead.g-disjoint { fill: var(--g-disjoint); }
+.g-frame { fill: none; stroke: var(--muted); stroke-width: 1; }
+.g-frame-label, .g-edge-label { font-family: var(--mono); font-size: var(--g-edge); fill: var(--muted); }
+
+/* the proof drawing: a stated sentence violet, a derived one green, a justification an ink
+   box on the code background, and what is not believed or not supporting dashed */
+.g-node.g-stated  { color: var(--g-stated); }
+.g-node.g-derived { color: var(--g-derived); }
+.g-node.g-rule    { color: var(--ink); }
+.g-node.g-rule .g-box { fill: var(--surface); }
+.g-node.g-out, .g-node.g-blocked { color: var(--muted); }
+.g-node.g-out .g-box, .g-node.g-blocked .g-box,
+.g-edge.g-blocked polyline, .g-edge.g-blocked line { stroke-dasharray: 4 3; }
+/* a slanted edge runs through its own label: a stroke in the background behind the text */
+.g-edge.g-blocked .g-edge-label { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+
+/* the network drawing: a pair or a term the network names unsatisfiable is dashed in the
+   disjoint colour; on the timeline a term's bar or tick is its box filled in its role colour */
+.g-edge.g-unsat polyline, .g-edge.g-unsat line { stroke: var(--g-disjoint); stroke-dasharray: 5 3; }
+.g-edge.g-unsat .g-edge-label { fill: var(--g-disjoint); }
+.g-node.g-unsat .g-box { stroke: var(--g-disjoint); stroke-dasharray: 5 3; }
+.g-frame.g-unsat { stroke: var(--g-disjoint); stroke-dasharray: 5 3; }
+.g-frame-label.g-unsat { fill: var(--g-disjoint); }
+.g-node.g-mark .g-box { fill: currentColor; fill-opacity: .35; }
+/* a vantage card's rows: stated violet, derived green, dashed where the context does not believe it */
+.g-row { color: var(--muted); }
+.g-row.g-stated { color: var(--g-stated); }
+.g-row.g-derived { color: var(--g-derived); }
+.g-row-box { fill: var(--surface); stroke: currentColor; stroke-width: 1; }
+.g-row.g-out .g-row-box { stroke-dasharray: 4 3; }
+.g-row-note { font-family: var(--mono); font-size: var(--g-edge); fill: var(--muted); font-size-adjust: var(--x-height); }
+
+/* the course's cover and each unit's title slide */
+section.slide.cover, section.slide.unit-title { justify-content: center; }
+.cover .mark { width: 1.1in; height: 1.1in; margin-bottom: .35in; }
+.cover .course { font-size: 44pt; font-weight: 800; line-height: 1.1; color: var(--text); }
+.cover .sub { font-size: 18pt; color: var(--muted); margin-top: .6em; }
+.cover .edition { font-size: 12pt; color: var(--faint); margin-top: 1.6em; }
+.unit-title .unit-num { font-size: 15pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.unit-title h1 { font-size: 46pt; font-weight: 800; line-height: 1.08; color: var(--text); margin: .25em 0 .4em; }
+.unit-title .rule { height: 5px; width: 2.4in; background: var(--rainbow); margin-bottom: .4in; }
+.unit-title .lead { font-size: 18pt; color: var(--muted); }

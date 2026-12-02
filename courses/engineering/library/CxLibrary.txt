@@ -1,0 +1,330 @@
+;; CxLibrary — theory of a lending library: its works and copies, its members and staff,
+;; and its loans. The course "Knowledge engineering with inference" builds the theory one
+;; unit at a time. CxLibrary sees CxTra, which holds conceptual_work, carries and
+;; digital_artifact. A branch's individuals and facts belong in a context below CxLibrary,
+;; never here: a real branch's context sees CxRealWorld too, and a fiction's sees CxWell.
+
+;; CxLibrary builds on CxTra's conceptual_work, carries and digital_artifact, and on
+;; upper terms every context sees. CxWell does not see CxLibrary, which would carry CxTra
+;; into every everyday context: a branch opts in with its own edge.
+(genlCx CxLibrary CxTra)
+;; The genlCx edges name CxLibrary in CxUniverse, so its comment is stated there too.
+(ist CxUniverse (comment CxLibrary "The theory of a lending library: the works it holds, the copies that carry them, the people who borrow and work there, and the loans of copies to borrowers. A branch's individuals and facts are stated in a context below CxLibrary."))
+
+;; ==== works and copies =====================================================
+;; "Book" names two concepts: the work, which is information, and a copy, which is a
+;; made thing that carries the work. A search for book in resources/kb finds no term,
+;; and CxTra's conceptual_work comment draws the same line, so each concept is a sense
+;; below the near match it was found beside.
+
+(set/monotonic (unary_predicate book-work))
+(comment book-work "A conceptual work of written text published as one whole, such as a novel, a cookbook or an atlas. The work is the same work in every copy that carries its text.")
+(set/monotonic (time_invariant_relation book-work))
+(positiveExampleComment book-work "the novel Moby-Dick")
+(positiveExampleComment book-work "a cookbook with no named author")
+(negativeExampleComment book-work "a newspaper article, which is published inside an issue")
+(negativeExampleComment book-work "a copy of Moby-Dick on a shelf, which carries the work")
+(set/monotonic (genl book-work conceptual_work))
+
+(set/monotonic (unary_predicate book-copy))
+(comment book-copy "A made thing of printed or written pages bound together, which carries one or more book-works. A copy stays a book-copy while it exists: one with a torn cover and lost pages is still one.")
+(set/monotonic (time_invariant_relation book-copy))
+(positiveExampleComment book-copy "a paperback of Moby-Dick")
+(positiveExampleComment book-copy "a water-damaged copy withdrawn from the shelves")
+(negativeExampleComment book-copy "a file of Moby-Dick on an e-reader, which is information and not a made thing")
+(negativeExampleComment book-copy "a magazine issue, whose pages carry articles and no book-work")
+;; The walk down from made: clothing is worn on the body, a container holds objects in
+;; its interior, an electronic device is built around a circuit, furniture is for use in
+;; a room, a machine has parts an energy source moves, and a vehicle transports people
+;; or goods. A book-copy is none of these, so made is its tightest parent.
+(set/monotonic (genl book-copy made))
+;; abstract.txt's (partition tangible made natural) is a default, so a separation from an
+;; intangible type undercuts made's edge to tangible. A copy is tangible in every context.
+(set/monotonic (genl book-copy tangible))
+(acknowledgedFinding :derivable-stated-edge (Quote (genl book-copy tangible)) "made reaches tangible through a default partition, and a book-copy is tangible in every context")
+(seeAlso book-copy book-work)
+;; Every copy carries some book-work, which the catalogue may not have identified yet. No
+;; reader needs the work named, so the requirement is an Exists declaration.
+(predAllExists carries book-copy book-work)
+
+;; ==== separations of a copy and a work =====================================
+;; Each separation is stated at the highest level at which it is true. mechanism holds
+;; machine and electronic_device, and biological holds organism. made overlaps both, so
+;; the copy's side climbs no higher. A sound book contains an electronic device and is
+;; not one, and a vellum binding was part of an animal and is not part of one now.
+(set/monotonic (disjoint book-copy mechanism))
+(set/monotonic (disjoint book-copy biological))
+(set/monotonic (disjoint book-copy clothing))
+(set/monotonic (disjoint book-copy furniture))
+(set/monotonic (disjoint book-copy vehicle))
+;; A copy is a countable made thing, not a portion of stuff, and no one eats it.
+(set/monotonic (disjoint book-copy food))
+(set/monotonic (disjoint book-copy substance))
+;; The talking library books of the film The Pagemaster are copies with social agency,
+;; so the separation is a default a fiction may deny. The real world restates it.
+(disjoint book-copy person)
+(ist CxRealWorld (set/monotonic (disjoint book-copy person)))
+;; kb-integrity finds book-copy with no comment and no rigidity kind in CxRealWorld, which
+;; reads the sentence above and does not see CxLibrary. Every branch that reads the
+;; known-true copy also sees CxLibrary, so the finding stays.
+;; A book safe is a copy whose pages are cut hollow to hold valuables. Gluing the hollow
+;; shut ends it as a container and leaves the copy, and pulping ends it as both.
+(set/monotonic (orthogonal book-copy container))
+;; conceptual_work's comment says a work stays the same in each encoding of it, and a
+;; digital_artifact is an encoding. CxTra states no separation for the pair.
+(set/monotonic (disjoint conceptual_work digital_artifact))
+
+;; ==== copy statuses ========================================================
+;; The catalogue marks each copy in the collection reference or circulating. A copy
+;; passes between the marks and stays the same copy, so each status is anti-rigid.
+
+(set/monotonic (unary_predicate collection_copy))
+(comment collection_copy "A book-copy that a library's catalogue lists in its collection, marked reference or marked for circulation. A copy the library withdraws and sells stops being a collection copy and stays the same copy.")
+(set/monotonic (time_varying_relation collection_copy))
+(positiveExampleComment collection_copy "a paperback of Moby-Dick on the branch's open shelves")
+(negativeExampleComment collection_copy "a member's own copy brought to a reading group")
+(set/monotonic (genl collection_copy book-copy))
+;; Every collection copy holds one of the two marks, and a copy the catalogue moves holds
+;; each in turn, so the marks cover the collection and do not separate it. The cover
+;; installs each status's edge to collection_copy.
+(set/monotonic (covering collection_copy reference_copy circulating_copy))
+;; A default rather than a mark per copy: a copy newly catalogued, hypothesized or in a
+;; story's library circulates unless the catalogue marks it reference.
+(exceptWhen (reference_copy ?c)
+  (set/defaultRule (set/forwardRule (implies (and (collection_copy ?c)) (circulating_copy ?c)))))
+
+(set/monotonic (unary_predicate reference_copy))
+(comment reference_copy "A book-copy that its library's catalogue marks reference. A copy the catalogue moves to the open shelves stops being a reference copy and stays the same copy.")
+(set/monotonic (time_varying_relation reference_copy))
+(positiveExampleComment reference_copy "the branch's one copy of a county atlas, kept at the desk")
+(negativeExampleComment reference_copy "a second copy of the same atlas on the open shelves")
+
+(set/monotonic (unary_predicate circulating_copy))
+(comment circulating_copy "A book-copy that its library's catalogue marks for circulation. A copy out on loan, or back on the shelf, is a circulating copy until the catalogue changes its mark.")
+(set/monotonic (time_varying_relation circulating_copy))
+(positiveExampleComment circulating_copy "a paperback of Moby-Dick out on loan")
+;; A copy passes between the two marks and stays the same copy. A disjoint would make
+;; every copy the catalogue moves a clash, since memberships are checked without time.
+;; kb-integrity's :open-sibling-pair does not read the declaration and reports the pair.
+(set/monotonic (diachronicallyDisjoint reference_copy circulating_copy))
+(termsRelated reference_copy circulating_copy)
+
+;; A first edition is rigid, so it sits below book-copy and not below reference_copy:
+;; "first editions are reference copies" is a default about shelving, stated as a rule.
+(set/monotonic (unary_predicate first_edition_copy))
+(comment first_edition_copy "A book-copy from the first printing of the first edition of a book-work it carries. Rigid: a first edition stays one for as long as it exists, on whichever shelf the library keeps it.")
+(set/monotonic (time_invariant_relation first_edition_copy))
+(positiveExampleComment first_edition_copy "an 1851 copy of Moby-Dick from the first printing")
+(negativeExampleComment first_edition_copy "a copy from a later printing of the first edition")
+(set/monotonic (genl first_edition_copy book-copy))
+;; A branch lends a first edition, or shelves it as reference.
+(set/monotonic (orthogonal collection_copy first_edition_copy))
+
+;; ==== the collection =======================================================
+
+(comment inCollectionOf "(inCollectionOf ?copy ?library) means that ?library's catalogue lists ?copy in its collection. A copy another library deposits is in the collection that lists it, whoever owns it.")
+(set/monotonic (instance_relation_predicate inCollectionOf))
+(set/monotonic (time_varying_relation inCollectionOf))
+(set/monotonic (arg inCollectionOf 1 collection_copy))
+;; No type below organization names a library, and no rule of the theory reads one.
+(set/monotonic (arg inCollectionOf 2 organization))
+;; Not (genlInverse inCollectionOf owns): owns takes a person first, and a deposited
+;; copy is in a collection whose library does not own it.
+;; A copy is in one collection at a time and moves between branches, so each value is
+;; stated in the time slice it holds in.
+(set/monotonic (functional inCollectionOf))
+(predAllSpecified inCollectionOf collection_copy)
+
+;; ==== loans ================================================================
+;; A loan runs from the checkout to the return with no gap, so it is an event. Each
+;; participant relation takes the loan first and sits below actor, and abstract.txt makes
+;; every binary spec of actor a situation_predicate.
+
+(set/monotonic (unary_predicate copy_loan))
+(comment copy_loan "An event in which a library lends a collection copy to a borrower, from the checkout to the return. A renewal extends the loan, and a copy returned and checked out again starts a second loan.")
+(set/monotonic (time_invariant_relation copy_loan))
+(positiveExampleComment copy_loan "Ann's three-week loan of a paperback of Moby-Dick from the Dover branch")
+(negativeExampleComment copy_loan "reading a reference copy at a desk in the branch, which lends nothing")
+;; A loan takes the copy off the shelf and, when late, brings a fine, so it is a cause.
+(set/monotonic (genl copy_loan causal_event))
+(set/monotonic (disjoint copy_loan tool_invocation))
+(set/monotonic (disjoint copy_loan travelling))
+;; kb-integrity suggests (partition causal_event copy_loan travelling), since the two are
+;; the only specs of causal_event the KB states. A fire is a causal event and neither, so
+;; the theory declines the partition.
+
+(comment loanedCopyOf "(loanedCopyOf ?loan ?copy) means that ?copy is a copy lent in ?loan.")
+(set/monotonic (instance_relation_predicate loanedCopyOf))
+(set/monotonic (arg loanedCopyOf 1 copy_loan))
+(set/monotonic (arg loanedCopyOf 2 collection_copy))
+(set/monotonic (genl loanedCopyOf actor))
+;; A book-club kit of ten copies in one bag is checked out as one loan.
+(not (functional loanedCopyOf))
+
+(comment borrowerOf "(borrowerOf ?loan ?person) means that ?person is the borrower in ?loan: the holder of the card the loan is recorded against.")
+(set/monotonic (instance_relation_predicate borrowerOf))
+(set/monotonic (arg borrowerOf 1 copy_loan))
+(set/monotonic (arg borrowerOf 2 person))
+;; Not (genl borrowerOf doneBy): a parent who checks out a copy on a child's card brings
+;; the loan about, and the child is the borrower.
+(set/monotonic (genl borrowerOf actor))
+(set/monotonic (functional borrowerOf))
+
+(comment lenderOf "(lenderOf ?loan ?library) means that ?library lends the copy in ?loan.")
+(set/monotonic (instance_relation_predicate lenderOf))
+(set/monotonic (arg lenderOf 1 copy_loan))
+(set/monotonic (arg lenderOf 2 organization))
+(set/monotonic (genl lenderOf actor))
+(set/monotonic (functional lenderOf))
+
+;; ==== the kind of loan of one copy =========================================
+;; CxTra names the happening kind of acting on one resource with a function, and states
+;; a grant as (able ?principal (WriteAccessFn ?resource)). The theory follows the pattern
+;; for the permission to borrow one copy, which may reads.
+
+(comment CopyLoanFn "(CopyLoanFn ?copy) means the happening kind of a loan of ?copy, a kind below copy_loan. A permission to borrow the copy is stated as (may ?person (CopyLoanFn ?copy)).")
+(set/monotonic (reifiable_function CopyLoanFn))
+(set/monotonic (unary_function CopyLoanFn))
+(set/monotonic (functionCorrespondingBinaryPredicate CopyLoanFn loanKindOf))
+(set/monotonic (arg CopyLoanFn 1 collection_copy))
+(set/monotonic (genlResult CopyLoanFn copy_loan))
+
+(comment loanKindOf "(loanKindOf ?copy ?kind) means that ?kind is the happening kind of a loan of ?copy: (CopyLoanFn ?copy) is ?kind.")
+(set/monotonic (binary_predicate loanKindOf))
+(set/monotonic (time_invariant_relation loanKindOf))
+(set/monotonic (arg loanKindOf 1 collection_copy))
+(set/monotonic (genlArg loanKindOf 2 copy_loan))
+(set/monotonic (functional loanKindOf))
+
+;; ==== call numbers =========================================================
+;; The argument check decides a literal value by a :monotonic definition whose conjuncts
+;; are evaluable: a sufficient condition for each form, and one necessary condition that
+;; names both. The edge to string makes the kind decide what the definition leaves open.
+
+(set/monotonic (unary_predicate call_number))
+(comment call_number "A string a library's catalogue shelves a copy by, in one of two forms. The class-number form is three digits, an optional decimal part, a space, and three capital letters, such as \"813.3 MEL\". The Library of Congress form is one or two capital letters and a number, then optionally a space, a point, a capital letter and a number, such as \"PS2384 .M6\".")
+(set/monotonic (time_invariant_relation call_number))
+(set/monotonic (genl call_number string))
+(set/monotonic (defnSufficient call_number (matchesPattern ?x "\\d{3}(\\.\\d+)? [A-Z]{3}")))
+(set/monotonic (defnSufficient call_number (matchesPattern ?x "[A-Z]{1,2}\\d+( \\.[A-Z]\\d+)?")))
+(set/monotonic (defnNecessary call_number (matchesPattern ?x "\\d{3}(\\.\\d+)? [A-Z]{3}|[A-Z]{1,2}\\d+( \\.[A-Z]\\d+)?")))
+;; No string has the call-number form and an address's or a time zone's.
+(set/monotonic (disjoint call_number ip_address))
+(set/monotonic (disjoint call_number timezone))
+
+(comment callNumberOf "(callNumberOf ?copy ?string) means that the catalogue of ?copy's library shelves ?copy by the call number ?string. A reclassified copy takes a new call number.")
+(set/monotonic (binary_predicate callNumberOf))
+(set/monotonic (instance_relation_predicate callNumberOf))
+(set/monotonic (time_varying_relation callNumberOf))
+(set/monotonic (arg callNumberOf 1 collection_copy))
+(set/monotonic (arg callNumberOf 2 call_number))
+(set/monotonic (functional callNumberOf))
+
+;; ==== the right to borrow ==================================================
+;; The branch's lending policy. A rule concludes each permission, since memberOf and may
+;; relate different kinds of thing and no edge joins them.
+
+(comment suspendedFrom "(suspendedFrom ?person ?library) means that ?library has suspended ?person's right to borrow from it. The suspension ends when the library lifts it.")
+(set/monotonic (instance_relation_predicate suspendedFrom))
+(set/monotonic (time_varying_relation suspendedFrom))
+(set/monotonic (arg suspendedFrom 1 person))
+(set/monotonic (arg suspendedFrom 2 organization))
+;; Two libraries can suspend one member.
+(not (functional suspendedFrom))
+
+;; A member may borrow from the library it belongs to, unless the library suspended it.
+;; One conclusion per member, and the exception and the dilemma read it, so it is forward.
+(exceptWhen (suspendedFrom ?p ?lib)
+  (set/defaultRule (set/forwardRule (implies (and (memberOf ?p ?lib)) (may ?p copy_loan)))))
+;; The excepted case's own conclusion.
+(set/defaultRule (set/forwardRule (implies (and (suspendedFrom ?p ?lib)) (not (may ?p copy_loan)))))
+;; Staff may borrow for their work, under their employment. A suspended staff member is a
+;; dilemma between this rule and the one above, and the theory ranks neither.
+(set/defaultRule (set/forwardRule (implies (and (worksFor ?p ?lib)) (may ?p copy_loan))))
+(acknowledgedFinding :rule-clash
+  (RulePairFn (Quote (implies (suspendedFrom ?p ?lib) (not (may ?p copy_loan))))
+              (Quote (implies (worksFor ?p ?lib) (may ?p copy_loan))))
+  "A suspended member of staff is left a dilemma: the desk decides, and the brave and cautious readings answer it both ways.")
+
+;; Per copy: a circulating copy may be borrowed, and a reference copy may not. The extent
+;; is members times copies, and no read needs it stored, so both rules are backward.
+(implies (and (may ?p copy_loan) (circulating_copy ?c)) (may ?p (CopyLoanFn ?c)))
+(implies (and (may ?p copy_loan) (reference_copy ?c)) (not (may ?p (CopyLoanFn ?c))))
+(acknowledgedFinding :rule-clash
+  (RulePairFn (Quote (implies (and (circulating_copy ?c) (may ?p copy_loan)) (may ?p (CopyLoanFn ?c))))
+              (Quote (implies (and (reference_copy ?c) (may ?p copy_loan)) (not (may ?p (CopyLoanFn ?c))))))
+  "The catalogue marks a copy reference or for circulation at any one time, so both antecedents hold only for a copy a branch states both, and the clash then reports that error.")
+;; life.txt's can rule reads may, and each denial here clashes with it only where the
+;; permission and its denial already clash.
+(acknowledgedFinding :rule-clash
+  (RulePairFn (Quote (implies (and (able ?var3 ?var4) (may ?var3 ?var4)) (can ?var3 ?var4)))
+              (Quote (implies (and (reference_copy ?c) (may ?p copy_loan)) (not (may ?p (CopyLoanFn ?c))))))
+  "The can rule fires only on the permission this rule denies, so the two clash only where the permission and its denial already do.")
+(acknowledgedFinding :rule-clash
+  (RulePairFn (Quote (implies (and (able ?var3 ?var4) (may ?var3 ?var4)) (can ?var3 ?var4)))
+              (Quote (implies (suspendedFrom ?p ?lib) (not (may ?p copy_loan)))))
+  "The can rule fires only on the permission this rule denies, so the two clash only where the permission and its denial already do.")
+
+;; A member who keeps three or more copies past their due dates is suspended until one is
+;; returned. The suspension is the member rule's exception, and no rule concludes memberOf
+;; or keepsOverdue from may, so the rule set stays stratified.
+(set/forwardRule
+  (implies (and (memberOf ?p ?lib) (agg/count ?n ?c (keepsOverdue ?p ?c)) (lessThan 2 ?n))
+           (suspendedFrom ?p ?lib)))
+
+;; ==== overdue copies and the loan state ====================================
+;; A loan is a happening, and core.txt concludes every type below happening
+;; time_invariant_relation, so the overdue state is a relation between the member and
+;; the copy and not a type of loan.
+
+(comment keepsOverdue "(keepsOverdue ?person ?copy) means that ?person borrowed ?copy and has kept it past its due date. The relation ends when ?copy is returned.")
+(set/monotonic (instance_relation_predicate keepsOverdue))
+(set/monotonic (time_varying_relation keepsOverdue))
+(set/monotonic (arg keepsOverdue 1 person))
+(set/monotonic (arg keepsOverdue 2 collection_copy))
+;; A member keeps several copies overdue: the count rule needs three.
+(not (functional keepsOverdue))
+
+;; The circulation system records each checkout and return as an event with its moment,
+;; and the desk asks whether a copy was out at a moment between them, so the state is a
+;; fluent. A branch states the narrative with happens, initiates and terminates.
+(comment OnLoanFn "(OnLoanFn ?copy) means the state of ?copy being out on loan: a checkout starts it and a return ends it.")
+(set/monotonic (reifiable_function OnLoanFn))
+(set/monotonic (unary_function OnLoanFn))
+(set/monotonic (arg OnLoanFn 1 collection_copy))
+(set/monotonic (result OnLoanFn fluent))
+;; A copy's application names one state for as long as the copy exists, as time.txt
+;; states for CxTimeFn.
+(set/monotonic (time_invariant_relation OnLoanFn))
+
+;; ==== fines ================================================================
+;; The shipped KB has no currency. A cent is a hundredth of a dollar by definition, so
+;; both units ship with the theory. The blocks follow measure.txt's. An amount of money has
+;; no physical extent, and the shipped KB has no wider type for a dimension than
+;; physical_dimension.
+
+(comment Money "The dimension of an amount of money in United States currency. Its base unit is USDollar.")
+(physical_dimension Money)
+
+(comment USDollar "The base unit of money in United States currency: one dollar.")
+(unit_of_measure USDollar)
+(set/monotonic (dimensionOf USDollar Money))
+(set/monotonic (conversionFactor USDollar USDollar 1))
+
+(comment USCent "A hundredth of a United States dollar.")
+(unit_of_measure USCent)
+(set/monotonic (dimensionOf USCent Money))
+(set/monotonic (conversionFactor USCent USDollar 0.01))
+
+(comment balanceOwedBy "(balanceOwedBy ?person ?amount) means that ?person owes the library ?amount in fines.")
+(set/monotonic (instance_relation_predicate balanceOwedBy))
+(set/monotonic (time_varying_relation balanceOwedBy))
+(set/monotonic (arg balanceOwedBy 1 person))
+(set/monotonic (arg balanceOwedBy 2 measure))
+(set/monotonic (functional balanceOwedBy))
+
+;; A member who owes more than five dollars is suspended until the balance is paid down.
+(set/forwardRule
+  (implies (and (memberOf ?p ?lib) (balanceOwedBy ?p ?amt)
+                (quantityGreaterThan ?amt (QuantityFn 5 USDollar)))
+           (suspendedFrom ?p ?lib)))

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Single source for the site logo mark, referenced from every page as
+         <svg class="brand-mark" ...>
+           <use class="mk-dark"  href="/logo.svg#logo"/>
+           <use class="mk-light" href="/logo.svg#logo-light"/>
+         </svg>
+       style.css shows one <use> and hides the other based on data-theme.
+       Two hardcoded variants (not CSS vars) because Chrome does NOT inherit
+       custom properties across an external <use> boundary. For the same reason
+       the rainbow rung is drawn as solid <rect> segments, not a gradient:
+       Firefox does NOT resolve a paint-server url(#…) reference across an
+       external <use>, so a gradient-stroked line renders invisible off-site.
+       The segments sample the old 7-stop spectrum (x 7.2..24.8, the span left
+       visible between the r=3.2 nodes); the padded ends sit under the nodes. -->
+  <symbol id="logo" viewBox="0 0 32 32">
+    <path fill="#ac92ec" d="M 6.25 24.8 L 13.35 12.5 L 14.47 13.15 L 14.4 8.38 L 10.23 10.7 L 11.35 11.35 L 4.25 23.65 z"/>
+    <path fill="#ac92ec" d="M 27.75 23.65 L 20.65 11.35 L 21.77 10.7 L 17.6 8.38 L 17.53 13.15 L 18.65 12.5 L 25.75 24.8 z"/>
+    <g stroke="none">
+      <rect x="4.000" y="25.29" width="1.483" height="2.2" fill="#ef4444"/>
+      <rect x="5.333" y="25.29" width="1.483" height="2.2" fill="#ef4444"/>
+      <rect x="6.667" y="25.29" width="1.483" height="2.2" fill="#ef4642"/>
+      <rect x="8.000" y="25.29" width="1.483" height="2.2" fill="#f45b2d"/>
+      <rect x="9.333" y="25.29" width="1.483" height="2.2" fill="#f87019"/>
+      <rect x="10.667" y="25.29" width="1.483" height="2.2" fill="#f38d10"/>
+      <rect x="12.000" y="25.29" width="1.483" height="2.2" fill="#ecab0a"/>
+      <rect x="13.333" y="25.29" width="1.483" height="2.2" fill="#a8b925"/>
+      <rect x="14.667" y="25.29" width="1.483" height="2.2" fill="#4fc14b"/>
+      <rect x="16.000" y="25.29" width="1.483" height="2.2" fill="#1fc26e"/>
+      <rect x="17.333" y="25.29" width="1.483" height="2.2" fill="#19bc8e"/>
+      <rect x="18.667" y="25.29" width="1.483" height="2.2" fill="#19b1b0"/>
+      <rect x="20.000" y="25.29" width="1.483" height="2.2" fill="#2b98d6"/>
+      <rect x="21.333" y="25.29" width="1.483" height="2.2" fill="#4080f6"/>
+      <rect x="22.667" y="25.29" width="1.483" height="2.2" fill="#646ff6"/>
+      <rect x="24.000" y="25.29" width="1.483" height="2.2" fill="#875ef6"/>
+      <rect x="25.333" y="25.29" width="1.483" height="2.2" fill="#8b5cf6"/>
+      <rect x="26.667" y="25.29" width="1.483" height="2.2" fill="#8b5cf6"/>
+    </g>
+    <circle cx="16" cy="5.61" r="3.2" fill="#967adc"/>
+    <circle cx="4" cy="26.39" r="3.2" fill="#967adc"/>
+    <circle cx="28" cy="26.39" r="3.2" fill="#967adc"/>
+  </symbol>
+  <symbol id="logo-light" viewBox="0 0 32 32">
+    <path fill="#4b20b6" d="M 6.25 24.8 L 13.35 12.5 L 14.47 13.15 L 14.4 8.38 L 10.23 10.7 L 11.35 11.35 L 4.25 23.65 z"/>
+    <path fill="#4b20b6" d="M 27.75 23.65 L 20.65 11.35 L 21.77 10.7 L 17.6 8.38 L 17.53 13.15 L 18.65 12.5 L 25.75 24.8 z"/>
+    <g stroke="none">
+      <rect x="4.000" y="25.29" width="1.483" height="2.2" fill="#ef4444"/>
+      <rect x="5.333" y="25.29" width="1.483" height="2.2" fill="#ef4444"/>
+      <rect x="6.667" y="25.29" width="1.483" height="2.2" fill="#ef4642"/>
+      <rect x="8.000" y="25.29" width="1.483" height="2.2" fill="#f45b2d"/>
+      <rect x="9.333" y="25.29" width="1.483" height="2.2" fill="#f87019"/>
+      <rect x="10.667" y="25.29" width="1.483" height="2.2" fill="#f38d10"/>
+      <rect x="12.000" y="25.29" width="1.483" height="2.2" fill="#ecab0a"/>
+      <rect x="13.333" y="25.29" width="1.483" height="2.2" fill="#a8b925"/>
+      <rect x="14.667" y="25.29" width="1.483" height="2.2" fill="#4fc14b"/>
+      <rect x="16.000" y="25.29" width="1.483" height="2.2" fill="#1fc26e"/>
+      <rect x="17.333" y="25.29" width="1.483" height="2.2" fill="#19bc8e"/>
+      <rect x="18.667" y="25.29" width="1.483" height="2.2" fill="#19b1b0"/>
+      <rect x="20.000" y="25.29" width="1.483" height="2.2" fill="#2b98d6"/>
+      <rect x="21.333" y="25.29" width="1.483" height="2.2" fill="#4080f6"/>
+      <rect x="22.667" y="25.29" width="1.483" height="2.2" fill="#646ff6"/>
+      <rect x="24.000" y="25.29" width="1.483" height="2.2" fill="#875ef6"/>
+      <rect x="25.333" y="25.29" width="1.483" height="2.2" fill="#8b5cf6"/>
+      <rect x="26.667" y="25.29" width="1.483" height="2.2" fill="#8b5cf6"/>
+    </g>
+    <circle cx="16" cy="5.61" r="3.2" fill="#502daa"/>
+    <circle cx="4" cy="26.39" r="3.2" fill="#502daa"/>
+    <circle cx="28" cy="26.39" r="3.2" fill="#502daa"/>
+  </symbol>
+</svg>

@@ -1,0 +1,10 @@
+# Per-file prose budget for scripts/check-prose.py: the count of P1-P6 hits each file
+# is allowed to carry (the engine's CONTRIBUTING.md §3.10).
+#
+# Format: <count>\t<path>\t<reason>.  A file absent from this list is held at ZERO,
+# so a new file and a rewritten one are clean by default.
+#
+# `--update` LOWERS a count.  It never raises one, and it never adds a file this list
+# does not name.  Raising a count or adding a file is a hand edit that carries its reason
+# on the line, so a regression shows up in the diff.  A file whose real count is below
+# its budget fails until `--update` lowers the count.
