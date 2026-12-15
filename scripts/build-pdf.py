@@ -16,7 +16,7 @@ palettes.
 
 The markdown is the source: pandoc turns each page into HTML, this script sets the code
 blocks (each term coloured by its naming role and each paren by its depth, as the KB
-browser colours them) and the figures (SVG files the browser drew, under a page's
+browser colours them) and the figures (SVG files `lein figures` drew, under a page's
 `figures/`), and headless Chromium prints the result with pdf/book.css or pdf/slides.css.
 The book's front matter carries a legend page that keys those colours.
 
@@ -101,11 +101,16 @@ def run(cmd, **kw):
 
 def chrome(args, out_html):
     """Runs Chromium headless on `out_html` with `args`; returns its stdout."""
+    # GitHub's Ubuntu runner restricts unprivileged user namespaces, so Chromium's
+    # sandbox aborts (SIGABRT) mid-render, and its /dev/shm is small. Both flags are
+    # harmless for the trusted local HTML this renders.
+    isolation = (["--no-sandbox", "--disable-dev-shm-usage"]
+                 if sys.platform.startswith("linux") else [])
     with tempfile.TemporaryDirectory(prefix="edu-chrome-") as profile:
         cmd = [CHROME, "--headless", "--disable-gpu", "--no-first-run",
                "--no-default-browser-check", f"--user-data-dir={profile}",
                "--allow-file-access-from-files", "--run-all-compositor-stages-before-draw",
-               "--virtual-time-budget=60000", *args, out_html.as_uri()]
+               "--virtual-time-budget=60000", *isolation, *args, out_html.as_uri()]
         return run(cmd, timeout=1800).stdout
 
 
@@ -530,7 +535,7 @@ def legend_html():
 <h1 class="front-title">Reading the code and figures</h1>
 <p>The book colours what the KB stores as the KB browser colours it in its
 <span class="only-light">light</span><span class="only-dark">dark</span> theme, and sets it in
-Hasklig.</p>
+Vaelii Mono.</p>
 <h2>Terms</h2>
 <p>A term takes the colour of its naming role: its text in the dark theme, its band in the
 light theme. The book reads the role from the term's spelling, and for a term heading a
@@ -560,8 +565,11 @@ introduces the value the form before it returns, the grey text after <code><span
 is a comment, and a Clojure keyword such as <code><span class="t-kw">:strength</span></code> is teal:</p>
 {code_block(LEGEND_SESSION.split(chr(10)), "clojure run")}
 <h2>Figures</h2>
-<p>A figure is a concept graph the KB browser draws. A box holds a term in its role's
-colour. The tinted box with the heavier border is the term the figure is about.</p>
+<p>A figure is a concept graph the KB browser draws, or a constraint network drawn from
+<code>qualitative-network</code>. A box holds a term in its role's colour. In a concept
+graph, the tinted box with the heavier border is the term the figure is about. A
+constraint network labels each edge with the relations still possible, and its timeline
+draws an interval as a bar and an instant as a tick.</p>
 <div class="legend-graph-box">{LEGEND_GRAPH}</div>
 <p>A blue arrow points from a type to a type it is under (<code>genl</code>). A dashed blue
 arrow points from a context to a context whose content it sees (<code>genlCx</code>). An
@@ -1183,11 +1191,13 @@ The license's full text is the file LICENSE in the repository,
 write to support@vaelii.com.</p>
 <p>Every session in this book is a program <code>lein test</code> runs against Vaelii at
 revision {html.escape(ed["engine"][:9])}, and the test fails on a <code>;=&gt;</code> value
-the engine does not return. Every figure is a graph the Vaelii browser drew over the KB of the session above it.</p>
+the engine does not return. Every figure is a graph drawn over the KB of the session above
+it: the Vaelii browser draws a concept graph, proof or vantage, and
+<code>qualitative-network</code> supplies a constraint network or timeline.</p>
 <p>Version {html.escape(ed["version"])}, built from commit {html.escape(ed["commit"])} of
 {html.escape(ed["date"])}.</p>
 <p>Set in Atkinson Hyperlegible Next (Braille Institute of America), with the headings in
-Atkinson Hyperlegible Soft (Namesake Collaborative, after Next), and Hasklig (after Adobe's
+Atkinson Hyperlegible Soft (Namesake Collaborative, after Next), and Vaelii Mono (after Hasklig and Adobe's
 Source Code Pro), all under the SIL Open Font License 1.1.</p>
 </section>"""))
 

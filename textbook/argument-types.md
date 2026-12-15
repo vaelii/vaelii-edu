@@ -154,9 +154,15 @@ each fact an argument declaration holds inert.
 - *Engine.* The entailing reading is the default. Each derived membership is a sentex
   justified by the fact and the declaration. The justification also holds the `genlCx`
   edges through which the fact's context sees the declaration, and any `genl` edges the
-  declaration descends through. A mint is not stored while a believed membership already says the
-  same thing more specifically. The derived membership is ordinary content: rules fire on
-  it and the separation check reads it.
+  declaration descends through. Every mint is stored. With
+  `VAELII_PRUNE_SUBSUMED_MINTS` on (the default), a mint is withheld while a believed
+  membership already says the same thing more specifically; `=0` stores every mint.
+  Pruning changes the stored record count and no answer a goal is asked: a membership
+  nogood that holds the withheld mint's type re-creates the record, and the settle
+  places the nogood. Reads of the stored records show the withheld mints: `describe`'s
+  `:types`, `direct-specs`, a preview's `:believed-removed` list, and the level a goal
+  first answers at. The derived membership is ordinary content: rules fire on it and
+  the separation check reads it.
 - *Engine.* When the filler holds a type the taxonomy separates from the declared one, the
   derivation is a clash. `assert` stores the fact and the settle places the nogood;
   `try-assert` refuses the fact with `:definitional-clash`. A value is convicted outright,

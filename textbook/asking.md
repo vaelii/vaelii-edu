@@ -390,10 +390,14 @@ closest with `why-not` and `{:nearest n}`.
   graph to read. `argue` searches instead: with no `:max-depth` it reads as `ask` does,
   and with one as `query` does. `:for-derivation` is the proof tree, and a leaf a prover
   answered names the stored records under `:supports`.
-- *Engine.* `why-not` on a sentence nothing stores answers `:not-stored`. With
-  `{:nearest n}` it runs a bounded backward search and lists the n rules that came
-  closest, each with its satisfied and `:missing` antecedents in the rule's own variable
-  names. The search runs only when the option asks for it.
+- *Engine.* `why-not` on a sentence nothing stores answers `:not-stored`. `:unmentioned`
+  names each predicate the asking context has never seen. `:stored-in` names the contexts
+  that store it out of the reader's view, `nil` when the KB names it nowhere, or
+  `:unscanned` when its postings exceed the walk's bound. The key rides `why-not`'s
+  sentence arity, every `query-status` depth, and the first step of `ask-within` and
+  `prove-within`. With `{:nearest n}` it runs a bounded backward search and lists the n
+  rules that came closest, each with its satisfied and `:missing` antecedents in the
+  rule's own variable names. The search runs only when the option asks for it.
 - *Maintenance.* Handles are allocated in assertion order, so a trace that prints handles
   names other numbers after the same KB loads in another order
   ([Reflection](reflection.md#content-not-handle)). A trace by content compares across

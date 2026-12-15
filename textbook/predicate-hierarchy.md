@@ -305,9 +305,10 @@ names the edge in its support, as it names `(genl volunteersFor memberOf)` for
 
 **Audit.** Run `kb-integrity` and read `:genl-arg-widening`. Each finding names the spec,
 the genl, the position, the spec's type and the type the genl demands; a spec type the
-demanded type subsumes is compatible and is not reported. The pass reads `arg`
-declarations and `genl` edges only, so compare `genlArg` declarations and `genlInverse`
-edges by hand.
+demanded type subsumes is compatible and is not reported. A finding through a
+`genlInverse` edge carries `:genl-inverse true`, and `:arg` names the spec's position. The
+pass reads `arg` declarations, `genl` edges and `genlInverse` edges, so compare `genlArg`
+declarations by hand.
 
 ## negates: separating two relations
 

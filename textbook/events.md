@@ -10,7 +10,9 @@
 - **Assumes:** [The economy of statements](economy.md) (**DRY**), [Argument types](argument-types.md).
 
 `core.txt` partitions `situation` into `fluent` and `happening`, and states `(intersection
-event uninterrupted happening)`: an event is a happening with no gap in it. An event is a term of its own, so the KB can say who did
+event uninterrupted happening)`: an event is a happening with no gap in it. It also states
+`(genl situation causal)`: every situation, an event included, can be a cause. An event is
+a term of its own, so the KB can say who did
 it, what went into it, what it left behind and when it happened, each as a separate
 sentence.
 
@@ -201,7 +203,7 @@ hierarchy:
 
 ```clojure
 (set/monotonic (genl flying travelling))
-(set/monotonic (genl travelling causal_event))
+(set/monotonic (genl travelling event))
 (genlArg able 2 happening)
 (transitiveInArg able 2 genl)
 ```
@@ -243,7 +245,7 @@ then states that the bird is a penguin.
   ([Belief and defeat](belief-and-defeat.md#undercut-and-rebut)), so the travelling
   answer has no believed claim to reach from and is not answered.
 - *Maintenance.* `(genl flying travelling)` serves the events and the abilities together,
-  and `travelling` being a `causal_event` is stated once for both. A separate ability type
+  and `travelling` being an `event` is stated once for both. A separate ability type
   would need a parallel hierarchy kept in step with the events by hand.
 
 **Why not the other ways.** `oe-defenses.md` weighs an `ability` type whose instances are

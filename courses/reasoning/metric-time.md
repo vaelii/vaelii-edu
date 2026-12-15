@@ -161,9 +161,12 @@ through, and clamping at 0 is monotone. ∎
   ([stp.md](https://github.com/vaelii/vaelii/blob/main/docs/stp.md#both-verdicts-are-read-to-the-tolerance);
   `stp_test/noise-a-chain-accumulates-does-not-close-a-cycle`).
 - **Magnitudes normalize to the dimension's base unit.** Constraints in minutes and
-  hours compose, and constraints of two dimensions are refused and reported
+  hours compose. A pair of constraints whose dimensions differ and which share an instant
+  or a calendar moment is a region. The settle defeats the weaker fact and builds the
+  metric network from the facts left believed. An equal-strength pair is a dilemma
   ([stp.md](https://github.com/vaelii/vaelii/blob/main/docs/stp.md#constraints-are-measures);
-  `stp_test/constraints-of-two-dimensions-are-refused-and-reported`).
+  `stp_test/a-mixed-dimension-pair-is-defeated-and-the-entailed-interval-relation-stays`,
+  `stp_test/a-mixed-dimension-pair-is-a-dilemma-and-empties-the-interval-network`).
 - **`startOf` and `endOf` feed the endpoint reading to the interval network.** The reading
   is the R_E of Definition 9.5, sound and not sharp, and it runs from metric to
   qualitative only ([stp.md](https://github.com/vaelii/vaelii/blob/main/docs/stp.md#the-bridge-startof-and-endof);

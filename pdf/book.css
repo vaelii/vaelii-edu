@@ -2,7 +2,7 @@
 
    The faces and colours are the KB browser's and vaelii.com's: Atkinson Hyperlegible Next
    sets English below 12pt and Atkinson Hyperlegible Soft sets it at 12pt and above (the
-   headings and titles), Hasklig sets what the KB stores, and a term inside a code block
+   headings and titles), Vaelii Mono sets what the KB stores, and a term inside a code block
    takes the colour of its naming role from the browser's palette. A framed region
    carries its title in its top border, as a region of the browser does.
 
@@ -27,16 +27,15 @@
 @font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
 @font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
 @font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; }
-@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
-@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
-@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
-@font-face { font-family: "Hasklig"; src: url("font/Hasklig-SemiboldIt.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Vaelii Mono"; src: url("font/VaeliiMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Vaelii Mono"; src: url("font/VaeliiMono-It.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Vaelii Mono"; src: url("font/VaeliiMono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
 
 :root {
   --prose: "Atkinson Hyperlegible Next", "Apple Symbols", ui-sans-serif, sans-serif;
   --display: "Atkinson Hyperlegible Soft", "Apple Symbols", ui-sans-serif, sans-serif;
-  --mono:  "Hasklig", "Apple Symbols", ui-monospace, Menlo, monospace;
-  /* the browser's x-height match: Hasklig set 10% up lines up with the prose around it */
+  --mono:  "Vaelii Mono", "Apple Symbols", ui-monospace, Menlo, monospace;
+  /* the browser's x-height match: Vaelii Mono set 10% up lines up with the prose around it */
   --x-height: .535;
 
   --paper: #ffffff;

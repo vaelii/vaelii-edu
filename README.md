@@ -38,8 +38,9 @@ lists its codes.
 
 `python3 scripts/build-pdf.py all` prints the textbook and both courses' slides to
 `target/pdf/`, each in a light and a dark theme, and a release carries the six PDFs as
-assets. The figures are concept graphs the Vaelii browser draws, and `lein figures`
-redraws them. CONTRIBUTING.md has the details.
+assets. The figures are concept graphs the Vaelii browser draws, or constraint networks
+and timelines drawn from `qualitative-network` with the browser's SVG primitives.
+`lein figures` redraws them. CONTRIBUTING.md has the details.
 
 ## License
 

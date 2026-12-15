@@ -56,20 +56,18 @@ This deck summarises the unit [The theory as one file](../the-theory-as-one-file
 | Finding | Fix, or the reason it stays |
 |---|---|
 | `keepsOverdue` and `suspendedFrom` decide no relation property | a `not functional` sentence for each, banked |
-| `copy_loan` is open with `causal_event` and with `acausal_event` | `(genl copy_loan causal_event)`, and the edge to `event` it derives is retracted |
-| eight more pairs are open, seven of them with `copy_loan`, `call_number` or `book-copy` | the new parent settles `copy_loan`'s pairs with `spatial_event` and `image_viewing`; `disjoint` for the other five and for `copy_loan` and `travelling`; `orthogonal` for `collection_copy` and `first_edition_copy` |
+| nine more pairs are open, eight of them with `copy_loan`, `call_number` or `book-copy` | `disjoint` for `copy_loan`'s four pairs and for `call_number`'s and `book-copy`'s four; `orthogonal` for `collection_copy` and `first_edition_copy` |
 | `circulating_copy` and `reference_copy` are open | kept: the pass does not read their `diachronicallyDisjoint` |
-| a partition of `causal_event` into loans and journeys is suggested | declined with a `;;` note: a fire is a causal event, neither a loan nor a journey |
 
 ## The separation counts
 
 | Status | Without the theory | With it |
 |---|---|---|
-| `:disjoint` | 48,849 | 51,332 |
-| `:unknown` | 8,376 | 8,659 |
-| `:genl` | 1,908 | 1,972 |
-| `:spec` | 1,940 | 1,959 |
-| `:orthogonal` | 1,055 | 1,058 |
+| `:disjoint` | 48,641 | 51,137 |
+| `:unknown` | 8,236 | 8,499 |
+| `:genl` | 1,899 | 1,963 |
+| `:spec` | 1,951 | 1,969 |
+| `:orthogonal` | 1,049 | 1,052 |
 
 ## The vocabulary change
 

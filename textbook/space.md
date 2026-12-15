@@ -60,8 +60,11 @@ A composed declaration of a region of the world, and of a region of an abstract 
 registers, one per calculus: `:rcc8`, `:cardinal`, `:relative` and `:distance`. The
 session registers `:rcc8`, declares two regions of the world and states a cup in a box. It
 reads the regions' types with `describe` ([Search first](search-first.md)), asks which
-relation answers for each pair, and writes a region as a container. The one change writes
-a region declared only `spatial` as a container.
+relation answers for each pair, and writes a region as a container. The RCC8 relation's
+argument declaration entails `(spatial Parish1)`. The KB already believes
+`(spatiotemporal Parish1)`, which is more specific, so pruning withholds the minted
+record and `describe`'s `:types` answers the two stored types. The one change writes a
+region declared only `spatial` as a container.
 
 ```clojure run
 (def kb (starter/load-into (v/open-kb {})))

@@ -29,13 +29,12 @@ as evidence that the sentence is false.
 (abstract.txt):
 
 ```clojure
-(set/monotonic (intersection causal_event causal event))
 (set/monotonic (intersection spatial_event event spatial))
 ```
 
 core.txt's rules for `intersection` derive both directions of the definition. Forward
-rules install the edges `(genl causal_event causal)` and `(genl causal_event event)`, and a
-generated rule concludes `(causal_event X)` from `(causal X)` and `(event X)`. The
+rules install the edges `(genl spatial_event event)` and `(genl spatial_event spatial)`, and a
+generated rule concludes `(spatial_event X)` from `(spatial X)` and `(event X)`. The
 generated rule needs the combined kind's arity, as
 [Siblings and intersections](siblings.md#factor-out-commonalities) shows. A rule's
 antecedents are written in the order a reader finds natural, as in abstract.txt's rule

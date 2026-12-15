@@ -82,21 +82,23 @@ classes have. The helper `siblings` reads the `:siblings` rows of `describe`'s
 ```
 
 The second session reads the two lepidopteran stages, which organism.txt states
-`diachronicallyDisjoint`, with one larva stated a member of both. The change states them
-`disjoint` instead.
+`diachronicallyDisjoint`, with one larva a caterpillar in 2026 and a butterfly in 2027.
+The change states the butterfly in the caterpillar's own slice.
 
 ```clojure run
 (def kb (starter/load-into (v/open-kb {})))
 (v/assert kb '(genlCx CxSib CxWell) 'CxUniverse)
 (v/ask? kb '(diachronicallyDisjoint caterpillar butterfly) 'CxSib)  ;=> true
 (v/subsumption-status kb 'caterpillar 'butterfly 'CxSib)            ;=> :unknown
-(v/assert kb '(caterpillar Larva1) 'CxSib)
-(v/assert kb '(butterfly Larva1) 'CxSib)
-(v/contradictions kb 'CxSib)                                        ;=> []
+(def larva (list 'CxTimeFn 'CxSib (list 'YearFn 2026)))
+(def adult (list 'CxTimeFn 'CxSib (list 'YearFn 2027)))
+(v/assert kb '(caterpillar Larva1) larva)
+(v/assert kb '(butterfly Larva1) adult)
+(v/contradictions kb larva)                                        ;=> []
 
-;; the stages stated disjoint
-(v/assert kb '(disjoint caterpillar butterfly) 'CxSib {:strength :monotonic})
-(map :sentence (v/contradictions kb 'CxSib))
+;; the same slice holds both memberships, so their times meet
+(v/assert kb '(butterfly Larva1) larva)
+(map :sentence (v/contradictions kb larva))
 ;=> ((contradicts (butterfly Larva1) (caterpillar Larva1)))
 ```
 
@@ -116,11 +118,13 @@ The second session reads the two lepidopteran stages, which organism.txt states
   clash. The membership turns each pair `:disjoint` and the crab's memberships into a
   nogood. Both sides are `:default`, so `contradictions` reports a dilemma
   ([Belief and defeat](belief-and-defeat.md#three-verdicts)).
-- *Engine.* A stage stated `diachronicallyDisjoint` from its sibling places no clash,
-  because the engine checks no membership against the relation
-  ([#189](https://github.com/vaelii/vaelii/issues/189)). A `disjoint` between the
-  stages places a clash on every organism recorded at both stages, as the larva's
-  memberships show. The comment on `caterpillar` tells a reader why the stage has no
+- *Engine.* A stage stated `diachronicallyDisjoint` from its sibling places a clash only
+  where one term holds both memberships in contexts whose times meet. The larva is a
+  caterpillar in 2026 and a butterfly in 2027, and the two slices share no time, so the
+  pair places no clash. The butterfly membership in the larva's own slice meets the
+  caterpillar membership, and the pair places a nogood. A `disjoint` between the stages
+  reads no time: it places a clash wherever one context sees both memberships, whatever
+  their times. The comment on `caterpillar` tells a reader why the stage has no
   `folk_species` membership and no `disjoint` separation.
 - *Maintenance.* A sibling block that matches the others is checked by comparing it with
   them. An unexplained asymmetry makes every later reviewer decide again whether the
@@ -164,12 +168,10 @@ edge:
 `(instance_relation_predicate P)` therefore entails `(binary_predicate P)`, and the
 second membership beside the first is redundant, not a reason to mint an intersection.
 
-**Example.** abstract.txt names the events that can be a cause, and the events located in
-some space, as intersections, and core.txt names a relation that is reflexive, symmetric
-and transitive at once:
+**Example.** abstract.txt names the events located in some space as an intersection, and
+core.txt names a relation that is reflexive, symmetric and transitive at once:
 
 ```clojure
-(set/monotonic (intersection causal_event causal event))
 (set/monotonic (intersection spatial_event event spatial))
 (set/monotonic (intersection equivalence_relation reflexive symmetric transitive))
 ```
@@ -252,4 +254,4 @@ a member of both. The change states the combined kind's arity class.
   four or more types. For each such intersection, the change states the combined kind's
   edges as a workaround while that absence holds.
 - For each new intersection, the combined kind's block states its arity class, such as
-  `(unary_predicate causal_event)`. Without one, no membership rule is generated.
+  `(unary_predicate spatial_event)`. Without one, no membership rule is generated.

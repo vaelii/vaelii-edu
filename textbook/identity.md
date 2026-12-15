@@ -231,13 +231,14 @@ member of each in a time slice of `CxId`:
   ([Time](time.md)). A fact of a type that is only `time_invariant_relation` stays in its
   slice, as `odd_number`'s does above. The narrower kind therefore states more, and the
   `genl` from `eternal_predicate` keeps the rigidity kind `kb-integrity` reads.
-- *Engine.* The engine places no time on a type membership, so it does not tell an
-  instance in both types at once from one in each in turn
-  ([#189](https://github.com/vaelii/vaelii/issues/189)). A `disjoint` between two
+- *Engine.* A type membership carries the time of the context it holds in, and
+  `diachronicallyDisjoint` reads the times of the two memberships' contexts: the pair
+  places a clash only where the times meet. A `disjoint` between two
   anti-rigid stages of one kind makes the organism that passes through both a membership
-  nogood ([Siblings](siblings.md#match-the-siblings) shows the clash), so the stages take
-  `diachronicallyDisjoint`. The engine stores and answers `diachronicallyDisjoint`, and
-  places no clash from it. A `disjoint`
+  nogood wherever one context sees both memberships
+  ([Siblings](siblings.md#match-the-siblings) shows the clash), so the stages take
+  `diachronicallyDisjoint`. The engine stores and answers `diachronicallyDisjoint`, and a
+  membership in a slice the other does not meet places no clash. A `disjoint`
   between two rigid kinds is true at every time, so the engine's timeless check is
   correct for it.
 - *Maintenance.* A stated rigidity kind with its deciding case in the comment settles

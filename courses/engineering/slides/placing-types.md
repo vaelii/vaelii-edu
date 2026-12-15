@@ -81,7 +81,7 @@ This deck summarises the unit [Placing types](../placing-types.md).
 ```
 
 - Each status also takes a comment and examples, which this slide omits.
-- The engine checks a membership without time, so a `disjoint` would make every moved copy a clash.
+- A `disjoint` pair reads no time, so it would make every moved copy a clash; `diachronicallyDisjoint` reads the two memberships' contexts' times.
 
 ## One copy, moved between the statuses
 
@@ -95,12 +95,13 @@ This deck summarises the unit [Placing types](../placing-types.md).
   (mono (list 'time_varying_relation t))
   (v/assert kb (list t 'Copy7) 'CxDover))
 (mono '(diachronicallyDisjoint reference_copy circulating_copy))
-(v/contradictions kb 'CxDover)                                   ;=> []
+(map :sentence (v/contradictions kb 'CxDover))
+;=> ((contradicts (circulating_copy Copy7) (reference_copy Copy7)))
 (v/subsumption-status kb 'reference_copy 'circulating_copy 'CxDover)
 ;=> :orthogonal
 ```
 
-- `:orthogonal` is the engine's answer: no check reads a `diachronicallyDisjoint` sentence ([#189](https://github.com/vaelii/vaelii/issues/189)).
+- `:orthogonal` is the engine's answer; the two memberships in one context place the pair's diachronic clash, because CxDover states no time.
 - The status a copy holds at one time belongs in a context for that time, which unit 9 states.
 
 ## A rigid kind below a status

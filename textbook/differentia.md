@@ -235,10 +235,11 @@ hammer a `tool`. The change states the use as a relation instead, with CxTra's
 - *Engine.* A purpose type admits members of every kind. `tool` under `made` takes in a
   rock used as a hammer, and the partition of `tangible` into `made` and `natural` makes
   the rock's two memberships a nogood: a separation involving the purpose type is false
-  of that rock. The engine places no time on a type membership
-  ([#189](https://github.com/vaelii/vaelii/issues/189)), so it stores a membership that
-  holds only while a thing is in use as if it always held. The role as a relation carries
-  the use, and the rock stays a `formation` with no clash.
+  of that rock. The engine reads a membership's time from its context's `cxTimeOf`; a
+  context that states no time has no `cxTimeOf`, and the membership is read at every
+  time. So the engine stores a membership that holds only while a thing is in use as if
+  it always held. The role as a relation carries the use, and the rock stays a
+  `formation` with no clash.
 - *Maintenance.* The members of a purpose type change whenever uses change, and none of
   those changes is recorded in the KB. A structural type changes members only when things
   are made or destroyed.

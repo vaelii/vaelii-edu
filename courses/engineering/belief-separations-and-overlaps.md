@@ -213,7 +213,7 @@ stays the open question **top unknowns** reports.
 The catalogue marks every copy in the collection reference or circulating, and **Covering,
 separating or partition** asks two questions of the marks. Every collection copy holds a
 mark, so the marks cover the collection. A copy the catalogue moves holds each mark in
-turn, and memberships are checked without time, so the marks do not separate it. The
+turn, and a `disjoint` pair reads no time, so the marks do not separate it. The
 spelling is `covering`. A privately owned copy holds no mark, so the whole is not
 `book-copy`: the theory mints the collection copy.
 

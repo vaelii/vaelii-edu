@@ -389,12 +389,15 @@ outer exception's condition.
   extinct type's rule is not believed and its conclusions go
   ([Exceptions](exceptions.md#the-exception-goes-on-the-rule)).
 - *Engine.* One generator feeds another when its innermost conclusion is a predicate the
-  other reads in an antecedent it generates from. A path of feeds that returns to the
-  generator it starts from is a cycle, and the generator that closes it is refused
-  `:not-stratified`. A feed with no path back is a finite chain and passes. Each
-  generator's assert walks the feeds over every stored generator, so the cycle is refused
-  in either arrival order. A nested generator generates one level further and stops; a
-  cycle would generate without end, so the refusal is on the cycle and not on depth.
+  other reads in an antecedent it generates from. The feed reads the conclusion at each
+  argument arrangement its predicate licences, so a symmetric predicate's mirror counts,
+  and a stored forward rule whose antecedent the conclusion unifies with carries the feed
+  to its consequent. A path of feeds that returns to the generator it starts from is a
+  cycle, and the generator that closes it is refused `:not-stratified`. A feed with no
+  path back is a finite chain and passes. Each generator's assert walks the feeds over
+  every stored generator, so the cycle is refused in either arrival order. A nested
+  generator generates one level further and stops; a cycle would generate without end, so
+  the refusal is on the cycle and not on depth.
 
 **Why not the other ways.** A depth cap on a generator cycle would make the rules stored
 depend on the cap, and on which generator fired first.

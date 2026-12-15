@@ -1,7 +1,7 @@
 # Vaelii
 
 Ontology, Inference, and Truth Maintenance.
-Preliminary Edition, covers Vaelii 0.36.
+Preliminary Edition, covers Vaelii 0.37.
 
 A knowledge base (KB) is a store of sentences in a formal language, read by a program that
 concludes further sentences from them. That program is an inference engine, and Vaelii is
@@ -398,6 +398,7 @@ relies on the feature links back to it.
 | stored and believed are two states: a stored sentence may be defeated, excepted, inert or superseded, and a refused write stores nothing | [Asking the KB](asking.md#stored-not-believed) | [troubleshooting.md](https://github.com/vaelii/vaelii/blob/main/docs/troubleshooting.md#assert-refused-it) |
 | a read reaches an answer by lookup, closure, a rule or a prover; the reasoning levels name which | [Asking the KB](asking.md#the-level-that-answers) | [levels.md](https://github.com/vaelii/vaelii/blob/main/docs/levels.md) |
 | the support of an answer: its justifications, the arguments for it, and the nearest reason a sentence is not believed | [Asking the KB](asking.md#the-support-of-an-answer) | [api.md](https://github.com/vaelii/vaelii/blob/main/docs/api.md#choosing-a-query-function) |
+| a predicate the asking context has never seen, reported under `:unmentioned` | [Asking the KB](asking.md#the-support-of-an-answer) | [troubleshooting.md](https://github.com/vaelii/vaelii/blob/main/docs/troubleshooting.md#a-query-answers-nothing) |
 | a bounded read, and a bound that cut a search, which is not a negative answer | [Asking the KB](asking.md#cut-not-false) | [anytime.md](https://github.com/vaelii/vaelii/blob/main/docs/anytime.md#the-one-idea-bound-a-lazy-stream-keep-the-tail) |
 | an argument declaration entails its type, and the KB holds the conclusion once | [The economy of statements](economy.md#strongest-form) | [argtypes.md](https://github.com/vaelii/vaelii/blob/main/docs/argtypes.md#constraint-and-entailment-readings) |
 | an inverse and a `genlInverse` answered at the read, with nothing stored | [The economy of statements](economy.md#dry) | [inference.md](https://github.com/vaelii/vaelii/blob/main/docs/inference.md#genlinverse-the-fan-with-the-arguments-swapped) |
@@ -411,6 +412,7 @@ relies on the feature links back to it.
 | one-step reads of the hierarchy, and the minimal parents | [The parent](parent.md#walk-down) | [taxonomy.md](https://github.com/vaelii/vaelii/blob/main/docs/taxonomy.md#genl-the-type-hierarchy) |
 | the implicit-genl audit: a `genl` edge the KB would conclude anyway | [The parent](parent.md#broad-under-thing) | [integrity.md](https://github.com/vaelii/vaelii/blob/main/docs/integrity.md#what-an-implicit-genl-finding-means) |
 | a class metatype's membership separates siblings with nothing stored per pair | [Siblings and intersections](siblings.md#match-the-siblings) | [taxonomy.md](https://github.com/vaelii/vaelii/blob/main/docs/taxonomy.md#disjointness) |
+| a diachronic separation clashes only where the two memberships' contexts' times meet | [Siblings and intersections](siblings.md#match-the-siblings) | [time.md](https://github.com/vaelii/vaelii/blob/main/docs/time.md#a-diachronically-disjoint-pair) |
 | rigidity carried down genl, and a rigid type under an anti-rigid one refused | [Identity](identity.md#rigid-and-anti-rigid-types) | [inherit.md](https://github.com/vaelii/vaelii/blob/main/docs/inherit.md) |
 | strength classes, and the three verdicts when two sentences clash | [Belief and defeat](belief-and-defeat.md#three-verdicts) | [nmtms.md](https://github.com/vaelii/vaelii/blob/main/docs/nmtms.md#observation-beats-expectation) |
 | an undercut removes a conclusion's support; a rebut defeats the conclusion | [Belief and defeat](belief-and-defeat.md#undercut-and-rebut) | [inference.md](https://github.com/vaelii/vaelii/blob/main/docs/inference.md#an-edges-reading) |
@@ -464,7 +466,9 @@ relies on the feature links back to it.
 | `abduce` hypothesizes only the predicates granted where the question is asked | [Agents and hypotheses](agents-and-hypotheses.md#what-a-theory-lets-abduce-assume) | [abduction.md](https://github.com/vaelii/vaelii/blob/main/docs/abduction.md#the-abducibility-check) |
 | an aggregate's firing is withdrawn when the count drops | [Agents and hypotheses](agents-and-hypotheses.md#a-count-or-a-sum-in-a-rule) | [aggregate.md](https://github.com/vaelii/vaelii/blob/main/docs/aggregate.md#maintenance-when-the-aggregate-is-a-rule-antecedent) |
 | a merge answers each name from its representative, and retracting `rewriteOf` splits it | [Coreference](coreference.md#what-a-merge-does-to-matching-and-belief) | [equality.md](https://github.com/vaelii/vaelii/blob/main/docs/equality.md#what-a-merge-does) |
+| a symbol a believed `time_point` membership covers is a moment, its points equal to it | [Time](time.md#interval-or-instant) | [time.md](https://github.com/vaelii/vaelii/blob/main/docs/time.md#the-points-of-a-temporal-thing) |
 | an Allen network answers `possible-relations`, and an empty set marks it inconsistent | [Time](time.md#the-known-disjunction) | [qcn.md](https://github.com/vaelii/vaelii/blob/main/docs/qcn.md#unsatisfiability-is-per-component) |
+| a mixed-dimension `temporalDistance` pair is a placed region that strength decides, and the surviving dimension answers | [Time](time.md#what-the-reasoners-do-with-a-stated-relation) | [stp.md](https://github.com/vaelii/vaelii/blob/main/docs/stp.md#constraints-are-measures) |
 | calendar terms answer their endpoints and order at the read | [Time](time.md#calendar-terms) | [time.md](https://github.com/vaelii/vaelii/blob/main/docs/time.md#naming-an-interval-the-calendar-constructors) |
 | a duration is computed as bounds from stated lengths, and a stored total is refused | [Durations](durations.md#computed-never-stated) | [duration.md](https://github.com/vaelii/vaelii/blob/main/docs/duration.md#bounds-not-points) |
 | RCC-8 composes part chains and answers `partOf` | [Space](space.md#partial-knowledge-of-a-pair) | [space.md](https://github.com/vaelii/vaelii/blob/main/docs/space.md#rcc-8-vaeliiimplspace) |

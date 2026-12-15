@@ -2,8 +2,8 @@
 ;; Copyright © 2026 Vaelii LLC and the Vaelii contributors.
 (ns vaelii.edu.sessions-test
   "Runs every ```clojure run block under `textbook/` and `courses/` as a session
-  (`vaelii.edu.session`), and compares every figure under a session with what the KB
-  browser draws (`vaelii.edu.figures`). The fixture pages under
+  (`vaelii.edu.session`), and compares every figure under a session with what its source
+  draws (`vaelii.edu.figures`). The fixture pages under
   `test-resources/sessions/` test the runner itself."
   (:require [clojure.java.io :as io]
             [clojure.string :as str]

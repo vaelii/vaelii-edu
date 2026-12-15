@@ -223,8 +223,9 @@ parts, so each new type is given a path to `thing`.
 | ability to be a cause | `causal`, `acausal` | "A thing either can be a cause or cannot, and a cause is in time" |
 
 The parts cross: a region of space is `intangible` and `spatial`, and a number is `aspatial`
-and `atemporal`. Below the axes, core.txt partitions `temporal` once more, into
-`uninterrupted` and `intermittent`:
+and `atemporal`. core.txt also states `(genl situation causal)`: every situation, an
+event included, can be a cause, so every situation is in the causal part. Below the axes,
+core.txt partitions `temporal` once more, into `uninterrupted` and `intermittent`:
 
 ```clojure
 (set/monotonic (partition temporal uninterrupted intermittent))

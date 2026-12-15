@@ -262,7 +262,9 @@ The change states the argument types of `grazes` and previews the same removal.
 
 The edit names one edge and neither Daisy nor Clover. It would withdraw Daisy's animal
 membership, the classification of `CxFarm` as a non-eternal time slice that membership
-infers, and four conclusions CxBiology's defaults draw from the membership. Once
+infers, and four conclusions CxBiology's defaults draw from the membership. The
+`(predicate eats)` mint the edge supports is withheld while `(binary_predicate eats)`
+is believed, so the list omits it. Once
 `grazes` states its own argument types, Daisy stays an animal through the same removal.
 Clover's food membership still goes, since `grazes` types its second argument `plant` and
 the KB concludes no `food` membership from `plant`. The declaration states that difference

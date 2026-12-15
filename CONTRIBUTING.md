@@ -76,32 +76,33 @@ sets a course's decks in its README's unit order, one slide per 16:9 page.
 
 ## Figures
 
-A figure is a graph a page of the KB browser draws, over the KB the `clojure run` session
-above it builds. Under the session, write an HTML comment holding an EDN map that names the
-page, then an image line whose alt text is the caption, one sentence:
+A figure is a graph the KB browser draws, or a constraint network drawn from
+`qualitative-network`, over the KB the `clojure run` session above it builds. Under the
+session, write an HTML comment holding an EDN map that names the page, then an image line
+whose alt text is the caption, one sentence:
 
 ```markdown
 <!-- figure {:term book :ctx CxLibrary} -->
 ![A book is a conceptual work, and a library copy is a made object.](figures/placing-types-1.svg)
 ```
 
-| Map | The browser page | Draws |
+| Map | The source | Draws |
 |---|---|---|
 | `{:term t :ctx Cx}` | `/term` | `t`'s concept graph: its supertypes and subtypes, its disjoint and covering types, or its relations |
 | `{:page :closure :term t :dir genls :ctx Cx}` | `/closure` | every supertype of `t` (`:dir specs`, every subtype) |
 | `{:page :why :sentence (p A B) :ctx Cx}` | `/why/<handle>` | the proof of the sentence stored in `Cx`: its justifications, their rules and premises, with what is not believed dashed |
-| `{:page :network :calc allen :ctx Cx}` | `/network` | the constraint network the calculus computes over `Cx`, each edge labelled with the relations still possible; `:calc` is `allen`, `point`, `rcc8`, `cardinal`, `relative` or `distance` |
-| `{:page :network :calc allen :ctx Cx :draw timeline}` | `/network` | the timeline of an `allen` or `point` network: a band per part that fixes every pair's relation, an interval a bar and an instant a tick |
+| `{:page :network :calc allen :ctx Cx}` | `qualitative-network`, drawn with the browser's SVG primitives | the constraint network the calculus computes over `Cx`, each edge labelled with the relations still possible; `:calc` is `allen`, `point`, `rcc8`, `cardinal`, `relative` or `distance` |
+| `{:page :network :calc allen :ctx Cx :draw timeline}` | `qualitative-network`, drawn with the browser's SVG primitives | the timeline of an `allen` or `point` network: a band per part that fixes every pair's relation, an interval a bar and an instant a tick |
 | `{:page :vantage :q (p A) :ctx Cx}` | `/vantage` | the sentence (or term) `q` as `Cx`, the contexts it sees and the contexts that see it read it: a card per context, a row per stored match, dashed where that context does not believe it |
 | `{:page :signs :ctx Cx}` | `/signs` | the sign network over `Cx` (a name, or a slice such as `(CxTimeFn CxBath Filling1)`): a node per quantity with its sign and trend, an operator node per sum, product or difference; stated violet, derived green, emptied dashed amber |
 
-`:ctx` is the context the page reads from, and defaults to the browser's. A proof is drawn
-from the sentence's belief, which no context qualifies, so `:ctx` names only where the
-sentence is stored.
+`:ctx` is the context the drawing reads from, and defaults to the browser's. A proof is
+drawn from the sentence's belief, which no context qualifies, so `:ctx` names only where
+the sentence is stored.
 
 `lein figures` draws the file, and `lein figures <path substring>` draws only the figures
 of the pages whose path contains it. `lein test` fails a figure whose file differs from
-what the browser draws. GitHub shows the file, and the PDF build sets the drawing in the
+what its source draws. GitHub shows the file, and the PDF build sets the drawing in the
 page.
 
 ## The PDFs

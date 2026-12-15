@@ -19,11 +19,11 @@ spelling makes the decision visible in every sentence that uses the term.
 
 | role | spelling | examples |
 |---|---|---|
-| individual | CapitalCamelCase | `Muffet`, `Tweety` |
+| individual | CapitalCamelCase, underscores and hyphens allowed | `Muffet`, `Tweety`, `South-Pole` |
 | type (a unary predicate) | snake_case | `dog`, `electronic_device` |
 | predicate (arity 2 or more) | camelCase, lowercase first | `parentOf`, `locatedIn` |
-| function | CapitalCamelCase ending in `Fn` | `TimeOfFn`, `StartFn`, `QuantityFn` |
-| context | `Cx` then CapitalCamelCase | `CxUniverse`, `CxBiology` |
+| function | CapitalCamelCase ending in `Fn`, underscores and hyphens allowed | `TimeOfFn`, `StartFn`, `QuantityFn` |
+| context | `Cx` then CapitalCamelCase, underscores and hyphens allowed | `CxUniverse`, `CxBiology`, `CxStory-Time` |
 | sense | a type, a dash, a lowercase disambiguator | `abrasive-grit` |
 | lexeme | the `lex/` namespace | `lex/fool's_gold` |
 
@@ -31,9 +31,12 @@ The individuals are the test-world's, and the sense and the lexeme are illustrat
 [naming.md](https://github.com/vaelii/vaelii/blob/main/docs/naming.md); the other examples are shipped terms.
 
 Write a membership as the type applied to the individual, `(dog Muffet)`. An underscore
-names a type and a type takes one argument; an interior capital names a relation and a
-relation takes two or more. A bare lowercase word such as `dog`, `alive` or `likes` fits
-both conventions, and its arity decides its role.
+names a type, which takes one argument; an interior capital names a relation, which takes
+two or more. A bare lowercase word such as `dog`, `alive` or `likes` fits both conventions,
+and its arity decides its role. A capitalized name may carry an underscore or a hyphen and
+stays an individual, as `Baby_Penguin` and `South-Pole` do. The `Cx` prefix and the `Fn`
+suffix are markers: a name starting with `Cx` names a context, a name ending in `Fn` names
+a function, and a name carrying a marker without matching its role is refused.
 
 **Example.** A membership, a fact relating two individuals, and a declaration typing a
 relation's value position (the declaration is life.txt's):

@@ -107,8 +107,9 @@ rigid kind `book-copy` ([Rigid and anti-rigid
 types](../../textbook/identity.md#rigid-and-anti-rigid-types)).
 
 A copy passes between the two statuses, so the separation between them is
-`diachronicallyDisjoint`, not `disjoint`. The engine checks a membership without time,
-and a `disjoint` would make every copy the catalogue moves a clash. A first edition stays
+`diachronicallyDisjoint`, not `disjoint`. A `disjoint` pair reads no time, so it would
+make every copy the catalogue moves a clash; `diachronicallyDisjoint` places a clash only
+where the two memberships' contexts' times meet. A first edition stays
 one for as long as it exists, so `first_edition_copy` is rigid. The librarian's "first
 editions are reference copies" cannot be a `genl` edge: a rigid kind below an anti-rigid
 type is the clash Identity's [A kind may sit below a property](../../textbook/identity.md#a-kind-may-sit-below-a-property)
@@ -129,7 +130,7 @@ writes it as a rule.
 (positiveExampleComment circulating_copy "a paperback of Moby-Dick out on loan")
 (set/monotonic (genl circulating_copy book-copy))
 ;; A copy passes between the two marks and stays the same copy. A disjoint would make
-;; every copy the catalogue moves a clash, since memberships are checked without time.
+;; every copy the catalogue moves a clash, since a disjoint pair reads no time.
 (set/monotonic (diachronicallyDisjoint reference_copy circulating_copy))
 (termsRelated reference_copy circulating_copy)
 
@@ -166,11 +167,15 @@ edition kind below a status before placing it below `book-copy`.
 (v/assert kb '(diachronicallyDisjoint reference_copy circulating_copy) 'CxLibrary
           {:strength :monotonic})
 
-;; one copy, moved from the reference shelf to circulation
+;; one copy, marked reference and circulating in the same context
 (v/assert kb '(reference_copy Copy7) 'CxDover)
 (v/assert kb '(circulating_copy Copy7) 'CxDover)
-(v/contradictions kb 'CxDover)                              ;=> []
+(map :sentence (v/contradictions kb 'CxDover))
+;=> ((contradicts (circulating_copy Copy7) (reference_copy Copy7)))
 (v/subsumption-status kb 'reference_copy 'circulating_copy 'CxDover)  ;=> :orthogonal
+(try (v/try-assert kb '(circulating_copy Copy7) 'CxDover)
+     (catch clojure.lang.ExceptionInfo e (select-keys (ex-data e) [:type :violation])))
+;=> {:type :definitional-clash, :violation :diachronic}
 
 ;; a rigid kind below an anti-rigid status
 (v/assert kb '(unary_predicate first_edition_copy) 'CxLibrary)
@@ -186,10 +191,10 @@ edition kind below a status before placing it below `book-copy`.
 ```
 
 `subsumption-status` reads Copy7 as a shared member of the two statuses and answers
-`:orthogonal`. The engine checks memberships without time, and no check reads a
-`diachronicallyDisjoint` sentence: the engine does not enforce the declaration
-([#189](https://github.com/vaelii/vaelii/issues/189)). The status a copy holds at one time
-belongs in a context for that time, which unit 9 states.
+`:orthogonal`. The two marks in one context place the pair's diachronic clash: CxDover
+states no time, so the two memberships' times meet. The status a copy holds at one time
+belongs in a context for that time, which unit 9 states; a mark in one slice and the other
+status in a slice that shares no time places no clash.
 
 ## Exercises
 

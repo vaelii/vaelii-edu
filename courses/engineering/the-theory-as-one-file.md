@@ -155,7 +155,7 @@ that name the theory's terms.
   (set/monotonic (time_varying_relation circulating_copy))
   (positiveExampleComment circulating_copy "a paperback of Moby-Dick out on loan")
   ;; A copy passes between the two marks and stays the same copy. A disjoint would make
-  ;; every copy the catalogue moves a clash, since memberships are checked without time.
+  ;; every copy the catalogue moves a clash, since a disjoint pair reads no time.
   (set/monotonic (diachronicallyDisjoint reference_copy circulating_copy))
   (termsRelated reference_copy circulating_copy)
 
@@ -336,7 +336,7 @@ that name the theory's terms.
 
 ;; what CxLibrary would see without the theory
 (:by-status (v/disjointness-audit kb 'CxTra))
-;=> {:genl 1918, :disjoint 49121, :unknown 8443, :orthogonal 1057, :spec 1942}
+;=> {:genl 1899, :disjoint 48641, :unknown 8236, :orthogonal 1049, :spec 1951}
 
 (def dir (doto (java.io.File/createTempFile "theory" "") (.delete) (.mkdir)))
 (spit (java.io.File. dir "CxLibrary.txt") (clojure.string/join "\n" (map pr-str theory)))
@@ -383,10 +383,10 @@ that name the theory's terms.
 ;                (implies (worksFor ?p ?lib) (may ?p copy_loan))]}}
 (reviews (v/kb-integrity kb terms 'CxLibrary {:categories review}))
 ;=> {:undecided #{keepsOverdue suspendedFrom},
-;    :open-pairs #{[collection_copy first_edition_copy] [circulating_copy reference_copy]
-;                  [acausal_event copy_loan] [causal_event copy_loan] [copy_loan image_viewing]
-;                  [copy_loan spatial_event] [copy_loan tool_invocation]
-;                  [call_number ip_address] [call_number timezone]
+;    :open-pairs #{[call_number ip_address] [call_number timezone]
+;                  [collection_copy first_edition_copy] [circulating_copy reference_copy]
+;                  [copy_loan image_viewing] [copy_loan spatial_event]
+;                  [copy_loan tool_invocation] [copy_loan travelling]
 ;                  [book-copy food] [book-copy substance]},
 ;    :stated-edges #{[(genl book-copy tangible) true]},
 ;    :reviewed-clashes 1,
@@ -401,15 +401,21 @@ that name the theory's terms.
                 [(not (functional keepsOverdue)) {}]
                 [(not (functional suspendedFrom)) {}]
                 [(orthogonal collection_copy first_edition_copy) {:strength :monotonic}]
-                [(genl copy_loan causal_event) {:strength :monotonic}]
                 [(disjoint copy_loan tool_invocation) {:strength :monotonic}]
                 [(disjoint copy_loan travelling) {:strength :monotonic}]
+                [(disjoint copy_loan image_viewing) {:strength :monotonic}]
+                [(disjoint copy_loan spatial_event) {:strength :monotonic}]
                 [(disjoint call_number ip_address) {:strength :monotonic}]
                 [(disjoint call_number timezone) {:strength :monotonic}]
                 [(disjoint book-copy food) {:strength :monotonic}]
                 [(disjoint book-copy substance) {:strength :monotonic}]]]
   (v/assert kb s 'CxLibrary o))
-(v/retract! kb (v/handle-of kb '(genl copy_loan event) 'CxLibrary))
+;; (causal Loan1) follows from the genl edges to event, situation and causal
+(def causal-kb (starter/load-into (v/open-kb {})))
+(v/assert causal-kb '(genlCx CxLibrary CxWell) 'CxUniverse)
+(v/assert causal-kb '(genl copy_loan event) 'CxLibrary {:strength :monotonic})
+(v/assert causal-kb '(copy_loan Loan1) 'CxLibrary)
+(v/ask? causal-kb '(causal Loan1) 'CxLibrary)              ;=> true
 
 ;; the four rule pairs kept, each with its reason
 (def can-rule '(implies (and (able ?var3 ?var4) (may ?var3 ?var4)) (can ?var3 ?var4)))
@@ -441,12 +447,12 @@ that name the theory's terms.
 ;    :open-pairs #{[circulating_copy reference_copy]},
 ;    :stated-edges #{[(genl book-copy tangible) true]},
 ;    :reviewed-clashes 5,
-;    :partitions #{(partition causal_event copy_loan travelling)}}
+;    :partitions #{}}
 [(v/contradictions kb) (v/conflicts kb)]                          ;=> [[] []]
 
 ;; the separation counts with the theory, and five pairs it leaves unknown
 (:by-status (v/disjointness-audit kb 'CxLibrary))
-;=> {:genl 1982, :disjoint 51611, :unknown 8727, :orthogonal 1060, :spec 1961}
+;=> {:genl 1963, :disjoint 51137, :unknown 8499, :orthogonal 1052, :spec 1969}
 (map (fn [[a b]] (v/subsumption-status kb a b 'CxLibrary))
      '[[book-work sempiternal] [book-work aspatial] [book-work logical]
        [book-work expression] [book-work temporal]])
@@ -471,17 +477,15 @@ The review call found the rest:
 |---|---|
 | `keepsOverdue` and `suspendedFrom` decide no relation property | `(not (functional keepsOverdue))` and `(not (functional suspendedFrom))`, banked: a member keeps several copies overdue, and two libraries can suspend one member (**Banked decisions**) |
 | `collection_copy` and `first_edition_copy` are open | `orthogonal`: a branch lends a first edition |
-| `circulating_copy` and `reference_copy` are open | kept: unit 4 states them `diachronicallyDisjoint`, which the engine does not enforce ([#189](https://github.com/vaelii/vaelii/issues/189)) |
-| `copy_loan` and `causal_event` are open, and so are `copy_loan` and `acausal_event` | `(genl copy_loan causal_event)`: a loan takes the copy off the shelf and, when late, brings a fine, so it is a cause. The new edge derives the edge to `event`, which the session retracts (**state it once**). |
-| `copy_loan` and `spatial_event` are open, and so are `copy_loan` and `image_viewing` | settled by the new parent: `copy_loan` is no longer a direct spec of `event`, so neither `event` spec is its sibling |
-| `copy_loan` and `tool_invocation` are open, and so are `copy_loan` and `travelling`, its sibling below the new parent | `disjoint`: a loan is no software call and no journey |
+| `circulating_copy` and `reference_copy` are open | kept: unit 4 states them `diachronicallyDisjoint`, which the pass does not read |
+| `copy_loan` and `spatial_event` are open, and so are `copy_loan` and `image_viewing` | `disjoint`: a loan is not an event located in space and not an act of viewing an image |
+| `copy_loan` and `tool_invocation` are open, and so are `copy_loan` and `travelling` | `disjoint`: a loan is no software call and no journey |
 | `call_number` and `ip_address` are open, and so are `call_number` and `timezone` | `disjoint`: no string has the call-number form and either other form |
 | `book-copy` and `food` are open, and so are `book-copy` and `substance` | `disjoint`: a copy is a countable made thing, and no one eats it |
-| after the fixes, `(disjoint copy_loan travelling)` could be `(partition causal_event copy_loan travelling)`, since the two are the only specs of `causal_event` | declined, with a `;;` note: a fire is a causal event and neither a loan nor a journey |
 
 After the fixes the default call reports `book-copy` alone. The review call reports the
-one open pair kept, the partition declined, and five reviewed rule pairs: the four
-acknowledged and the member rule's pair with its exception.
+one open pair kept and five reviewed rule pairs: the four acknowledged and the member
+rule's pair with its exception.
 
 ### The vocabulary change
 
@@ -492,14 +496,14 @@ theory, against what CxLibrary sees without it:
 
   | Status | Without the theory | With it |
   |---|---|---|
-  | `:disjoint` | 48,849 | 51,332 |
-  | `:unknown` | 8,376 | 8,659 |
-  | `:genl` | 1,908 | 1,972 |
-  | `:spec` | 1,940 | 1,959 |
-  | `:orthogonal` | 1,055 | 1,058 |
+  | `:disjoint` | 48,641 | 51,137 |
+  | `:unknown` | 8,236 | 8,499 |
+  | `:genl` | 1,899 | 1,963 |
+  | `:spec` | 1,951 | 1,969 |
+  | `:orthogonal` | 1,049 | 1,052 |
 
   The theory removes no separation, so no pair moved from `:disjoint` to `:unknown`. The
-  unknown count grows by 283: the theory's types add unknown pairs with shipped types, and
+  unknown count grows by 263: the theory's types add unknown pairs with shipped types, and
   its separation of `conceptual_work` from `digital_artifact` settles some shipped pairs.
 - **The top unknowns**, in the order of the open pairs each decision settles, with the
   decision proposed. Each one places `conceptual_work`, so the proposal is to state it on
@@ -515,12 +519,10 @@ theory, against what CxLibrary sees without it:
 - **Banked decisions.** `(not (functional loanedCopyOf))` from unit 5,
   `(orthogonal book-copy container)` from unit 4, and this unit's
   `(not (functional keepsOverdue))`, `(not (functional suspendedFrom))` and
-  `(orthogonal collection_copy first_edition_copy)`. The partition of `causal_event` into
-  loans and journeys is declined in a `;;` note, since the KB has no sentence that states
-  a declined partition.
+  `(orthogonal collection_copy first_edition_copy)`.
 - **The integrity run.** Both calls answer `:status :gap`. The default call's one finding
   stays with its note. The review call's findings are the acknowledged edge, the five
-  reviewed rule pairs, the one open pair kept and the partition declined.
+  reviewed rule pairs and the one open pair kept.
 - **Acknowledged findings.** The four rule pairs, and `(genl book-copy tangible)` from
   unit 4.
 - **Open cases.** A suspended member of staff is a dilemma: CxDover holds the permission

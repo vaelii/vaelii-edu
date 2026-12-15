@@ -1,6 +1,6 @@
 ;; SPDX-License-Identifier: CC-BY-NC-SA-4.0
 ;; Copyright © 2026 Vaelii LLC and the Vaelii contributors.
-(defproject com.vaelii/vaelii-edu "0.36.0"
+(defproject com.vaelii/vaelii-edu "0.37.0"
   :description "The Vaelii textbook and courses, and the runner for their sessions."
   :url "https://github.com/vaelii/vaelii-edu"
   :license {:name "CC-BY-NC-SA-4.0"
@@ -11,7 +11,7 @@
   ;; the jar on the classpath, so the sessions run the engine at the checkout's revision.
   ;; Sharing only those two paths keeps the checkout's build output off the classpath.
   :dependencies [[org.clojure/clojure "1.12.7"]
-                 [com.vaelii/vaelii "0.36.0"]]
+                 [com.vaelii/vaelii "0.37.0"]]
   :checkout-deps-shares ^:replace [:source-paths :resource-paths]
   :source-paths ["src"]
   :resource-paths []

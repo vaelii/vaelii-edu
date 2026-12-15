@@ -92,7 +92,9 @@ answers it. `level` reports the first answering level ([Asking the KB](../../tex
 (v/assert kb '(birthYearOf Bob 1975) 'CxDover)
 (defn level [goal] (:level (v/escalate kb goal 'CxDover)))
 
-;; statement 4: the genl edge from worksFor answers Bob's membership, and nothing stores it
+;; statement 4: the genl edge from worksFor answers Bob's membership, and nothing stores it.
+;; The memberOf declaration's mint of (person Ann) is withheld while (human Ann) is
+;; believed, so the goal answers through the genl walk at level 4.
 (set (v/ask kb '(memberOf ?who DoverLibrary) 'CxDover))  ;=> #{{?who Ann} {?who Bob}}
 (v/handle-of kb '(memberOf Bob DoverLibrary) 'CxDover)    ;=> nil
 (map level '[(memberOf Ann DoverLibrary) (memberOf Bob DoverLibrary) (person Ann)])

@@ -2,7 +2,7 @@
 
    One slide is one 16:9 page in vaelii.com's palette: Atkinson Hyperlegible Soft for
    English at 12pt and above (all but the footer, which Atkinson Hyperlegible Next sets),
-   Hasklig for what the KB stores, a term in a code block coloured by its naming role as
+   Vaelii Mono for what the KB stores, a term in a code block coloured by its naming role as
    the KB browser colours it, and the site's spectrum as the rule at the top of each
    slide. A slide's body has a fixed height, and the build fails a slide whose body does
    not fit it.
@@ -24,13 +24,14 @@
 @font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
 @font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
 @font-face { font-family: "Atkinson Hyperlegible Soft"; src: url("font/AtkinsonHyperlegibleSoft-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; }
-@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
-@font-face { font-family: "Hasklig"; src: url("font/Hasklig-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Vaelii Mono"; src: url("font/VaeliiMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Vaelii Mono"; src: url("font/VaeliiMono-It.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Vaelii Mono"; src: url("font/VaeliiMono-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
 
 :root {
   --prose: "Atkinson Hyperlegible Next", "Apple Symbols", ui-sans-serif, sans-serif;
   --display: "Atkinson Hyperlegible Soft", "Apple Symbols", ui-sans-serif, sans-serif;
-  --mono:  "Hasklig", "Apple Symbols", ui-monospace, Menlo, monospace;
+  --mono:  "Vaelii Mono", "Apple Symbols", ui-monospace, Menlo, monospace;
   --x-height: .535;
 
   /* vaelii.com, dark */

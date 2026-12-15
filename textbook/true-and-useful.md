@@ -93,13 +93,13 @@ life.txt, CxBiology.txt):
 
 ```clojure
 (set/monotonic (genl flying travelling))
-(set/monotonic (genl travelling causal_event))
+(set/monotonic (genl travelling event))
 (transitiveInArg able 2 genl)
 (abilityType bird flying)
 ```
 
 The `transitiveInArg` declaration carries an `able` claim up the `genl` hierarchy of
-event kinds. The fact that travelling is a `causal_event` is stated once and holds for the
+event kinds. The fact that travelling is an `event` is stated once and holds for the
 events and for the abilities together.
 
 **What the engine concludes.** The session opens an empty KB in memory with `open-kb`,
@@ -119,7 +119,7 @@ penguin, and then retracts the bird.
 ;; the flight rule fires, and the genl edges above flying carry the ability up
 (v/ask? kb '(able Tweety flying) 'CxTrue)               ;=> true
 (v/ask? kb '(able Tweety travelling) 'CxTrue)           ;=> true
-(v/ask? kb '(able Tweety causal_event) 'CxTrue)         ;=> true
+(v/ask? kb '(able Tweety event) 'CxTrue)                ;=> true
 
 ;; a penguin: the flight rule's exceptWhen holds, so nothing reaches travelling
 (v/assert kb '(penguin Pingu) 'CxTrue)

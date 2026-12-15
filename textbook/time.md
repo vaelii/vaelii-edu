@@ -111,9 +111,10 @@ containment and distinctness. The one change states that a day includes a moment
   ([Asking the KB](asking.md#which-read-reaches-the-answer)). One relation says
   that a moment or a stretch lies within a time
   (`temporal_capability_test/an-instant-inside-a-time-and-a-subinterval-are-subtimes-of-it`).
-- *Engine.* The point reader takes a symbol argument as a thing with extent, so
-  `(StartFn Noon)` of a symbol moment `Noon` is not `Noon`. A moment named by a symbol is
-  related as itself.
+- *Engine.* The point reader equates the six points of a symbol with the symbol when a
+  believed `(time_point ?thing)` membership covers it, so `(StartFn Noon)` of a symbol
+  moment `Noon` is `Noon`. A symbol thing no membership covers has extent, and
+  `(StartFn ?thing)` falls before `(EndFn ?thing)`.
 - *Engine.* `intervalEqual` and `instantEqual` are not `equals`, so the two meetings stay
   two terms and `different` holds of them. `equals` would merge them
   ([Coreference](coreference.md#what-a-merge-does-to-matching-and-belief)).
@@ -724,9 +725,16 @@ change states a gap that closes a cycle.
   when both its `startOf` and `endOf` are stated. A calendar moment, an `InstantFn` term
   or a point of a calendar term, is placed by its offset in seconds from an epoch moment,
   so `temporalDistance` between two calendar moments answers with no gap stated
-  (`temporal_capability_test/metric-gap-and-length-for-calendar-terms`). Gaps in two
-  dimensions in one context are refused as a whole
-  (`:metric-temporal-mixed-dimensions`, [Quantities and units](quantities.md)).
+  (`temporal_capability_test/metric-gap-and-length-for-calendar-terms`). Two
+  `temporalDistance` facts that share an instant or a calendar moment and disagree on
+  dimension are a placed region. The settle defeats the weaker fact, and the metric
+  network is built from the facts left believed. The surviving dimension answers. An
+  equal-strength pair is a dilemma, and both facts stay believed. When the facts left
+  believed still span two dimensions, no metric goal is answered. The pair files the
+  metric network's `:metric-temporal-inconsistency` entry, which names the two dimensions
+  under `:dimensions`; the interval network reading the refused problem is unsatisfiable,
+  and `qualitative-network` names the dimensions under `:unsatisfiable-sources`
+  ([Quantities and units](quantities.md)).
 - *Engine.* `assert` stores an unsatisfiable network as a contradiction. The settle of
   the write that closes the cycle stores one `(contradicts …)` naming the four
   `temporalDistance` facts of the cycle. The metric network and the Allen network it
@@ -759,6 +767,7 @@ the pair related after the facts it followed from are retracted:
 
 **Audit.** After a load, read `violations` for a temporal entry, and read
 `qualitative-network` over `:allen`: `:unsatisfiable-sources` names the point or metric
-facts behind an unsatisfiable component. Review each stated relation whose pair the
+facts behind an unsatisfiable component, and a metric source that spans dimensions names
+them under `:dimensions`. Review each stated relation whose pair the
 change also joins through a third node, and keep it only when the source states it
 directly.

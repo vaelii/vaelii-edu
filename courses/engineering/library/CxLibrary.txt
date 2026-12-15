@@ -104,7 +104,7 @@
 (set/monotonic (time_varying_relation circulating_copy))
 (positiveExampleComment circulating_copy "a paperback of Moby-Dick out on loan")
 ;; A copy passes between the two marks and stays the same copy. A disjoint would make
-;; every copy the catalogue moves a clash, since memberships are checked without time.
+;; every copy the catalogue moves a clash, since a disjoint pair reads no time.
 ;; kb-integrity's :open-sibling-pair does not read the declaration and reports the pair.
 (set/monotonic (diachronicallyDisjoint reference_copy circulating_copy))
 (termsRelated reference_copy circulating_copy)
@@ -145,13 +145,14 @@
 (set/monotonic (time_invariant_relation copy_loan))
 (positiveExampleComment copy_loan "Ann's three-week loan of a paperback of Moby-Dick from the Dover branch")
 (negativeExampleComment copy_loan "reading a reference copy at a desk in the branch, which lends nothing")
-;; A loan takes the copy off the shelf and, when late, brings a fine, so it is a cause.
-(set/monotonic (genl copy_loan causal_event))
+;; A loan takes the copy off the shelf and, when late, brings a fine, so it is an event
+;; and a cause.
+(set/monotonic (genl copy_loan event))
 (set/monotonic (disjoint copy_loan tool_invocation))
 (set/monotonic (disjoint copy_loan travelling))
-;; kb-integrity suggests (partition causal_event copy_loan travelling), since the two are
-;; the only specs of causal_event the KB states. A fire is a causal event and neither, so
-;; the theory declines the partition.
+(set/monotonic (disjoint copy_loan image_viewing))
+(set/monotonic (disjoint copy_loan spatial_event))
+;; No partition of event is suggested: event has specs beyond copy_loan and travelling.
 
 (comment loanedCopyOf "(loanedCopyOf ?loan ?copy) means that ?copy is a copy lent in ?loan.")
 (set/monotonic (instance_relation_predicate loanedCopyOf))
