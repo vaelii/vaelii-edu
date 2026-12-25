@@ -114,14 +114,26 @@ did; read it for each new agent context.
 
 ## A further modal predicate
 
-**Practice.** To read another attitude (`knows`, `desires`, `intends`) as a projection,
-grant `(modal_predicate P)` in the context whose readers should project it, or call
-`register-modal-predicate`.
+**Practice.** To read another attitude (`knows`) as a projection, grant
+`(modal_predicate P)` in the context whose readers should project it, or call
+`register-modal-predicate`. `desires` is not a candidate: the projection proves `P` in
+the agent's own context, which holds what the agent believes, so a marked `desires` would
+answer every belief as a desire. `desires` is a relation between an agent and a
+proposition, read in the context the query is asked in, and `core.txt` states
+`(not (modal_predicate desires))`.
 
 **Example.** The grant for `knows`, stated in the context whose readers project it:
 
 ```clojure composed
 (modal_predicate knows)
+```
+
+`core.txt` declares `desires` and states it not modal:
+
+```clojure
+(arg desires 1 agent)
+(arg desires 2 proposition)
+(not (modal_predicate desires))
 ```
 
 **What the engine concludes.** The session grants `knows` in a diary context under CxWell
@@ -135,6 +147,9 @@ the diary context.
 (v/assert kb '(dog Rex) 'CxAgentAlice)
 (v/assert kb '(not (able Tweety flying)) 'CxAgentBob)
 (v/assert kb '(friendOf Ann Bob) 'CxDiary)
+
+;; the shipped denial: desires is an ordinary relation, read where it is asked
+(v/ask? kb '(not (modal_predicate desires)) 'CxWell)    ;=> true
 
 ;; the grant is read from the asking context, and an ordinary fact still answers
 [(v/ask? kb '(knows Alice (dog Rex)) 'CxDiary)
@@ -169,7 +184,10 @@ the diary context.
 **Why not the other ways.** An ungranted attitude predicate is an ordinary relation, and
 `CxSocial.txt` uses `knows` that way, as the predicate `friendOf` and `marriedTo` generalize
 to. A grant in CxUniverse would make every context that sees CxUniverse read it modally,
-including the ones that state `knows` facts between people.
+including the ones that state `knows` facts between people. A marked `desires` would
+answer every belief as a desire, since the projection proves the sentence in the agent's
+context, which holds what the agent believes; `core.txt` states
+`(not (modal_predicate desires))` for that reason.
 
 **Audit.** For each `modal_predicate` grant, name the context that states it, and check
 that no context below it states the predicate as an ordinary relation.
@@ -178,7 +196,9 @@ that no context below it states the predicate as an ordinary relation.
 
 **Practice.** Grant `(abducible_predicate P)` in the theory's own context, for the
 predicates a failed proof in that theory may assume. Grant few, and state in the
-theory's `;;` notes why each is a hypothesis worth making.
+theory's `;;` notes why each is a hypothesis worth making. A dead end on an ungranted
+predicate also offers its granted `genl` specs over the same arguments, so a grant of a
+spec answers a dead end on its more general predicate.
 
 **Example.** `CxBiology.txt` grants one:
 
@@ -194,9 +214,9 @@ theory's `;;` notes why each is a hypothesis worth making.
 
 **What the engine concludes.** The session introduces `abduce`. It takes a goal and a
 context, and returns a map whose `:hypotheses` holds what it assumed and whose `:refused`
-holds the dead ends it did not assume. The session states two backward rules about a dog
-in a vet's context under CxWell, which sees CxBiology, and the first rule in a shelter
-context with no `genlCx` edge. The change states that Rex is not asleep.
+holds the dead ends that yielded no candidate. The session states two backward rules about
+a dog in a vet's context under CxWell, which sees CxBiology, and the first rule in a
+shelter context with no `genlCx` edge. The change states that Rex is not asleep.
 
 ```clojure run
 (def kb (starter/load-into (v/open-kb {})))
@@ -212,6 +232,11 @@ context with no `genlCx` edge. The change states that Rex is not asleep.
 (explain '(silent Rex) 'CxVet)                ;=> [((asleep Rex)) []]
 (explain '(sleepy Rex) 'CxVet)                ;=> [() [(tired Rex)]]
 (v/ask? kb '(asleep Rex) 'CxVet)              ;=> false
+
+;; a dead end on an ungranted predicate offers its granted genl spec
+(v/assert kb '(genl asleep resting) 'CxVet)
+(v/assert kb '(set/backwardRule (implies (and (dog ?x) (resting ?x)) (calm ?x))) 'CxVet)
+(explain '(calm Rex) 'CxVet)                  ;=> [((asleep Rex)) []]
 
 ;; a context that does not see CxBiology assumes nothing
 (v/assert kb '(set/backwardRule (implies (and (dog ?x) (asleep ?x)) (silent ?x))) 'CxShelter)
@@ -234,6 +259,13 @@ context with no `genlCx` edge. The change states that Rex is not asleep.
   accept, and no visible believed negation. A subgoal that fails a check comes back in
   `:refused`: `(tired Rex)` fails the grant, and `(asleep Rex)` fails the negation once
   the denial is stated.
+- *Engine.* A dead end on an ungranted predicate also offers, as candidates, the sentences
+  of its granted `genl` specs over the same arguments, at either edge strength. A spec
+  sentence is a candidate only where the abducibility check admits it, and `prove` follows
+  the same `genl` edges, so a hypothesis on the spec predicate makes the dead-end goal
+  follow. A dead end that yields a spec candidate is not also listed in `:refused`. The
+  hypothesis `(asleep Rex)` makes the dead end `(resting Rex)` follow through
+  `(genl asleep resting)`.
 - *Engine.* Each hypothesis is a `:default` premise in a fresh scratch context below the
   asking context, so a `:monotonic` contrary defeats it and nothing that existed before
   sees it. CxVet does not believe Rex asleep after the call. Candidates are taken in

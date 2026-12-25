@@ -214,7 +214,11 @@ that holds of the real world and that a fiction may break. In the fiction, deny 
 ```clojure
 (genlCx CxRealWorld CxWell)
 (set/monotonic (disjoint animal vehicle))
+(set/monotonic (disjoint agent vehicle))
 ```
+
+The Catbus is an animal, and an animal is an agent, so the fiction denies both
+separations: `(disjoint animal vehicle)` and `(disjoint agent vehicle)`.
 
 Its header reads "A context representing an invented setting is a sibling under CxWell
 instead of a context under CxRealWorld, so an exception a fiction states never reaches what
@@ -231,14 +235,16 @@ states the vehicle membership directly.
 (v/assert kb '(genlCx CxTotoro CxWell) 'CxUniverse)
 (v/sees? kb 'CxTotoro 'CxRealWorld)                     ;=> false
 (v/assert kb '(not (disjoint animal vehicle)) 'CxTotoro {:strength :monotonic})
+(v/assert kb '(not (disjoint agent vehicle)) 'CxTotoro {:strength :monotonic})
 (v/assert kb '(cat Catbus) 'CxTotoro {:strength :monotonic})
 (v/assert kb '(vehicle Catbus) 'CxTotoro {:strength :monotonic})
 
-;; the fiction holds the overlap, and the real world keeps its separation
+;; the fiction holds the overlap, and the real world keeps its separations
 [(v/ask? kb '(cat Catbus) 'CxTotoro) (v/ask? kb '(vehicle Catbus) 'CxTotoro)]
 ;=> [true true]
 (v/ask? kb '(disjoint animal vehicle) 'CxTotoro)        ;=> false
 (v/ask? kb '(disjoint animal vehicle) 'CxRealWorld)     ;=> true
+(v/ask? kb '(disjoint agent vehicle) 'CxRealWorld)      ;=> true
 (v/ask? kb '(cat Catbus) 'CxRealWorld)                  ;=> false
 [(v/contradictions kb) (v/conflicts kb)]                ;=> [[] []]
 
@@ -247,6 +253,7 @@ states the vehicle membership directly.
 (v/ask? kb '(disjoint animal vehicle) 'CxTotoro)        ;=> true
 (map :sentence (v/conflicts kb))
 ;=> ((contradicts (cat Catbus) (vehicle Catbus))
+;    (contradicts (disjoint agent vehicle) (not (disjoint agent vehicle)))
 ;    (contradicts (disjoint animal vehicle) (not (disjoint animal vehicle))))
 ```
 
@@ -254,14 +261,14 @@ states the vehicle membership directly.
 
 - *Engine.* A sentence stated in a fiction is visible at the fiction and below it. A
   sibling of `CxRealWorld` is neither, so `CxRealWorld` reads no catbus and no denial.
-- *Engine.* The fiction's `:monotonic` denial defeats the `:default` `CxUniverse`
-  separation at the fiction, so neither report lists the catbus. `CxRealWorld` holds its
-  own `:monotonic` copy of the separation. [Strength](strength.md#catbus-principle) gives
-  the strength of each sentence and the defeat in full.
-- *Engine.* Below `CxRealWorld`, the fiction sees the `:monotonic` copy. The denial meets a
-  known-true contrary, and the memberships meet a known-true separation. Both nogoods are
-  ties of `:monotonic` members, so `conflicts` lists both and the fiction believes the
-  separation again ([Belief and defeat](belief-and-defeat.md#three-verdicts)).
+- *Engine.* The fiction's `:monotonic` denials defeat the `:default` `CxUniverse`
+  separations at the fiction, so neither report lists the catbus. `CxRealWorld` holds its
+  own `:monotonic` copies of the separations. [Strength](strength.md#catbus-principle)
+  gives the strength of each sentence and the defeat in full.
+- *Engine.* Below `CxRealWorld`, the fiction sees the `:monotonic` copies. Each denial
+  meets a known-true contrary, and the memberships meet a known-true separation. The
+  nogoods are ties of `:monotonic` members, so `conflicts` lists them and the fiction
+  believes the separations again ([Belief and defeat](belief-and-defeat.md#three-verdicts)).
 - *Maintenance.* `CxNormalPhysicalConditions.txt` sees `CxRealWorld`, and its header says
   this "excludes every fiction". A theory that holds only of the real world goes under
   `CxRealWorld` in the same way.

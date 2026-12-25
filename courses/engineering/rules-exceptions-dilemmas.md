@@ -68,9 +68,9 @@ stored, so the two rules stay bare, and a read that expands rules answers them:
 ```
 
 **Guarded antecedents** asks whether each argument of the conclusion has the type its
-position needs. `memberOf`'s first argument is a `person`, which `may`'s `causal` admits,
-and `CopyLoanFn`'s argument is a `collection_copy`, which each status is below. The
-session reads the guard and the conclusions.
+position needs. `memberOf`'s first argument is an `agent`, the type `may`'s first argument
+declares, and `CopyLoanFn`'s argument is a `collection_copy`, which each status is below.
+The session reads the guard and the conclusions.
 
 ```clojure run
 (def kb (starter/load-into (v/open-kb {})))
@@ -90,7 +90,7 @@ session reads the guard and the conclusions.
             (implies (and (may ?p copy_loan) (circulating_copy ?c)) (may ?p (CopyLoanFn ?c)))
             (implies (and (may ?p copy_loan) (reference_copy ?c)) (not (may ?p (CopyLoanFn ?c))))]]
   (v/assert kb r 'CxLibrary))
-(v/ask? kb '(genl person causal) 'CxLibrary)                      ;=> true
+(v/ask? kb '(genl person agent) 'CxLibrary)                       ;=> true
 
 (v/assert kb '(memberOf Ann DoverLibrary) 'CxDover)
 (v/assert kb '(memberOf Cy DoverLibrary) 'CxDover)

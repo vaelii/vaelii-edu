@@ -33,12 +33,14 @@ git grep -nwiE 'books?|novels?|volumes?' -- resources/kb
 git grep -nwE 'copy|carriers?|carries' -- resources/kb/middle
 ```
 
-The first command finds no `book` term, and finds the word in four places. CxTra gives
-`conceptual_work` the positive example "the novel Moby-Dick", and its `subInformationOf`
-comment names "a chapter in a book". The comments of core.txt's `intermittent` and
-time.txt's `happening` name "the writing of a novel". The second command finds
-CxTra's section on content and its carriers, which holds the blocks of `conceptual_work`
-and `carries`:
+The first command finds no `book` term, and finds the word in seven places. CxTra gives
+`conceptual_work` the positive example "the novel Moby-Dick", `copyOfWork`'s comment names
+a set of volumes produced from one work, and `subInformationOf`'s comment names "a chapter
+in a book". The `filesystem` positive example names "an ext4 volume on a disk", abstract.txt's
+note on the `agent` disjoints names "the Discworld books", and the comments of core.txt's
+`intermittent` and time.txt's `happening` name "the writing of a novel". The second command
+finds CxTra's section on content and its carriers, which holds the blocks of
+`conceptual_work` and `carries`:
 
 ```clojure
 (comment conceptual_work "Information composed as one work, which stays the same work in each copy and each encoding of it. A copy of a work is a carrier of the work and is not the work.")
@@ -152,7 +154,7 @@ the type can have no member
 
 ```clojure composed
 (unary_predicate book-work)
-(comment book-work "A conceptual work of written text published as one whole, such as a novel, a cookbook or an atlas. The work is the same work in every copy that carries its text.")
+(comment book-work "A conceptual work of written text published as one whole. The work is the same work in every copy that carries its text.")
 (set/monotonic (time_invariant_relation book-work))
 (positiveExampleComment book-work "the novel Moby-Dick")
 (positiveExampleComment book-work "a cookbook with no named author")
@@ -178,11 +180,11 @@ Each part has a reason in Part II's chapters:
   rigidity kind until its block states one. A copy stays a
   copy until it is pulped, and a work stays the work it is
   ([The type block](../../textbook/definitional-block.md#the-type-block)).
-- **The comments.** Each comment says what membership means, gives an example and names a
-  hard case (**meaning, not name**). The defining verbs are stative, "bound" and
-  "carries", so neither sense is defined by use (**no teleology**). "A book for reading"
-  would admit a menu, and "a library book" names a role a copy holds while the library
-  owns it, which unit 5 states as a relation.
+- **The comments.** Each comment says what membership means (**meaning, not name**), and
+  the example lines give the examples and the hard cases. The defining verbs are stative,
+  "bound" and "carries", so neither sense is defined by use (**no teleology**). "A book
+  for reading" would admit a menu, and "a library book" names a role a copy holds while
+  the library owns it, which unit 5 states as a relation.
 - **The examples.** The negative examples are the near-misses
   (**differentia from near-misses**). Under `made`, a magazine issue has bound pages and
   carries text, and its text is no book-work. Under `conceptual_work`, a newspaper
@@ -192,8 +194,9 @@ Each part has a reason in Part II's chapters:
 - **The link.** `seeAlso` points from the copy to the work. A comment that names the
   other sense as part of the meaning keeps the name, as `book-copy`'s does
   (**references in seeAlso**).
-- **The separations.** `book-work` has no siblings under `conceptual_work`. `book-copy`
-  has six siblings under `made`, and units 3 and 4 decide its relation to each.
+- **The separations.** `book-work` has one sibling under `conceptual_work`,
+  `computer_program`, and unit 10 decides their relation. `book-copy` has six siblings
+  under `made`, and units 3 and 4 decide its relation to each.
 - **The spelling.** Each sense is spelled as the word, a dash and a lowercase
   disambiguator. `check` accepts the sense spelling and `book_copy` at arity 1, and
   refuses `bookCopy`, a predicate spelling

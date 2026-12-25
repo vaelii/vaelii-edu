@@ -10,7 +10,7 @@
 - **Assumes:** [Belief, separations and overlaps](belief-separations-and-overlaps.md).
 
 Units 2 to 4 minted types. Unit 1's facts already used two shipped relations: `memberOf`,
-which takes a person and an organization, and `worksFor`, which society.txt places below
+which takes an agent and an organization, and `worksFor`, which society.txt places below
 it. This unit adds the relations the library needs beyond those: which collection a copy
 is in, the loan of a copy, and the permission to borrow one copy.
 
@@ -36,10 +36,10 @@ git grep -nE '^\(comment (owns|actor|doneBy|performedBy|may) ' -- resources/kb
 
 No shipped term names a loan, a lending or a collection. The second search finds three
 terms the theory places its relations against. society.txt's `owns` is legal ownership,
-and takes a person first:
+and takes a party first:
 
 ```clojure
-(arg owns 1 person)
+(arg owns 1 party)
 (arg owns 2 tangible)
 ```
 
@@ -65,9 +65,10 @@ one is true, and the properties.
   library is a member of (**As tight as the truth allows**). No rule of the theory reads a
   library type, so the theory mints none.
 - **No parent.** A library owns most of its copies, and `(genlInverse inCollectionOf
-  owns)` would read each listing as ownership. **different-type genl** stops the edge:
-  `owns` takes a person first, and `person` and `organization` are disjoint. The edge is
-  also false of a copy another library deposits.
+  owns)` would read each listing as ownership. The argument types admit the edge: `owns`
+  takes a `party` first, and an organization is a party. The edge is false of a copy
+  another library deposits, which is in the collection that lists it and is owned by
+  another library.
 - **functional.** A copy is listed in one collection at a time, and a transfer moves it
   between branches. The relation takes the mark, and each value belongs in the time slice
   it holds in ([functional](../../textbook/relation-properties.md#functional)).
@@ -83,8 +84,8 @@ one is true, and the properties.
 (arg inCollectionOf 1 collection_copy)
 ;; No type below organization names a library, and no rule of the theory reads one.
 (arg inCollectionOf 2 organization)
-;; Not (genlInverse inCollectionOf owns): owns takes a person first, and a deposited
-;; copy is in a collection whose library does not own it.
+;; Not (genlInverse inCollectionOf owns): a deposited copy is in a collection whose
+;; library does not own it.
 ;; A copy is in one collection at a time and moves between branches, so each value is
 ;; stated in the time slice it holds in.
 (set/monotonic (functional inCollectionOf))
@@ -289,7 +290,7 @@ these permissions from membership, and their exceptions.
 ### On paper
 
 **5.1.** A colleague states `(genlInverse inCollectionOf owns)`, so that a question about
-what a library owns finds its collection. Answer with **different-type genl**, and say what
+what a library owns finds its collection. Name the case the edge is false of, and say what
 the theory can write instead.
 
 **5.2.** A colleague places `borrowerOf` below `doneBy`, so that the shipped `may` reads the

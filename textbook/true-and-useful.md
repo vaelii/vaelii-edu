@@ -168,7 +168,7 @@ contradiction. A
   conclusion. A type defined as "necessarily part of something" is the standard case: it
   sounds like a classification, and almost nothing follows from membership in it.
 - **Useful and false.** An option that licenses many conclusions licenses false ones when
-  it is not true. `doneBy` declares `thing` at its second argument, because a machine, a
+  it is not true. `doneBy` declares `causal` at its second argument, because a machine, a
   process or a storm brings events about. Under the entailing reading of argument types
   ([Argument types](argument-types.md#arg-and-genlarg)), a narrower type such as `agent`
   at that position concludes every doer a member of it, a machine included. Inference work

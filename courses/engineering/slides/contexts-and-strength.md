@@ -62,7 +62,7 @@ This deck summarises the unit [Contexts and strength](../contexts-and-strength.m
 
 ## The signature declarations
 
-- None of the 839 `arg` sentences in the shipped files has a wrapper.
+- None of the 864 `arg` sentences in the shipped files has a wrapper.
 - `arg` is in **the forced-monotonic set**, so no nogood defeats a declaration at either strength.
 - The written strength still caps what is derived from the declaration.
 - Every library in a listing is an organization by the meaning of `inCollectionOf`, so a denial is the error.

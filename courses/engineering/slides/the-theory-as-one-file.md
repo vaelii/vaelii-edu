@@ -56,23 +56,23 @@ This deck summarises the unit [The theory as one file](../the-theory-as-one-file
 | Finding | Fix, or the reason it stays |
 |---|---|
 | `keepsOverdue` and `suspendedFrom` decide no relation property | a `not functional` sentence for each, banked |
-| nine more pairs are open, eight of them with `copy_loan`, `call_number` or `book-copy` | `disjoint` for `copy_loan`'s four pairs and for `call_number`'s and `book-copy`'s four; `orthogonal` for `collection_copy` and `first_edition_copy` |
+| ten more pairs are open, eight of them with `copy_loan`, `call_number` or `book-copy` | `disjoint` for `copy_loan`'s four pairs, for `call_number`'s and `book-copy`'s four, and for `book-work` and `computer_program`; `orthogonal` for `collection_copy` and `first_edition_copy`. The `book-work` separation suggests a partition of `conceptual_work`, declined since a conceptual work can be neither |
 | `circulating_copy` and `reference_copy` are open | kept: the pass does not read their `diachronicallyDisjoint` |
 
 ## The separation counts
 
 | Status | Without the theory | With it |
 |---|---|---|
-| `:disjoint` | 48,641 | 51,137 |
-| `:unknown` | 8,236 | 8,499 |
-| `:genl` | 1,899 | 1,963 |
-| `:spec` | 1,951 | 1,969 |
-| `:orthogonal` | 1,049 | 1,052 |
+| `:disjoint` | 52,398 | 55,128 |
+| `:unknown` | 6,518 | 6,594 |
+| `:genl` | 1,950 | 2,015 |
+| `:spec` | 1,999 | 2,017 |
+| `:orthogonal` | 1,038 | 1,041 |
 
 ## The vocabulary change
 
 - The theory removes no separation, so no pair moves from `:disjoint` to `:unknown`.
-- The five top unknowns each place `conceptual_work`, so the proposal states them in CxTra.
+- The two top unknowns each place `conceptual_work`, so the proposal states them in CxTra.
 - The banked decisions are three `not functional` sentences and two `orthogonal` ones.
 - Both integrity calls answer `:status :gap`, and each finding left has its note or reason.
 - The open cases include the suspended staff member and `(physical_dimension Money)`.

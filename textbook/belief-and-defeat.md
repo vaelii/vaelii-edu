@@ -251,7 +251,8 @@ one context above the observation.
 rules that concluded each, and the contexts the decision is placed in.
 `(conflicts kb {:defeats? true})` lists every decided nogood beside the hard clashes, and
 `argue`'s `:defeated-by` lists the decided nogoods that defeat the argued sentence at the
-argued context.
+argued context. A sentence whose opposite is defeated answers `:true` when neither side is
+provable, with a `:for-why` graph naming the defeat's winners and grounds.
 
 **Example.** The flight rule and its exception from `CxBiology.txt`, quoted in
 [Asking the KB](asking.md#stored-not-believed).
@@ -298,6 +299,11 @@ through the reports.
   vantage, so neither read lists it.
 - *Engine.* The loser stays believed in every context above `:placed-in`, so a read of the
   story answers the flight, and `argue` there names no defeat.
+- *Engine.* `argue` reads the defeat for either side. A placed defeat of the argued
+  sentence answers `:false` with `:defeated-by`, as at the scene. When neither side is
+  provable and a placed defeat of the opposite is in force at the argued context, `argue`
+  answers `:true` with a `:for-why` graph rooted at the sentence, its support entries
+  naming each defeat's winners and grounds.
 - *Engine.* Three expectations form no nogood, and no report names a defeat of one: a
   backward-only default, a `transitiveInArg` reading made at retrieval, and an evaluable.
   For the first, `argue` with a `:max-depth` finds both sides and answers

@@ -476,7 +476,10 @@ nobody states:
   holds, `:contradiction` when both hold, and `:unknown` when neither does. `:false` needs
   a believed denial or a mechanism that proves one, here the separation of animals from
   buildings. No sentence and no rule denies `(olderThan Bob Ann)`, so the verdict is
-  `:unknown`.
+  `:unknown`. `argue` also reads a placed defeat for either side. A placed defeat of the
+  argued sentence answers `:false` with `:defeated-by` where the sentence is not provable.
+  When neither side is provable, a placed defeat of the opposite answers `:true` with a
+  `:for-why` graph naming the defeat's winners and grounds.
 - *Engine.* A `:max-depth` prunes. The search under the bound runs to its end, so
   `prove-within` reports `:complete`, and `:truncated? true` says that the bound refused a
   rule. `query-status` reports the same cut as `:status :truncated`. The flag is

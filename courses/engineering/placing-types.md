@@ -25,8 +25,9 @@ catalogue marks a copy with.
 ### The walk down
 
 **walk down** starts at the stated parent and reads its direct specs from the KB.
-`conceptual_work` has none, so `book-work` stays below it. `made` has six, and
-abstract.txt comments each:
+`conceptual_work` has one, `computer_program`: a program's content is instructions a
+computer can execute, and a book-work is written text published as one whole, so
+`book-work` stays below `conceptual_work`. `made` has six, and abstract.txt comments each:
 
 ```clojure
 (comment clothing "An artifact worn on the body.")
@@ -66,7 +67,7 @@ shows the broad edge restating the closure.
 ;; the walk down from each near match
 (v/direct-specs kb 'made 'CxLibrary)
 ;=> #{clothing container electronic_device furniture machine vehicle}
-(v/direct-specs kb 'conceptual_work 'CxLibrary)             ;=> #{}
+(v/direct-specs kb 'conceptual_work 'CxLibrary)             ;=> #{computer_program}
 
 ;; a broad parent leaves the separations undecided
 (def broad (v/assert kb '(genl book-copy tangible) 'CxLibrary {:strength :monotonic}))

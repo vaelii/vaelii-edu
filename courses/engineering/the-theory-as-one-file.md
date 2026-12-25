@@ -75,7 +75,7 @@ that name the theory's terms.
   ;; below the near match it was found beside.
 
   (set/monotonic (unary_predicate book-work))
-  (comment book-work "A conceptual work of written text published as one whole, such as a novel, a cookbook or an atlas. The work is the same work in every copy that carries its text.")
+  (comment book-work "A conceptual work of written text published as one whole. The work is the same work in every copy that carries its text.")
   (set/monotonic (time_invariant_relation book-work))
   (positiveExampleComment book-work "the novel Moby-Dick")
   (positiveExampleComment book-work "a cookbook with no named author")
@@ -176,8 +176,8 @@ that name the theory's terms.
   (set/monotonic (arg inCollectionOf 1 collection_copy))
   ;; No type below organization names a library, and no rule of the theory reads one.
   (set/monotonic (arg inCollectionOf 2 organization))
-  ;; Not (genlInverse inCollectionOf owns): owns takes a person first, and a deposited
-  ;; copy is in a collection whose library does not own it.
+  ;; Not (genlInverse inCollectionOf owns): a deposited copy is in a collection whose
+  ;; library does not own it.
   ;; A copy is in one collection at a time and moves between branches, so each value is
   ;; stated in the time slice it holds in.
   (set/monotonic (functional inCollectionOf))
@@ -336,7 +336,7 @@ that name the theory's terms.
 
 ;; what CxLibrary would see without the theory
 (:by-status (v/disjointness-audit kb 'CxTra))
-;=> {:genl 1899, :disjoint 48641, :unknown 8236, :orthogonal 1049, :spec 1951}
+;=> {:genl 1950, :disjoint 52398, :unknown 6518, :orthogonal 1038, :spec 1999}
 
 (def dir (doto (java.io.File/createTempFile "theory" "") (.delete) (.mkdir)))
 (spit (java.io.File. dir "CxLibrary.txt") (clojure.string/join "\n" (map pr-str theory)))
@@ -387,7 +387,8 @@ that name the theory's terms.
 ;                  [collection_copy first_edition_copy] [circulating_copy reference_copy]
 ;                  [copy_loan image_viewing] [copy_loan spatial_event]
 ;                  [copy_loan tool_invocation] [copy_loan travelling]
-;                  [book-copy food] [book-copy substance]},
+;                  [book-copy food] [book-copy substance]
+;                  [book-work computer_program]},
 ;    :stated-edges #{[(genl book-copy tangible) true]},
 ;    :reviewed-clashes 1,
 ;    :partitions #{}}
@@ -408,7 +409,8 @@ that name the theory's terms.
                 [(disjoint call_number ip_address) {:strength :monotonic}]
                 [(disjoint call_number timezone) {:strength :monotonic}]
                 [(disjoint book-copy food) {:strength :monotonic}]
-                [(disjoint book-copy substance) {:strength :monotonic}]]]
+                [(disjoint book-copy substance) {:strength :monotonic}]
+                [(disjoint book-work computer_program) {:strength :monotonic}]]]
   (v/assert kb s 'CxLibrary o))
 ;; (causal Loan1) follows from the genl edges to event, situation and causal
 (def causal-kb (starter/load-into (v/open-kb {})))
@@ -447,16 +449,16 @@ that name the theory's terms.
 ;    :open-pairs #{[circulating_copy reference_copy]},
 ;    :stated-edges #{[(genl book-copy tangible) true]},
 ;    :reviewed-clashes 5,
-;    :partitions #{}}
+;    :partitions #{(partition conceptual_work book-work computer_program)}}
 [(v/contradictions kb) (v/conflicts kb)]                          ;=> [[] []]
 
-;; the separation counts with the theory, and five pairs it leaves unknown
+;; the separation counts with the theory, and two pairs it leaves unknown
 (:by-status (v/disjointness-audit kb 'CxLibrary))
-;=> {:genl 1963, :disjoint 51137, :unknown 8499, :orthogonal 1052, :spec 1969}
+;=> {:genl 2015, :disjoint 55128, :unknown 6594, :orthogonal 1041, :spec 2017}
 (map (fn [[a b]] (v/subsumption-status kb a b 'CxLibrary))
      '[[book-work sempiternal] [book-work aspatial] [book-work logical]
        [book-work expression] [book-work temporal]])
-;=> (:unknown :unknown :unknown :unknown :unknown)
+;=> (:unknown :unknown :disjoint :disjoint :genl)
 ```
 
 ### What each finding asked
@@ -482,10 +484,11 @@ The review call found the rest:
 | `copy_loan` and `tool_invocation` are open, and so are `copy_loan` and `travelling` | `disjoint`: a loan is no software call and no journey |
 | `call_number` and `ip_address` are open, and so are `call_number` and `timezone` | `disjoint`: no string has the call-number form and either other form |
 | `book-copy` and `food` are open, and so are `book-copy` and `substance` | `disjoint`: a copy is a countable made thing, and no one eats it |
+| `book-work` and `computer_program` are open | `disjoint`: a book-work is written text published as one whole, and a computer program's content is instructions a computer can execute. The separation raises a `:disjoint-could-be-partition` suggestion for `conceptual_work`; it is declined, since a conceptual work can be neither, such as a symphony |
 
 After the fixes the default call reports `book-copy` alone. The review call reports the
-one open pair kept and five reviewed rule pairs: the four acknowledged and the member
-rule's pair with its exception.
+one open pair kept, the partition suggestion for `conceptual_work` and five reviewed rule
+pairs: the four acknowledged and the member rule's pair with its exception.
 
 ### The vocabulary change
 
@@ -496,33 +499,28 @@ theory, against what CxLibrary sees without it:
 
   | Status | Without the theory | With it |
   |---|---|---|
-  | `:disjoint` | 48,641 | 51,137 |
-  | `:unknown` | 8,236 | 8,499 |
-  | `:genl` | 1,899 | 1,963 |
-  | `:spec` | 1,951 | 1,969 |
-  | `:orthogonal` | 1,049 | 1,052 |
+  | `:disjoint` | 52,398 | 55,128 |
+  | `:unknown` | 6,518 | 6,594 |
+  | `:genl` | 1,950 | 2,015 |
+  | `:spec` | 1,999 | 2,017 |
+  | `:orthogonal` | 1,038 | 1,041 |
 
   The theory removes no separation, so no pair moved from `:disjoint` to `:unknown`. The
-  unknown count grows by 263: the theory's types add unknown pairs with shipped types, and
+  unknown count grows by 76: the theory's types add unknown pairs with shipped types, and
   its separation of `conceptual_work` from `digital_artifact` settles some shipped pairs.
 - **The top unknowns**, in the order of the open pairs each decision settles, with the
   decision proposed. Each one places `conceptual_work`, so the proposal is to state it on
   `conceptual_work` in CxTra.
   1. `book-work` and `sempiternal`: `disjoint`. A work does not exist before it is written.
   2. `book-work` and `aspatial`: `genl`. A work has no location; its copies have one.
-  3. `book-work` and `logical`: `disjoint`. A work is not a relation, a proposition or a
-     context.
-  4. `book-work` and `expression`: `disjoint`. A work is not a written form of the KB's
-     own language.
-  5. `book-work` and `temporal`: `genl`. A work begins when it is written, so it is in
-     time.
 - **Banked decisions.** `(not (functional loanedCopyOf))` from unit 5,
   `(orthogonal book-copy container)` from unit 4, and this unit's
   `(not (functional keepsOverdue))`, `(not (functional suspendedFrom))` and
   `(orthogonal collection_copy first_edition_copy)`.
 - **The integrity run.** Both calls answer `:status :gap`. The default call's one finding
   stays with its note. The review call's findings are the acknowledged edge, the five
-  reviewed rule pairs and the one open pair kept.
+  reviewed rule pairs, the one open pair kept and the partition suggestion for
+  `conceptual_work`, declined because a conceptual work can be neither part.
 - **Acknowledged findings.** The four rule pairs, and `(genl book-copy tangible)` from
   unit 4.
 - **Open cases.** A suspended member of staff is a dilemma: CxDover holds the permission

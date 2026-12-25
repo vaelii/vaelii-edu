@@ -236,10 +236,11 @@ re-asserts the first rule wrapped `set/forwardRule`.
   justification rests on the lazy rule and the handles its join read. An `unknown`, an
   `exceptWhen` and an aggregate do not read its conclusions, which are not stored.
 - *Engine.* A forward firing of a `set/oneJustificationRule` rule places nothing where a
-  stored justification of the rule for the same conclusion stands at every reader and
-  outranks it. A thing stated in k subtypes of each part of an intersection matches the
-  membership rule over k² pairs, and the wrapper stores one of those firings. Every
-  reader believes what the unwrapped rule gives it, at the same class
+  stored justification of the rule for the same conclusion stands at every reader,
+  carries no guard defeat at the conclusion's context, and outranks it. A thing stated in
+  k subtypes of each part of an intersection matches the membership rule over k² pairs,
+  and the wrapper stores one of those firings. Every reader believes what the unwrapped
+  rule gives it, at the same class
   (`intersection_test/a-tagged-rule-reads-as-the-untagged-rule-at-every-reader`).
 - *Order independence.* Re-asserting one rule under two spellings dedups to one handle,
   as the session's `=` shows. Its engines are the union of the spellings seen, read from

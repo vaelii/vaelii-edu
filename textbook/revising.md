@@ -222,10 +222,12 @@ strength is a retraction followed by a re-assert
 
 **overridesPrinciple:** DRY, state it once, classify before you constrain
 
-**Practice.** When a constraint should hold however another part of the KB is later
-edited, state it on the term it constrains, even where the KB derives it today. Every
-predicate of arity 2 and up states its own argument types. A unary predicate states none,
-because its `genl` edges conclude its argument's types
+**Practice.** When an argument constraint should hold however another part of the KB is
+later edited, state it on the term it constrains, even where the KB derives it today. The
+principle covers `arg` and the declarations like it; a `genl` or `disjoint` the KB derives
+follows **classify before you constrain** and is dropped. Every predicate of arity 2 and
+up states its own argument types. A unary predicate states none, because its `genl` edges
+conclude its argument's types
 ([argtypes.md](https://github.com/vaelii/vaelii/blob/main/docs/argtypes.md#a-unary-predicate-carries-no-arg-declaration)).
 
 **Example.** life.txt states the argument types of `eats` on `eats`:

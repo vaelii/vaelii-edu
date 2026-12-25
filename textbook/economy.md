@@ -245,7 +245,14 @@ encodings has a comment naming the dimension that blocks the merge.
 
 **Practice.** When a query of two or more literals is asked in several places, or a rule
 concludes something from that join, state the join once as a predicate of its own, with a
-defining rule. Decide separately whether the defining rule runs forward or backward.
+defining rule. Decide separately whether the defining rule runs forward or backward. A
+rule whose antecedent restates another rule's antecedent, or the body of a definition,
+copies a decision the KB already makes in one place. Name the concept the copied literals
+join and derive it once, or read the existing rule that owns the decision. Where the
+engine cannot read that rule from the copy's position, the gap is an engine limitation to
+file as an issue. Keeping the copy weakens the ontology, so it needs an explicit decision
+(**ontology over quirk**) and a comment naming the rule it restates and the issue that
+tracks the gap.
 
 **Example.** `CxKinship.txt` names grandparenthood once, over two `parentOf` literals:
 
@@ -270,6 +277,13 @@ defining rule. Decide separately whether the defining rule runs forward or backw
 (v/ask? kb '(grandparentOf Ann Bob) 'CxEco)              ;=> false
 ```
 
+A rule concluded that a noticed defect had a cause on record at the time it was noticed.
+Its antecedent restated, literal for literal, the inertia test that concludes `holdsAt`:
+an initiating event before the noticing, and no terminating event the KB does not place
+at or before that event or at or after the noticing. A change to how a terminating event
+takes effect would then need edits to both rules. The decision belongs to the inertia
+rules alone.
+
 **Why.**
 
 - *Logical.* The reified predicate names the join the source states, so a sentence about a
@@ -280,7 +294,9 @@ defining rule. Decide separately whether the defining rule runs forward or backw
 - *Engine.* A forward defining rule stores each conclusion with its own justification, so
   retracting a `parentOf` fact withdraws the `grandparentOf` conclusion.
 - *Maintenance.* The join has one definition. A change to the definition reaches every
-  caller, where a join copied into each query would be edited in each place.
+  caller, where a join copied into each query would be edited in each place. When the
+  decision changes, every copy has to change with it, and a copy nobody finds still gives
+  an answer the KB no longer gives anywhere else.
 
 **Why not the other ways.** A join left in each query duplicates the condition, and a rule
 that concludes something from a grandparent restates the join in its antecedent. A
@@ -289,7 +305,12 @@ no rule needs the conclusion as a stored fact, and the forward rule when one doe
 
 **Audit.** For each predicate queried as a join of two or more literals in several places,
 state it once as a reified predicate with a defining rule. `git grep` the literals to find
-the call sites.
+the call sites. For every new or changed rule whose antecedent restates another rule's
+antecedent or a definition's body, name the existing rule that owns the decision, or a
+case where the two should answer differently. Ask how many rules a change to the decision
+would edit: more than one means the decision was copied. For every new domain-specific
+term, ask how much a sibling for another domain would duplicate; anything more than the
+sibling's own kind term and its own defining facts and rules needs a stated reason.
 
 ## state it once
 
@@ -318,8 +339,10 @@ kept sentence with a `;;` note saying which one:
 
 The rule holds for comments too. A comment does not restate a definitional assertion: no
 "the complement of X", no "with Y it partitions Z" and no bare member list when a
-`partition`, `intersection` or `genl` says it. The comment says what membership means,
-with examples, and leaves the structure to the assertions.
+`partition`, `intersection` or `genl` says it. The comment says what membership means, and
+leaves the examples to the term's example lines (`positiveExample`, `negativeExample`,
+`borderlineExample` or their `…ExampleComment` siblings) and the structure to the
+assertions.
 
 **Example.** abstract.txt states the partition and leaves the part edges unstated, and its
 note says so:
@@ -393,7 +416,9 @@ retracts the partition.
   the relation, it does not change when a parent's declaration is revised.
 
 **state it once** loses to **no silent side effects**
-([Revising a theory](revising.md#no-silent-side-effects)) when the two conflict.
+([Revising a theory](revising.md#no-silent-side-effects)) for `arg` and the declarations
+like it. An arg constraint is stated on every predicate of arity 2 and up, even where the
+predicate's `genl` edges derive it.
 
 **Why not the other ways.** Stating every derivable fact for completeness doubles the
 premises that a single change must find and revise. Stating nothing for a reader, where an
@@ -403,7 +428,8 @@ a marked premise is a known second source.
 
 **Audit.** For every new `genl` or `disjoint`, ask whether the rest of the KB already
 entails it, and drop it or mark which exception applies. Keep every `arg`, `genlArg` and
-`quotedArg` that types a position of its own relation. `kb-integrity` with
+`quotedArg` that types a position of its own relation, under **no silent side effects**.
+`kb-integrity` with
 `:categories #{:derivable-stated-edge}` reports each stated `genl` or `disjoint` with
 another supporter, as `:path` (an edge chain that reaches the same pair), `:also-stated-by`
 or `:separated-by`, and carries the reason of its acknowledgment as `:acknowledged`. For

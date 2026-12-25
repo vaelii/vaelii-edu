@@ -69,7 +69,8 @@ that the step does not apply and why ([The vocabulary change](vocab-pr.md)).
    each side. A side with nothing of its own is not represented; two rich sides are two
    concepts. Review. → [True and useful](true-and-useful.md)
 3. **OE over code over text**: for each constraint the change adds in code or in prose,
-   ask whether the KB could state it. Review of `git diff -- src/ docs/`.
+   ask whether the KB could state it. For each example it adds to a comment, state the
+   example as a fact, a rule or an example line. Review of `git diff -- src/ docs/`.
    → [Representation over code over prose](representation.md)
 4. **represent the definition**: consider the new term's `seeAlso` and `termsRelated`
    partners. State each sentence of its comment as a fact or a rule where Vaelii can,
@@ -92,10 +93,11 @@ that the step does not apply and why ([The vocabulary change](vocab-pr.md)).
    must stay, explicit rules bridge them and a comment says why. Review and `git grep`.
    → [The economy of statements](economy.md)
 10. **state it once**: for every new `genl`, `disjoint` or `arg`, ask whether the rest of
-    the KB entails it; drop it or mark which exception applies, and delete every comment
-    clause a definitional assertion already states. `kb-integrity` `:derivable-stated-edge`,
-    and `:rule-macro` for a stored rule that a declaration states.
-    → [The economy of statements](economy.md), [File layout](file-layout.md)
+    the KB entails it. Drop it, mark which exception applies, or keep an `arg` under
+    **no silent side effects**. Delete every comment clause a definitional assertion
+    already states, and leave examples to the term's example lines. `kb-integrity`
+    `:derivable-stated-edge`, and `:rule-macro` for a stored rule that a declaration
+    states. → [The economy of statements](economy.md), [File layout](file-layout.md)
 
 **What the engine concludes.** The session runs the reads of steps 1, 6, 8 and 10 over a
 shop's vocabulary: two one-antecedent rules, one of which never fires, and a declaration
@@ -149,9 +151,9 @@ kite rule concluded, so the `:rule-macro` finding for the kite goes and the answ
     `:undecided-relation-property`; `:undeclared-term` for a term whose every membership
     its use entails; `:type-specified-violations` for a relation with no rigidity kind.
     → [The definitional block](definitional-block.md)
-13. **meaning, not name**: the comment says what membership or the relation means, with
-    examples, the hard ones included, and does not restate the name. Review.
-    → [Comments](comments.md)
+13. **meaning, not name**: the comment says what membership or the relation means, and
+    the term's example lines give the examples, the hard ones included. The comment does
+    not restate the name. Review. → [Comments](comments.md)
 14. **references in seeAlso**: every pointer to another term is a `seeAlso` or
     `termsRelated` fact, not comment prose. Review. → [Comments](comments.md)
 15. The spelling states the role: a type is snake_case and unary, a predicate camelCase
@@ -192,8 +194,9 @@ kite rule concluded, so the `:rule-macro` finding for the kite goes and the answ
 ## Part IV: separations and overlaps
 
 25. **classify before you constrain**: for every `disjoint`, `arg` or `genlArg`, walk both
-    terms up their `genl` chains; a constraint a better classification entails is a
-    smell. `genls`; `:derivable-stated-edge`'s `:separated-by`. → [Disjointness](disjointness.md)
+    terms up their `genl` chains. A `disjoint` a better classification entails is a smell;
+    an `arg` constraint a better classification entails is kept under **no silent side
+    effects**. `genls`; `:derivable-stated-edge`'s `:separated-by`. → [Disjointness](disjointness.md)
 26. **partition over disjoint**: for every `disjoint`, look for a whole the parts cover.
     `kb-integrity` `:disjoint-could-be-partition`; `:implicit-genl` for an edge a cover
     forces. → [Covers and partitions](covers.md)
@@ -220,8 +223,9 @@ by the pairs one decision settles.
     `:genl-arity-mismatch` for an edge whose lower end admits a length its upper end does
     not. → [The predicate hierarchy](predicate-hierarchy.md)
 31. Every argument is typed as tightly as the truth allows, and every position is typed.
-    `:missing-arg`; `kb-quality`'s `:declarations` (`:stranded` and `:typed-thing`).
-    → [Argument types](argument-types.md)
+    A relation of unbounded arity states its kind class. `:missing-arg`,
+    `:unstated-unbounded-kind`; `kb-quality`'s `:declarations` (`:stranded` and
+    `:typed-thing`). → [Argument types](argument-types.md)
 32. Each relation property weighed and declined is banked as a negation (**bank the
     decision**). Review. → [Relation properties](relation-properties.md)
 33. **event arg1**: for every relation with an argument typed `event` or a spec of it,

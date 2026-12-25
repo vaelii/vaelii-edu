@@ -203,6 +203,11 @@ reads the `kb-integrity` finding for the stated separation, and then retracts th
 (map #(v/disjoint? kb 'kennel % 'CxSep) '[organism person substance dog])
 ;=> (true true true true)
 
+;; a separation over two genl-related types: try-assert refuses it
+(try (v/try-assert kb '(disjoint kennel container) 'CxSep)
+     (catch clojure.lang.ExceptionInfo e (select-keys (ex-data e) [:type :violation])))
+;=> {:type :definitional-clash, :violation :disjoint-related}
+
 ;; a hand-written separation the edge already gives
 (v/assert kb '(disjoint kennel organism) 'CxSep)
 (->> (v/kb-integrity kb #{} 'CxSep {:categories #{:derivable-stated-edge}})
@@ -234,13 +239,21 @@ reads the `kb-integrity` finding for the stated separation, and then retracts th
   declaration that already separates the pair under `:separated-by`. `kb-integrity` lists
   each such finding twice, as two equal maps, and the session removes the copy with
   `distinct`.
+- *Engine.* A `disjoint` over two types a `genl` path relates is one nogood per
+  declaration at each reader. Its members are the declaration and every believed `genl`
+  edge on a route between the two types. `try-assert` refuses the second-arriving sentence
+  of the shape with `:violation :disjoint-related`, and `assert` stores it for the settle
+  ([nmtms.md](https://github.com/vaelii/vaelii/blob/main/docs/nmtms.md#declarations-over-related-types)).
 - *Maintenance.* One `genl` keeps doing the work as the KB grows: a separation added to
   `container` later reaches `dwelling` without an edit. The edge also records the reason
   for the separation. A reader who asks why a dwelling is no organism finds the answer in
   the type's placement, where a bare `disjoint` gives no reason.
 
-**classify before you constrain** loses to **no silent side effects**
-([Revising a theory](revising.md#no-silent-side-effects)) when the two conflict.
+**classify before you constrain** covers `genl` and the declarations like it, `disjoint`
+among them. It loses to **no silent side effects**
+([Revising a theory](revising.md#no-silent-side-effects)) for `arg` and the declarations
+like it: an arg constraint is stated on every predicate of arity 2 and up, even where a
+better classification entails it.
 
 **Why not the other ways.** A hand-written `disjoint` for a pair the classification would
 separate is a second source for one fact (**state it once**). When the classification

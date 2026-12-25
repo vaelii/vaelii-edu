@@ -273,28 +273,35 @@ concluding a member of the set.
 **Practice.** State a separation `:monotonic` in `CxUniverse` unless an existing fictional
 work shows a member of both types. One such work is enough: state the `CxUniverse`
 separation at `:default`, restate it `:monotonic` in `CxRealWorld`, which fiction contexts
-do not see, and deny it `:monotonic` in the fiction's context. A hypothetical example is
+do not see, and deny it `:monotonic` in the fiction's context. When one type is a `genl` of
+another, a separation of the supertype reaches the pair as well, so the fiction denies
+each separation over a supertype of the two types. A hypothetical example is
 not enough. A type may be a theory's own term, in a context `CxRealWorld` does not see.
 Restate such a separation in a context below both `CxRealWorld` and the theory, and place
 the real-world contexts that use the theory below that one.
 
 **Example.** The Catbus in *My Neighbor Totoro* is both a cat and a bus. `abstract.txt`
-states the one separation it breaks at `:default`, between two that are `:monotonic`:
+states the two separations it breaks at `:default`, between two that are `:monotonic`:
 
 ```clojure
 (disjoint animal vehicle)
+(disjoint agent vehicle)
 (set/monotonic (disjoint building furniture))
 (set/monotonic (disjoint building vehicle))
 ```
 
 The note above the first reads "animal and vehicle are disjoint at the default strength
-rather than monotonic: a fiction below CxWell may deny the default monotonic and hold a
-term that is both." `CxRealWorld.txt` states `(set/monotonic (disjoint animal vehicle))`.
-The fiction's context states the overlap:
+rather than monotonic: the Catbus in My Neighbor Totoro is both a cat and a bus". The note
+continues that a context for that film below CxWell may deny the default monotonic, and
+that CxRealWorld restates the separation monotonic. An animal is an agent, so
+`(disjoint agent vehicle)` reaches the Catbus too, and the fiction denies it as well.
+`CxRealWorld.txt` states `(set/monotonic (disjoint animal vehicle))` and
+`(set/monotonic (disjoint agent vehicle))`. The fiction's context states the overlap:
 
 ```clojure composed
 ;; in CxTotoro, a context under CxWell beside CxRealWorld
 (set/monotonic (not (disjoint animal vehicle)))
+(set/monotonic (not (disjoint agent vehicle)))
 (set/monotonic (cat Catbus))
 (set/monotonic (bus Catbus))
 ```
@@ -308,10 +315,13 @@ the `CxUniverse` separation `:monotonic`.
 (def kb (starter/load-into (v/open-kb {})))
 (v/defeat-class kb (v/handle-of kb '(disjoint animal vehicle) 'CxUniverse))    ;=> :default
 (v/defeat-class kb (v/handle-of kb '(disjoint animal vehicle) 'CxRealWorld))   ;=> :monotonic
+(v/defeat-class kb (v/handle-of kb '(disjoint agent vehicle) 'CxUniverse))     ;=> :default
+(v/defeat-class kb (v/handle-of kb '(disjoint agent vehicle) 'CxRealWorld))    ;=> :monotonic
 
-;; the fiction denies the separation and holds the overlap
+;; the fiction denies the separations and holds the overlap
 (v/assert kb '(genlCx CxTotoro CxWell) 'CxUniverse)
 (v/assert kb '(not (disjoint animal vehicle)) 'CxTotoro {:strength :monotonic})
+(v/assert kb '(not (disjoint agent vehicle)) 'CxTotoro {:strength :monotonic})
 (v/assert kb '(cat Catbus) 'CxTotoro {:strength :monotonic})
 (v/assert kb '(vehicle Catbus) 'CxTotoro {:strength :monotonic})
 [(v/ask? kb '(cat Catbus) 'CxTotoro) (v/ask? kb '(vehicle Catbus) 'CxTotoro)]
@@ -319,7 +329,7 @@ the `CxUniverse` separation `:monotonic`.
 [(v/contradictions kb) (v/conflicts kb)]                ;=> [[] []]
 (let [r (first (v/conflicts kb {:defeats? true}))]
   [(:sentence (:loser r)) (:placed-in r)])
-;=> [(disjoint animal vehicle) [CxTotoro]]
+;=> [(disjoint agent vehicle) [CxTotoro]]
 
 ;; a fiction with no denial: two :default memberships are a dilemma
 (v/assert kb '(genlCx CxNovel CxWell) 'CxUniverse)
@@ -350,11 +360,11 @@ the `CxUniverse` separation `:monotonic`.
 - *Logical.* The default strength says the separation holds of the real world and of
   ordinary cases and that a fiction may break it. The `CxRealWorld` copy says the real
   world never does.
-- *Engine.* The fiction's `:monotonic` denial and the `:default` `CxUniverse` separation
-  are a nogood, and the separation loses at the fiction's context and below. The
-  membership nogood over the catbus rests on the separation, so it is hidden there: both
+- *Engine.* The fiction's `:monotonic` denials and the `:default` `CxUniverse` separations
+  are nogoods, and each separation loses at the fiction's context and below. The
+  membership nogood over the catbus rests on the separations, so it is hidden there: both
   memberships stay believed, and neither report lists them. `CxRealWorld` does not see the
-  fiction, and its `:monotonic` copy is never defeated.
+  fiction, and its `:monotonic` copies are never defeated.
 - *Engine.* A fiction that states both memberships and no denial leaves the separation
   standing. The membership verdict then reads the members' strengths alone, and two
   `:default` memberships are a dilemma. Below `CxRealWorld`, a `:monotonic` cat membership
@@ -362,7 +372,7 @@ the `CxUniverse` separation `:monotonic`.
   ([Belief and defeat](belief-and-defeat.md#three-verdicts)). The default strength also
   caps at `:default` a firing whose antecedent is the separation.
 - *Engine.* A `:monotonic` separation in `CxUniverse` meets the fiction's `:monotonic`
-  denial as a tie, so the fiction holds two hard clashes and believes the separation again.
+  denial as a tie, so the fiction holds hard clashes and believes the separation again.
 - *Engine.* A copy is read where it is stored, and `CxRealWorld` sees no opt-in theory. A
   copy there that names the theory's own term names a term with no comment and no
   rigidity kind in that context, and the Specified audits report it

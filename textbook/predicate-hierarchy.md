@@ -65,16 +65,16 @@ marriage is a friendship:
 (v/ask? kb '(worksFor Cid Acme) 'CxPred)                ;=> false
 
 ;; memberOf's argument declaration types the volunteer
-(let [g (v/why kb (v/handle-of kb '(person Bob) 'CxPred) {:content? true})]
+(let [g (v/why kb (v/handle-of kb '(agent Bob) 'CxPred) {:content? true})]
   (:because (first (get-in g [:nodes (:root g) :support]))))
-;=> [(ist CxUniverse (arg memberOf 1 person)) (ist CxPred (genl volunteersFor memberOf))
+;=> [(ist CxUniverse (arg memberOf 1 agent)) (ist CxPred (genl volunteersFor memberOf))
 ;    (ist CxPred (volunteersFor Bob Acme))]
 
 ;; retracting the edge removes the subsumption and the membership, and keeps the fact
 (v/retract! kb (v/handle-of kb '(genl volunteersFor memberOf) 'CxPred))
 (set (v/ask kb '(memberOf ?x Acme) 'CxPred))            ;=> #{{?x Ann} {?x Cid}}
 (v/ask? kb '(volunteersFor Bob Acme) 'CxPred)           ;=> true
-(v/ask? kb '(person Bob) 'CxPred)                       ;=> false
+(v/ask? kb '(agent Bob) 'CxPred)                        ;=> false
 ```
 
 <!-- figure {:term knows :ctx CxPred} -->
@@ -95,11 +95,11 @@ marriage is a friendship:
   is never the loser of a nogood, and a denial of it loses. A `genl` between types stays
   defeasible.
 - *Engine.* Facts travel up the predicate hierarchy, and some declarations travel with
-  them. `(person Bob)` rests on `memberOf`'s declaration, the edge and the fact, so a
+  them. `(agent Bob)` rests on `memberOf`'s declaration, the edge and the fact, so a
   `genl` edge is also a claim about `P`'s argument types ([Argument types](argument-types.md)).
   A preservation declaration such as `transitiveInArg` is read for the goal's own
   predicate and does not descend to a sub-predicate ([Claims about kinds](claims-about-kinds.md)).
-- *Maintenance.* Retracting the edge withdraws Bob's membership and his `person` type, and
+- *Maintenance.* Retracting the edge withdraws Bob's membership and his `agent` type, and
   leaves the `volunteersFor` fact. A rule written against the general relation serves
   every relation placed below it, including ones added later.
 
@@ -354,6 +354,11 @@ two relations constrains no tuple."
   nogood of `:kind :negates`, and the strengths of its members decide it
   ([Belief and defeat](belief-and-defeat.md#three-verdicts)). `negates` is
   forced-monotonic.
+- *Engine.* A claim a `genl` preservation declaration carries to an argument list under
+  one side meets a stored claim under the other side the same way. The placed nogood holds
+  the inherited claim, the stored claim, the `negates` declaration and the predicate
+  climbs as its members, and `contradictions` or `conflicts` reports it by the members'
+  strengths.
 
 **Why not the other ways.** A `disjoint` reads its arguments as types: it separates two
 sets of one-place memberships, and a relation's tuples are no one-place memberships. A

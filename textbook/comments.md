@@ -19,10 +19,12 @@ the reader, and it has one job: to say what the term means where the assertions 
 **specPrinciple:** references in seeAlso
 
 **Practice.** Say what membership in a type, or the relation a predicate names, means.
-Give examples, including the hard ones: the case that sits on the boundary, and the case
-a reader would get wrong. Write a relation's comment as a signature followed by a
-definition in the signature's variables, `(eats ?animal ?food) means that …`. Keep what the
-engine does with the term in an `implementationNote`, not in the comment.
+Give examples, including the hard ones — the case that sits on the boundary, and the case
+a reader would get wrong — in the term's example lines: `positiveExample`,
+`negativeExample`, `borderlineExample`, or their `…ExampleComment` string siblings
+([Example annotations](#example-annotations)). Write a relation's comment as a signature
+followed by a definition in the signature's variables, `(eats ?animal ?food) means that …`.
+Keep what the engine does with the term in an `implementationNote`, not in the comment.
 
 **Example.** abstract.txt's `hollow` says what a member is, names the cases that test the
 boundary, and says what the type is not about:
@@ -89,8 +91,8 @@ comment, and then adds one. The comment requirement is the `kb-integrity` catego
   restates the name adds nothing to either gloss, and a term with no comment glosses as its
   bare name.
 - *Maintenance.* The hard examples are where the next reviewer would reopen a decision.
-  Writing them into the comment records the decision with the term, in the context the
-  term is defined in.
+  Writing them into the term's example lines records the decision with the term, in the
+  context the term is defined in.
 
 **Why not the other ways.**
 
@@ -103,10 +105,16 @@ comment, and then adds one. The comment requirement is the `kb-integrity` catego
   `implementationNote` draws the line: a comment says what a term means, a note says how
   the meaning is carried out, and a note can go stale when the engine changes where a
   comment cannot.
+- **An example left in the comment.** An example in a comment string ("such as a process")
+  is unmarked: no query lists it, and no test checks it. State it as a fact or a rule where
+  the KB can; otherwise give it an example line, quoted where the KB can state it as a
+  sentence and a string where it cannot ([Example annotations](#example-annotations)).
 
 **Audit.** For each new comment, check that each sentence says what membership or the
-relation means, gives an example, or names a hard case. Delete each clause an assertion
-already states, and move each sentence about the engine into an `implementationNote`.
+relation means, and put each example and hard case in the term's example lines
+(`positiveExample`, `negativeExample`, `borderlineExample` or their `…ExampleComment`
+siblings). Delete each clause an assertion already states, and move each sentence about the
+engine into an `implementationNote`.
 `(v/ask kb '(comment hollow ?text) 'CxUniverse)` reads a comment back, and `kb-integrity`
 with `:categories #{:all-specified-violations}` lists each written symbol with no comment.
 

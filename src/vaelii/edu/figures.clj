@@ -440,10 +440,10 @@
       (str "the " (name calc) " network over " ctx " throws: " (ex-message t)))))
 
 (defn- graph-svg
-  "The SVG of the graph figure `spec` names in the browser page `html`: the first
-  `kb-graph-fig`."
+  "The SVG of the graph figure `spec` names in the browser page `html`: the graph inside
+  the first `kb-graph-fig`'s box, not the orientation control drawn beside it."
   [html _spec]
-  (->> (re-seq #"(?s)<figure class=\"kb-graph-fig\">.*?(<svg\b.*?</svg>)" html)
+  (->> (re-seq #"(?s)<figure class=\"kb-graph-fig\">.*?<div class=\"kb-graph-box\">(<svg\b.*?</svg>)" html)
        (map second)
        first))
 

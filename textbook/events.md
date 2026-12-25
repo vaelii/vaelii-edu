@@ -28,7 +28,7 @@ sentences describe.
 
 ```clojure
 (arg doneBy 1 happening)
-(arg doneBy 2 thing)   ;; an event's doer: a person, an animal, a machine or a process
+(arg doneBy 2 causal)   ;; whatever brings a happening about is a cause of it: a person, a machine, a storm
 (arg input 1 happening)
 (arg output 1 happening)
 (arg tangibleOutput 2 tangible)

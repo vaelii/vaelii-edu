@@ -48,7 +48,7 @@ This deck summarises the unit [Placing types](../placing-types.md).
 ```
 
 - The theory records the walk in a `;;` note beside the edge, as the chapter's audit asks.
-- `conceptual_work` has no direct specs, so `book-work` stays below it.
+- `conceptual_work` has one direct spec, `computer_program`, and a book-work is no computer program, so `book-work` stays below it.
 
 ## The siblings
 

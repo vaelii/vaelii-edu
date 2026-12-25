@@ -23,7 +23,8 @@ keeps a natural language's reading out of the reasons for a modelling choice.
 
 **Practice.** State a constraint, a policy or a relationship as a KB sentence where Vaelii
 can express it. Fall back to engine code only for what no sentence can state, and to prose
-only for what neither can state.
+only for what neither can state. The more logical a form is, the better, and the more
+freeform its text, the worse.
 
 **Example.** The abduction policy of CxBiology is a sentence in that context, not an entry
 in a code table (CxBiology.txt):
@@ -42,6 +43,13 @@ per-argument closure grant at position N names a predicate with N or more argume
 (interArgEqual closedExtentForArg 2 2 1 at_least_binary)
 (interArgEqual closedExtentForArg 2 3 1 at_least_ternary)
 ```
+
+Examples of a term take one of four forms, from the least to the most precise. An example
+in a `comment` ("such as a process") is the least precise form, because nothing marks it
+as an example. A `positiveExampleComment` states that the string is an example, of which
+term, and of which kind. A `positiveExample` is more precise still, because
+`curation_test` proves its quoted sentence in the example's own context. A rule that
+concludes the membership is the most precise form.
 
 **What the engine concludes.** The session reads the abduction grant from a context under
 `CxWell`, which sees CxBiology, and from CxUniverse, which does not. It then states two
@@ -101,7 +109,11 @@ one past the relation's arity at position 3.
   no clash names it, and no retraction moves it.
 
 **Audit.** For each constraint a change adds in code or in prose, ask whether the KB could
-state it, and state it there when it can. `vocabulary-audit` classifies every
+state it, and state it there when it can. For each example a change adds to a comment
+("such as", "for example", "e.g."), state it as a general fact or rule where the KB can
+(a `genl` edge, a rule). Otherwise move it to `positiveExample`, `negativeExample` or
+`borderlineExample` where the KB can state it as a sentence, and otherwise to their
+`…ExampleComment` string siblings. `vocabulary-audit` classifies every
 `definitional_predicate` and every `syncategorematic` constant as `:enforced` (a code path
 reads it) or `:inert` (nothing does, with the reason), and lists a term that landed with
 neither under `:unclassified`.

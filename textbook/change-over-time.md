@@ -3,8 +3,9 @@
 - **Covers:** choosing between a fluent and a time slice for a state that changes;
   stating a state that holds over some stretches of time as a fluent; the four sentences a
   narrative states; the inertia rules of `CxChange` and the direction each one runs; the
-  ordering of instants a narrative writes down; and the per-instant functionality a
-  fluent-valued function declares.
+  ordering of instants a narrative writes down; how long a fluent has held, measured to an
+  observation watermark; the per-instant functionality a fluent-valued function declares;
+  and a type membership carried as a fluent, audited at a moment.
 - **Not here:** the event types and their participant roles →
   [Events](events.md); a reified function and its result type →
   [Functions](functions.md); the `unknown` literal inertia is built from →
@@ -284,9 +285,7 @@ failure over a terminating event the KB does not place outside the span
                 (unknown (thereExists (?ender ?instant)
                                       (and (happens ?ender ?instant)
                                            (terminates ?ender ?fluent ?instant)
-                                           (unknown (equals ?instant ?instant1))
-                                           (unknown (instantBefore ?instant ?instant1))
-                                           (unknown (instantNotAfter ?instant ?instant1))
+                                           (unknown (instantAtOrBefore ?instant ?instant1))
                                            (unknown (equals ?instant ?instant2))
                                            (unknown (instantBefore ?instant2 ?instant))
                                            (unknown (instantNotBefore ?instant ?instant2))))))
@@ -353,12 +352,15 @@ sleep, then retracts it. A last part states a terminating bark at a moment nothi
   stored fact names, and a forward rule derives nothing about such a moment. Inertia
   therefore does not read `clipped` or `clippedBefore`.
 - *Engine.* A terminator blocks inertia unless the KB places it at or before the start or
-  at or after the moment asked. `equals` places it at either moment, a stated or
-  transitive `instantBefore` orders it, and `instantNotAfter` or `instantNotBefore` orders
-  it where stated, or from the whole order with `:point` registered. The waking is at
-  five, so the fluent holds at five, and the noise lies inside the span to four. A
-  terminator at a moment no order places, an `indeterminate_term` moment included, blocks
-  the fluent, as the bark does.
+  at or after the moment asked. `instantAtOrBefore` places it at or before the start. The
+  default registry answers `instantAtOrBefore` of the start's own moment, of a stated or
+  transitive `instantBefore`, of an `instantNotAfter` and of an `instantEqual`, through
+  its `reflexive` and `transitive` declarations and its three `genl` edges. `equals`
+  proves it at the asked moment, a stated or transitive `instantBefore` orders it before,
+  and `instantNotBefore` places it at or after; `:point` answers them from the whole
+  order. The waking is at five, so the fluent holds at five, and the noise lies inside the
+  span to four. A terminator at a moment no order places, an `indeterminate_term` moment
+  included, blocks the fluent, as the bark does.
 - *Engine.* `clipped` and `clippedBefore` chain forward. Each is a stored fact with its own
   justification, so `why` on it names the event that ended the fluent. Their extent is
   bounded by the terminating events times the instant pairs the narrative states.
@@ -369,8 +371,9 @@ sleep, then retracts it. A last part states a terminating bark at a moment nothi
 - *Logical.* Inertia is undercutting. A clipped fluent has no conclusion, so nothing is
   arbitrated. An event heard of later that terminates a fluent takes the answer back, and
   retracting that event gives it again.
-- *Stratification.* `holdsAt` depends negatively on `happens`, `terminates`,
-  `instantBefore`, `instantNotAfter` and `instantNotBefore`, and none of those depends on
+- *Stratification.* `holdsAt` depends negatively on `happens`, `terminates`, `equals`,
+  `instantBefore`, `instantAtOrBefore` and `instantNotBefore`, and through the `genl` edges
+  of `instantAtOrBefore` on `instantNotAfter` and `instantEqual`. None of those depends on
   `holdsAt`, so the assert-time check admits the theory as written
   ([Exceptions](exceptions.md#stratification)).
 
@@ -384,7 +387,92 @@ rule in the same context concludes from `holdsAt` is a cycle through negation an
 refused `:not-stratified`.
 
 **Audit.** A change that adds a rule reading `holdsAt` concludes none of `happens`,
-`terminates`, `instantBefore`, `instantNotAfter` and `instantNotBefore`.
+`terminates`, `equals`, `instantBefore`, `instantAtOrBefore` and `instantNotBefore`.
+
+## How long a fluent has held
+
+**Practice.** To ask how long a fluent has held, state the moment its record is observed
+through with `(observedThrough F M)` and a clock reading `(instantNotBefore M T)` for each
+time the record is complete to. Ask `holdsSince` for the moment a stretch began, and
+`holdsFor` for a duration it has reached. Ask with `prove`, `provable?` or `query` at a
+depth, not `ask`.
+
+**Example.** A composed record of a lamp being lit, observed through a moment:
+
+```clojure composed
+(observedThrough LampLit LampObservedUntil)
+(happens SwitchOn (InstantFn 2026 1 1 0 0 0))
+(initiates SwitchOn LampLit (InstantFn 2026 1 1 0 0 0))
+(instantNotBefore LampObservedUntil (InstantFn 2026 1 11 0 0 0))   ; a reading
+```
+
+**What the engine concludes.** The session introduces `holdsSince` and `holdsFor`, both
+derived by `CxChange` and never stated. It states the record and reads the stretch, then
+states a switch-off inside the span and a later switch-on. The session registers
+`:calendar`, `:point`, `:metric-time` and `:tightest-start-bound`.
+
+```clojure run
+(def kb (starter/load-into (v/open-kb {})))
+(v/assert kb '(genlCx CxLamp CxWell) 'CxUniverse)
+(v/add-reasoner kb :calendar :point :metric-time :tightest-start-bound)
+(doseq [s '[(fluent LampLit) (time_point LampObservedUntil)
+            (observedThrough LampLit LampObservedUntil)
+            (happens SwitchOn (InstantFn 2026 1 1 0 0 0))
+            (initiates SwitchOn LampLit (InstantFn 2026 1 1 0 0 0))
+            (instantNotBefore LampObservedUntil (InstantFn 2026 1 11 0 0 0))]]
+  (v/assert kb s 'CxLamp))
+
+;; the stretch from the initiation reaches the watermark
+[(v/provable? kb '(holdsSince LampLit (InstantFn 2026 1 1 0 0 0)) 'CxLamp)
+ (v/provable? kb '(holdsFor LampLit (QuantityFn 10 Day)) 'CxLamp)
+ (v/provable? kb '(holdsFor LampLit (QuantityFn 11 Day)) 'CxLamp)]
+;=> [true true false]
+
+;; a switch-off inside the span restarts the stretch at the next initiation
+(v/assert kb '(happens SwitchOff (InstantFn 2026 1 5 0 0 0)) 'CxLamp)
+(v/assert kb '(terminates SwitchOff LampLit (InstantFn 2026 1 5 0 0 0)) 'CxLamp)
+(v/assert kb '(happens SwitchOnAgain (InstantFn 2026 1 7 0 0 0)) 'CxLamp)
+(v/assert kb '(initiates SwitchOnAgain LampLit (InstantFn 2026 1 7 0 0 0)) 'CxLamp)
+[(v/provable? kb '(holdsSince LampLit (InstantFn 2026 1 1 0 0 0)) 'CxLamp)
+ (v/provable? kb '(holdsSince LampLit (InstantFn 2026 1 7 0 0 0)) 'CxLamp)
+ (v/provable? kb '(holdsFor LampLit (QuantityFn 4 Day)) 'CxLamp)]
+;=> [false true true]
+```
+
+**Why.**
+
+- *Logical.* A record states events only up to the time it was observed. A missing
+  terminator past the observation watermark means "not observed yet", not "observed none",
+  so a stretch is measured to the watermark and never past it.
+- *Engine.* `CxChange.txt` derives `holdsSinceThrough`, `holdsSince` and `holdsFor` with
+  three backward rules. `holdsSinceThrough` names a stretch from an initiation to an
+  observation watermark: the latest `instantNotBefore` reading on a moment an
+  `observedThrough` fact names, which `tightestStartBoundOf` answers with the
+  `:tightest-start-bound` reasoner registered. The terminator test is inertia's, closed at
+  the watermark: a terminator at the watermark ends the stretch, and a later initiation
+  starts a new one.
+- *Engine.* `holdsFor` reads the watermark that `holdsSinceThrough` bound, so a stretch is
+  measured to a watermark it reaches. A lamp on from 1 January and off on 7 January, with
+  watermarks on 5 and 11 January, holds for 4 days and not 10.
+- *Engine.* The three rules depend negatively on `happens`, `terminates`, `instantBefore`
+  and `instantAtOrBefore`. Through the `genl` edges of `instantAtOrBefore` they depend
+  negatively on `instantNotAfter` and `instantEqual`, and through its `reflexive`
+  declaration on `equals`. A rule concluding `terminates`, or a forward rule concluding
+  `equals`, from `holdsSince`, `holdsFor` or `holdsSinceThrough` closes a cycle through
+  negation, and `assert` refuses it as `:not-stratified`.
+- *Engine.* `tightestStartBoundOf` answers a goal whose first argument is ground, and
+  `temporalDistance` one whose two instants are metric terms. Each waits until its inputs
+  are bound, so the planner places it after the literals that bind them, and
+  `holdsSinceThrough`'s rule joins `observedThrough` first and answers in any order.
+- *Maintenance.* A fluent that no `observedThrough` fact names has no stretch.
+
+**Why not the other ways.** `holdsAt` answers at one moment and says nothing about how
+long the state has held. Reading the start from the narrative in a rule copies the inertia
+test into a second place, and the copy and the inertia rules drift apart.
+
+**Audit.** For each fluent a change asks a length of, confirm an `observedThrough` fact
+names it and an observer states each clock reading on its moment. Ask `holdsSince` and
+`holdsFor` with `prove`, `provable?` or `query` at a depth, not `ask`.
 
 ## One value at an instant
 
@@ -456,3 +544,70 @@ closes over bare literals the fluents never become, so it reports nothing.
 
 **Audit.** `all-functional-at-instant-violations` returns an empty map over the change's
 test-world, or each entry has its fix.
+
+## A membership carried as a fluent
+
+**Practice.** When a type membership holds over some stretches of time and not others,
+and the source gives the events that start and end it, state the membership as a fluent
+`(f subject type)` of a binary fluent function `f`. State an event with `initiates` or
+`terminates`, and ask whether the membership holds at a moment with `holdsAt`. Audit the
+function with `membership-fluent-violations` and `all-membership-fluent-violations`.
+
+**Example.** `abstract.txt` separates `solid`, `liquid`, `gas` and `plasma` through
+`(disjoint_metatype stuff_type_by_state_of_matter)`. A composed fluent function over a
+portion of water:
+
+```clojure composed
+(reifiable_function PhaseFn)
+(binary_function PhaseFn)
+(result PhaseFn fluent)
+```
+
+**What the engine concludes.** The session introduces `membership-fluent-violations` and
+`all-membership-fluent-violations`. It states a freeze that starts the solid state before
+it ends the liquid state, and reads the moment both hold.
+
+```clojure run
+(def kb (starter/load-into (v/open-kb {})))
+(v/assert kb '(genlCx CxPhase CxWell) 'CxUniverse)
+(doseq [s '[(reifiable_function PhaseFn) (binary_function PhaseFn) (result PhaseFn fluent)
+            (happens Freeze1 Three) (initiates Freeze1 (PhaseFn Water1 liquid) Three)
+            (happens Freeze2 Four) (initiates Freeze2 (PhaseFn Water1 solid) Four)
+            (instantBefore Three Four) (instantBefore Four Five)]]
+  (v/assert kb s 'CxPhase))
+
+;; at five both memberships hold, and the phases are separated
+(v/membership-fluent-violations kb 'PhaseFn 'CxPhase)
+;=> #{{:function PhaseFn, :subject Water1, :instant Five, :types #{solid liquid}, :kind :disjoint}}
+(keys (v/all-membership-fluent-violations kb 'CxPhase))   ;=> (PhaseFn)
+
+;; the freeze ends the liquid state
+(v/assert kb '(terminates Freeze2 (PhaseFn Water1 liquid) Four) 'CxPhase)
+(v/membership-fluent-violations kb 'PhaseFn 'CxPhase)     ;=> #{}
+```
+
+**Why.**
+
+- *Logical.* A type membership says the subject is a member of the type. A fluent
+  `(f subject type)` says the subject is a member for as long as the fluent holds, so a
+  subject can leave one type and enter another and stay the same thing.
+- *Engine.* `membership-fluent-violations` reads the `initiates` and `initially` fillers of
+  one binary fluent function in the context, takes the candidate moments the
+  functional-at-instant audit takes, and tests each pair of types one subject holds at one
+  moment. `:kind` is `:disjoint` when a `disjoint`, `disjoint_metatype`, `sibling_disjoint`,
+  `partition` or `separating` declaration separates the two types. `:kind` is `:diachronic`
+  when only a `diachronicallyDisjoint` declaration does.
+- *Engine.* The audit reports and files a `:membership-fluent` entry in `violations`. It
+  refuses no write, because whether two fluents overlap at a moment follows from the
+  clipping closure. `all-membership-fluent-violations` sweeps every binary fluent function
+  with a filler, and `kb-integrity`'s `:membership-fluent` pass reports the same violations
+  without filing them.
+
+**Why not the other ways.** A plain membership `(solid Water1)` holds in the context that
+states it, and a `diachronicallyDisjoint` pair clashes there only where the memberships'
+contexts cover times that meet. A membership that changes at a moment inside one context
+needs a fluent, and the fluent audit is the read that reports a moment where two separated
+types both hold.
+
+**Audit.** `membership-fluent-violations` over the change's test-world answers empty, or
+each entry names its fix.

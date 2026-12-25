@@ -18,7 +18,7 @@
 ;; below the near match it was found beside.
 
 (set/monotonic (unary_predicate book-work))
-(comment book-work "A conceptual work of written text published as one whole, such as a novel, a cookbook or an atlas. The work is the same work in every copy that carries its text.")
+(comment book-work "A conceptual work of written text published as one whole. The work is the same work in every copy that carries its text.")
 (set/monotonic (time_invariant_relation book-work))
 (positiveExampleComment book-work "the novel Moby-Dick")
 (positiveExampleComment book-work "a cookbook with no named author")
@@ -73,6 +73,10 @@
 ;; conceptual_work's comment says a work stays the same in each encoding of it, and a
 ;; digital_artifact is an encoding. CxTra states no separation for the pair.
 (set/monotonic (disjoint conceptual_work digital_artifact))
+;; A book-work is written text published as one whole, and a computer program's content is
+;; instructions a computer can execute. Not a partition of conceptual_work: a conceptual
+;; work can be neither, such as a symphony.
+(set/monotonic (disjoint book-work computer_program))
 
 ;; ==== copy statuses ========================================================
 ;; The catalogue marks each copy in the collection reference or circulating. A copy
@@ -128,8 +132,8 @@
 (set/monotonic (arg inCollectionOf 1 collection_copy))
 ;; No type below organization names a library, and no rule of the theory reads one.
 (set/monotonic (arg inCollectionOf 2 organization))
-;; Not (genlInverse inCollectionOf owns): owns takes a person first, and a deposited
-;; copy is in a collection whose library does not own it.
+;; Not (genlInverse inCollectionOf owns): a deposited copy is in a collection whose
+;; library does not own it.
 ;; A copy is in one collection at a time and moves between branches, so each value is
 ;; stated in the time slice it holds in.
 (set/monotonic (functional inCollectionOf))

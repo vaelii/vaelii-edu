@@ -39,8 +39,8 @@ This deck summarises the unit [Relations, events and functions](../relations-eve
 ## No parent, and a requirement
 
 - `(genlInverse inCollectionOf owns)` would read each listing as ownership.
-- `owns` takes a person first, and `person` and `organization` are disjoint (**different-type genl**).
-- The edge is also false of a copy another library deposits.
+- `owns` takes a `party` first, and an organization is a party, so the argument types admit the edge.
+- The edge is false of a copy another library deposits, which is in the collection that lists it and is owned by another library.
 - No rule can name the library for a collection copy the facts do not place.
 - `predAllSpecified` records the requirement, which an audit checks and which derives nothing.
 

@@ -1,7 +1,7 @@
 # Vaelii
 
 Ontology, Inference, and Truth Maintenance.
-Preliminary Edition, covers Vaelii 0.37.
+Preliminary Edition, covers Vaelii 0.38.
 
 A knowledge base (KB) is a store of sentences in a formal language, read by a program that
 concludes further sentences from them. That program is an inference engine, and Vaelii is
@@ -384,8 +384,8 @@ commonalities**. **cut, not false** and **no pragmatic literals** are cases of *
 not provability**. **room
 for theory revision** is a case of **strongest form**, and **consistent at each commit**
 is a case of **room for theory revision**. **no silent side effects** overrides **DRY**,
-**state it once** and **classify before you constrain**. Each chapter names the principle
-a section specializes.
+**state it once** and **classify before you constrain** for `arg` and the declarations
+like it. Each chapter names the principle a section specializes.
 
 ## The inference features by chapter
 
@@ -417,16 +417,20 @@ relies on the feature links back to it.
 | strength classes, and the three verdicts when two sentences clash | [Belief and defeat](belief-and-defeat.md#three-verdicts) | [nmtms.md](https://github.com/vaelii/vaelii/blob/main/docs/nmtms.md#observation-beats-expectation) |
 | an undercut removes a conclusion's support; a rebut defeats the conclusion | [Belief and defeat](belief-and-defeat.md#undercut-and-rebut) | [inference.md](https://github.com/vaelii/vaelii/blob/main/docs/inference.md#an-edges-reading) |
 | a defeat holds from the vantage it is read from | [Belief and defeat](belief-and-defeat.md#the-vantage) | [nmtms.md](https://github.com/vaelii/vaelii/blob/main/docs/nmtms.md#a-defeat-is-scoped-to-its-vantage) |
+| `argue` answers a sentence `:true` from a placed defeat of its opposite, and `:false` from a defeat of the sentence | [Belief and defeat](belief-and-defeat.md#the-report-of-a-defeat) | [nmtms.md](https://github.com/vaelii/vaelii/blob/main/docs/nmtms.md#observation-beats-expectation) |
 | a dilemma the engine reports and leaves standing | [Belief and defeat](belief-and-defeat.md#a-dilemma-left-standing) | [labeling.md](https://github.com/vaelii/vaelii/blob/main/docs/labeling.md) |
 | belief is a function of the stored content, so the same knowledge in any order gives the same beliefs | [Belief and defeat](belief-and-defeat.md#the-same-knowledge-in-any-order) | [reference.md](https://github.com/vaelii/vaelii/blob/main/docs/reference.md#the-function) |
 | a separation's denial, its nogood, and the undercut of a `:default` edge's reading | [Disjointness](disjointness.md#what-a-separation-commits-the-kb-to) | [taxonomy.md](https://github.com/vaelii/vaelii/blob/main/docs/taxonomy.md#disjointness) |
+| a `disjoint` over two types a `genl` path relates is refused by `try-assert` and placed as one nogood per declaration | [Disjointness](disjointness.md#classify-before-you-constrain) | [nmtms.md](https://github.com/vaelii/vaelii/blob/main/docs/nmtms.md#declarations-over-related-types) |
 | the coverage inference, and the `:cover` clash | [Covers and partitions](covers.md#partition-over-disjoint) | [taxonomy.md](https://github.com/vaelii/vaelii/blob/main/docs/taxonomy.md#the-coverage-inference-is-conditional-on-explicit-negation) |
 | a cover's part edges, and a refused cover | [Covers and partitions](covers.md#a-cover-states-the-edges-it-rests-on) | [taxonomy.md](https://github.com/vaelii/vaelii/blob/main/docs/taxonomy.md#a-cover-states-the-specialization-it-rests-on) |
 | an orthogonal's verdicts, and the rules `typeOrthogonal` and `orthogonalMetatypes` conclude by | [Overlap](overlap.md#orthogonal) | [nmtms.md](https://github.com/vaelii/vaelii/blob/main/docs/nmtms.md#declarations-over-related-types) |
 | the disjointness audit's statuses and witnesses | [Unknown pairs](unknowns.md#reading-the-audit) | [taxonomy.md](https://github.com/vaelii/vaelii/blob/main/docs/taxonomy.md#auditing-the-hierarchy-for-missing-disjointness) |
 | a computed `nonempty`, and a concluded `empty` | [Unknown pairs](unknowns.md#empty-and-nonempty) | [inference.md](https://github.com/vaelii/vaelii/blob/main/docs/inference.md#what-a-computed-answer-rests-on) |
 | a predicate `genl` edge answers a goal on the parent predicate, in one direction only | [The predicate hierarchy](predicate-hierarchy.md#placing-a-relation-under-a-more-general-one) | [taxonomy.md](https://github.com/vaelii/vaelii/blob/main/docs/taxonomy.md) |
+| an inherited claim under a `negates` declaration clashes with a stored claim of the other side | [The predicate hierarchy](predicate-hierarchy.md#negates-separating-two-relations) | [inherit.md](https://github.com/vaelii/vaelii/blob/main/docs/inherit.md) |
 | an argument declaration entails its type, and a convicted argument is held inert | [Argument types](argument-types.md#arg-and-genlarg) | [argtypes.md](https://github.com/vaelii/vaelii/blob/main/docs/argtypes.md) |
+| a relation of unbounded arity states its kind class, and `:unstated-unbounded-kind` reports a relation that lacks it | [Argument types](argument-types.md#unbounded-arity-for-same-type-lists) | [integrity.md](https://github.com/vaelii/vaelii/blob/main/docs/integrity.md#what-an-unstated-unbounded-kind-finding-means) |
 | a transitive walk stores nothing, and an open goal reports `:unenumerated` | [Relation properties](relation-properties.md#transitive) | [anytime.md](https://github.com/vaelii/vaelii/blob/main/docs/anytime.md) |
 | a second value of a functional relation: a refusal, a dilemma or a merge | [Relation properties](relation-properties.md#functional) | [equality.md](https://github.com/vaelii/vaelii/blob/main/docs/equality.md) |
 | relation properties hold in every context | [Relation properties](relation-properties.md#the-marks-hold-in-every-context) | [contexts.md](https://github.com/vaelii/vaelii/blob/main/docs/contexts.md) |
@@ -461,9 +465,13 @@ relies on the feature links back to it.
 | a head existential mints the same skolem constant in either order | [Existentials](existentials.md#a-head-existential) | [skolem.md](https://github.com/vaelii/vaelii/blob/main/docs/skolem.md#determinism--why-the-constant-is-a-nat) |
 | a generator mints one rule per fill, and retracting the fill removes it | [Generators](generators.md#one-generator-not-a-rule-per-pair) | [generators.md](https://github.com/vaelii/vaelii/blob/main/docs/generators.md#a-mint-is-derived-content) |
 | inertia over a narrative, taken back by a terminating event heard of later | [Change over time](change-over-time.md#inertia-and-its-two-directions) | [time.md](https://github.com/vaelii/vaelii/blob/main/docs/time.md#change-over-time-events-fluents-and-inertia) |
+| a fluent's stretch measured to an observation watermark: `holdsSince`, `holdsFor` and `observedThrough` | [Change over time](change-over-time.md#how-long-a-fluent-has-held) | [time.md](https://github.com/vaelii/vaelii/blob/main/docs/time.md#how-long-a-fluent-has-held-holdssince-and-holdsfor) |
 | one value of a fluent function at an instant | [Change over time](change-over-time.md#one-value-at-an-instant) | [time.md](https://github.com/vaelii/vaelii/blob/main/docs/time.md#functionality-at-an-instant) |
+| a type membership carried as a fluent, and a moment where one subject holds two separated types | [Change over time](change-over-time.md#a-membership-carried-as-a-fluent) | [time.md](https://github.com/vaelii/vaelii/blob/main/docs/time.md#membership-fluents) |
 | contradictory agents' beliefs coexist under belief projection | [Agents and hypotheses](agents-and-hypotheses.md#an-agents-beliefs-live-in-the-agents-context) | [belief.md](https://github.com/vaelii/vaelii/blob/main/docs/belief.md#the-headline-property-contradictory-agents-coexist) |
+| `desires` is a relation between an agent and a proposition, not a modal projection | [Agents and hypotheses](agents-and-hypotheses.md#a-further-modal-predicate) | [belief.md](https://github.com/vaelii/vaelii/blob/main/docs/belief.md#more-than-one-modal-predicate) |
 | `abduce` hypothesizes only the predicates granted where the question is asked | [Agents and hypotheses](agents-and-hypotheses.md#what-a-theory-lets-abduce-assume) | [abduction.md](https://github.com/vaelii/vaelii/blob/main/docs/abduction.md#the-abducibility-check) |
+| a dead end on an ungranted predicate offers its granted `genl` specs as candidates | [Agents and hypotheses](agents-and-hypotheses.md#what-a-theory-lets-abduce-assume) | [abduction.md](https://github.com/vaelii/vaelii/blob/main/docs/abduction.md#the-abducibility-check) |
 | an aggregate's firing is withdrawn when the count drops | [Agents and hypotheses](agents-and-hypotheses.md#a-count-or-a-sum-in-a-rule) | [aggregate.md](https://github.com/vaelii/vaelii/blob/main/docs/aggregate.md#maintenance-when-the-aggregate-is-a-rule-antecedent) |
 | a merge answers each name from its representative, and retracting `rewriteOf` splits it | [Coreference](coreference.md#what-a-merge-does-to-matching-and-belief) | [equality.md](https://github.com/vaelii/vaelii/blob/main/docs/equality.md#what-a-merge-does) |
 | a symbol a believed `time_point` membership covers is a moment, its points equal to it | [Time](time.md#interval-or-instant) | [time.md](https://github.com/vaelii/vaelii/blob/main/docs/time.md#the-points-of-a-temporal-thing) |
@@ -502,7 +510,7 @@ A session calls only the reads its chapter or an earlier chapter introduces. Eac
 | [The audit sequence](audit-sequence.md) | `kb-quality` |
 | [Revising a theory](revising.md) | `preview`, `edit!`, `edit-with-consequences!`, `kb-diff`, `watch`, `unwatch`, `open-kb`'s `:space` option |
 | [Dilemmas and choices](dilemmas.md) | `assert-many`, `sentexes-in-context`, `add-reasoner` with `:brave-cautious`, `bravely`, `cautiously`, `do/labeling`, `do/label`, `do/classify` |
-| [Change over time](change-over-time.md) | `add-reasoner` with `:point`, `functional-at-instant-violations`, `all-functional-at-instant-violations` |
+| [Change over time](change-over-time.md) | `add-reasoner` with `:point` and `:tightest-start-bound`, `functional-at-instant-violations`, `all-functional-at-instant-violations`, `membership-fluent-violations`, `all-membership-fluent-violations` |
 | [Agents and hypotheses](agents-and-hypotheses.md) | `abduce` |
 | [Coreference](coreference.md) | `representative`, `deprecated?`, `same-class?` |
 | [Time](time.md) | `add-reasoner` with `:allen`, `:point`, `:calendar`, `:includes-instant` and `:metric-time`; `qualitative-network`, `possible-relations` |

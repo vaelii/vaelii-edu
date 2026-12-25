@@ -106,7 +106,7 @@ KB will ever hold. The theory's `set/monotonic` sentences are of that kind:
 | the relation kinds and `functional` marks | each relation's comment fixes them, and a value that changes goes in a time slice |
 | the separations, the cover and the overlap | unit 4 named the close cases for each pair |
 
-The declarations of a term's signature have no wrapper, as none of the 839 `arg`
+The declarations of a term's signature have no wrapper, as none of the 864 `arg`
 sentences in the shipped files has one. `arg` is in **the forced-monotonic set**, so no
 nogood defeats a declaration at either strength. The written strength still caps what is
 derived from the declaration. `(arg inCollectionOf 2 organization)` concludes that the

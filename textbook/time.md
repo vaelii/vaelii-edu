@@ -153,8 +153,8 @@ that lasts. `git grep -n subintervalOf` over the change names no event.
 **Practice.** When the source fixes one of the thirteen relations, state that predicate.
 When it fixes only a set, state the derived predicate that names the set: `precedes`
 (before or meets), `precededBy`, `subintervalOf`, `properSubintervalOf`, `hasSubinterval`,
-`sharesTimeWith` or `temporallyDisjoint`, and for moments `instantNotAfter`,
-`instantNotBefore` or `instantNotEqual`. State a set none of them names as a negative
+`sharesTimeWith` or `temporallyDisjoint`, and for moments `instantAtOrBefore`,
+`instantNotAfter`, `instantNotBefore` or `instantNotEqual`. State a set none of them names as a negative
 fact, or as an instant relation over the endpoints. The section specializes **strongest
 form** ([The economy of statements](economy.md)) to the strongest relation the source makes true.
 

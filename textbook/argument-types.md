@@ -95,11 +95,11 @@ the answer picks `arg` or `genlArg`.
 member of. When no type below `thing` covers every filler, declare `thing`, and put the
 reason on the line.
 
-**Example.** `abstract.txt` declares `thing` on the doer of an event, and says why:
+**Example.** `abstract.txt` declares `causal` on the doer of an event, and says why:
 
 ```clojure
 (arg doneBy 1 happening)
-(arg doneBy 2 thing)   ;; an event's doer: a person, an animal, a machine or a process
+(arg doneBy 2 causal)   ;; whatever brings a happening about is a cause of it: a person, a machine, a storm
 ```
 
 `CxSocial.txt` types `dwellsIn` narrowly because only a human dwells in a dwelling:
@@ -126,9 +126,9 @@ each fact an argument declaration holds inert.
 ;    (ist CxUniverse (genlCx CxArg CxWell)) (ist CxUniverse (genlCx CxWell CxSocial))]
 
 ;; a declaration of thing mints nothing
-(v/assert kb '(doneBy Lift1 Crane1) 'CxArg)
-(v/ask? kb '(happening Lift1) 'CxArg)                   ;=> true
-(v/handle-of kb '(thing Crane1) 'CxArg)                 ;=> nil
+(v/assert kb '(actor Pressing1 Press1) 'CxArg)
+(v/ask? kb '(situation Pressing1) 'CxArg)               ;=> true
+(v/handle-of kb '(thing Press1) 'CxArg)                 ;=> nil
 
 ;; a filler the taxonomy separates from the declared type: try-assert refuses
 (v/assert kb '(organization Acme) 'CxArg)
@@ -154,7 +154,7 @@ each fact an argument declaration holds inert.
 - *Engine.* The entailing reading is the default. Each derived membership is a sentex
   justified by the fact and the declaration. The justification also holds the `genlCx`
   edges through which the fact's context sees the declaration, and any `genl` edges the
-  declaration descends through. Every mint is stored. With
+  declaration descends through. With
   `VAELII_PRUNE_SUBSUMED_MINTS` on (the default), a mint is withheld while a believed
   membership already says the same thing more specifically; `=0` stores every mint.
   Pruning changes the stored record count and no answer a goal is asked: a membership
@@ -175,8 +175,9 @@ each fact an argument declaration holds inert.
   facts a narrower type would type.
 - *Maintenance.* A type narrower than the truth mints a false membership on every filler
   outside it, as `agent` at `doneBy`'s doer position does
-  ([True and useful](true-and-useful.md#no-oe-calligraphy)), and no type below `thing`
-  covers every doer. `performedBy`, the intentional case, carries the narrower claim.
+  ([True and useful](true-and-useful.md#no-oe-calligraphy)): a machine or a storm brings
+  a happening about and is no agent. `causal` covers every doer, and `performedBy`, the
+  intentional case, declares `agent`.
 - *Maintenance.* The happening-participant relations declare their bounds on each
   predicate even where a parent states the same one, as every relation does
   ([below](#each-position-declared-on-the-relation)).
@@ -205,16 +206,17 @@ gives the type. A unary predicate declares no position, because its `genl` edges
 its argument's types.
 
 **Example.** `abstract.txt` declares both positions of `performedBy`, though `doneBy`
-above it declares the same two:
+above it declares both:
 
 ```clojure
 (arg performedBy 1 happening)
-(arg performedBy 2 thing)   ;; an event's doer: a person, an animal, a machine or a process
+(arg performedBy 2 agent)   ;; intentional initiation is acting for an end, so the doer is an agent
 (genl performedBy doneBy)
 ```
 
-`(partition relation fixed_arity variable_arity)` installs the edge that concludes
-`(relation 5)` from `(fixed_arity 5)`. `core.txt` reads every value kind as disjoint from
+`(partition relation bounded_arity unbounded_arity)` installs the edge that concludes
+`(relation 5)` from `(bounded_arity 5)`, and `(genl fixed_arity bounded_arity)` places
+`fixed_arity` below `bounded_arity`. `core.txt` reads every value kind as disjoint from
 `relation`. The definitional checks judge no type membership of a value, so `try-assert`
 accepts `(fixed_arity 5)` and reports no clash.
 
@@ -279,16 +281,15 @@ line per position. `ontology_test` fails on an `arg` declaration of a unary pred
 **Practice.** Give a predicate unbounded arity when it relates any number of arguments of
 one type, as `different` relates any number of distinct things. Do not use unbounded arity
 for optional arguments: a relation with an optional argument gets a fixed-arity predicate
-for each form.
+for each form. The other arity policy is `bounded_arity`, which holds `fixed_arity` and
+every exact-arity class; a bounded range of lengths has no spelling.
 
 **Example.** `core.txt` declares `different` and `commutativeInArgs` over any number of
 same-type arguments:
 
 ```clojure
-(variable_arity_predicate different)
 (unbounded_arity_predicate different)
 (arityMin different 2)
-(variable_arity_predicate commutativeInArgs)
 (unbounded_arity_predicate commutativeInArgs)
 (arityMin commutativeInArgs 3)
 ```
@@ -299,7 +300,6 @@ states one fact at three arguments. The change states a fact at two arguments.
 ```clojure run
 (def kb (starter/load-into (v/open-kb {})))
 (v/assert kb '(genlCx CxArg CxWell) 'CxUniverse)
-(v/assert kb '(variable_arity_predicate coWorker) 'CxArg)
 (v/assert kb '(unbounded_arity_predicate coWorker) 'CxArg)
 (v/assert kb '(arityMin coWorker 2) 'CxArg)
 (v/assert kb '(arg coWorker 1 person) 'CxArg)
@@ -321,6 +321,12 @@ states one fact at three arguments. The change states a fact at two arguments.
 - *Engine.* The arity class sets the lengths the engine accepts, and `arityMin` sets the
   shortest. A fixed-arity predicate declares each position once, and a rule that reads the
   optional argument reads the predicate that carries it.
+- *Engine.* The rules that would conclude `unbounded_arity_predicate` or
+  `unbounded_arity_function` from `unbounded_arity` and the relation's kind are inert, so
+  each relation states its kind class: `core.txt` states
+  `(unbounded_arity_predicate different)` and `(unbounded_arity_predicate commutativeInArgs)`.
+  `kb-integrity`'s `:unstated-unbounded-kind` pass reports a relation that is
+  `unbounded_arity` and a predicate or function whose kind class is not stated.
 - *Maintenance.* A rule over an unbounded predicate binds the rest of the arguments with
   `argAndRest`, where two fixed-arity predicates state each form in its own rule.
 
@@ -328,8 +334,10 @@ states one fact at three arguments. The change states a fact at two arguments.
 that reads the optional argument write a case for each length, and the argument's position
 moves with the length. A fixed-arity predicate per form states the position once.
 
-**Audit.** For every new `unbounded_arity_predicate`, check that every argument position
-takes the same type and that no position is optional.
+**Audit.** For every new `unbounded_arity_predicate` or `unbounded_arity_function`, state
+the kind class beside the policy. Check that every argument position takes the same type
+and that no position is optional. Run `kb-integrity` with
+`:categories #{:unstated-unbounded-kind}` to list a relation whose kind class is missing.
 
 ## Positions related to each other
 
@@ -396,7 +404,7 @@ term as written rather than what it denotes, so `relationshipLabel`'s label is a
   `arg` of `cat`. `interArgEqual` compares a value of one of five kinds (number, string,
   keyword, boolean, character) by `=`. `wff` refuses a symbol there, because a merge could
   change a symbol and the derivation would then depend on arrival order.
-- *Engine.* `args` and `argAndRest` type a variable-arity tail, which has no largest
+- *Engine.* `args` and `argAndRest` type an unbounded-arity tail, which has no largest
   position for an `arg` to name. A position-specific `arg` and a covering form both bind
   the position, and an argument there is held to both.
 - *Maintenance.* A dependent type states the real constraint once. A broad type on each
@@ -417,7 +425,8 @@ is a cat:
 ```
 
 **Audit.** Run `kb-integrity` with `:categories #{:missing-arg}` over the change. Each
-finding is `{:predicate P :arity n :missing [k …]}`, naming the positions no declaration
-types; `interArg` and `argArg` do not count as typing a position there. Read
+finding is `{:predicate P :arity n :missing [k …]}`, with `:arity` `:unbounded` for an
+unbounded relation, naming the positions no declaration types; an untyped tail past
+`arityMin` is `:rest`. `interArg` and `argArg` do not count as typing a position there. Read
 `kb-quality`'s `:declarations :stranded` list, which names each declaration for a position
 its predicate's arity does not have.

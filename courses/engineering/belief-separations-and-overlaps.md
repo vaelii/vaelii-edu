@@ -201,8 +201,9 @@ separations.
 Five sentences settle six of the eight pairs' reads to `:disjoint`. Two pairs stay
 `:unknown`: `container`, which the next section decides, and `person`.
 
-`person` is "an entity with social agency", and organism.txt's comment admits a person
-that is no animal. The talking library books of the film *The Pagemaster* are copies with
+`person` is "a human, or a sentient construct, that stands in social relations", and
+organism.txt's comment admits a sentient construct that is no animal. The talking library
+books of the film *The Pagemaster* are copies with
 social agency in the film's context, so a fiction may deny the separation. The strength of
 such a separation is the subject of [Strength](../../textbook/strength.md#catbus-principle),
 and unit 6 decides the pair. The theory records no decision for it here, and the pair

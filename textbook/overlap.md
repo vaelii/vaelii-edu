@@ -76,7 +76,7 @@ it, and `:default` against a `:default` separation.
 (v/ask? kb '(orthogonal animal building) 'CxHard)               ;=> true
 (let [c (first (v/conflicts kb))]
   [(map :sentence (:sides c)) (map :sentence (:grounds c))])
-;=> [((orthogonal animal building)) ((disjoint animal building) (disjoint container organism))]
+;=> [((orthogonal animal building)) ((disjoint agent building) (disjoint agent container) (disjoint animal building) (disjoint container organism))]
 (v/subsumption-status kb 'animal 'building 'CxHard)             ;=> :inconsistent
 
 ;; a default overlap against a default separation is a dilemma
@@ -105,7 +105,7 @@ it, and `:default` against a `:default` separation.
   A path of `:monotonic` `genl` edges between the pair defeats a `:default` declaration
   as a `:monotonic` separation does. The defeated declaration leaves `subsumption-status`
   reading the pair `:disjoint`. The hard clash in CxHard has the `:monotonic` declaration
-  as its one member and the two separations that reach the pair as its grounds. Every member stays believed, so
+  as its one member and the four separations that reach the pair as its grounds. Every member stays believed, so
   `subsumption-status` reads the pair `:inconsistent` there.
 - *Engine.* `disjointness-audit` reads a declared pair as `:orthogonal` with `:witness
   :declared`, never as `:unknown`. Without the declaration, the pair reads `:orthogonal`

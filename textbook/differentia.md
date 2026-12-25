@@ -268,7 +268,7 @@ predicates, or wants the common parent of the two kinds.
 than one relation whose first argument takes either an author or a carrier:
 
 ```clojure
-(arg agentClaims 1 thing)
+(arg agentClaims 1 agent)
 (arg agentClaims 2 thing)
 (arg carries 1 temporal)
 (arg carries 2 information)
@@ -287,7 +287,7 @@ predicate.
 (v/assert kb '(genlCx CxDiff CxTra) 'CxUniverse)
 
 ;; each relation declares the type of its own position
-(v/ask kb '(arg agentClaims 1 ?t) 'CxDiff)               ;=> ({?t thing})
+(v/ask kb '(arg agentClaims 1 ?t) 'CxDiff)               ;=> ({?t agent})
 (v/ask kb '(arg carries 1 ?t) 'CxDiff)                   ;=> ({?t temporal})
 (v/ask kb '(arg carries 2 ?t) 'CxDiff)                   ;=> ({?t information})
 
